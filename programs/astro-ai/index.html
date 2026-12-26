@@ -299,7 +299,6 @@
       <div class="side-sec"><div class="navlabel">Workspace</div>
         <nav class="nav">
           <button class="active" data-mode="chat"><span class="navicon">✦</span>AI 대화</button>
-          <button data-mode="files"><span class="navicon">▤</span>파일 분석·작성</button>
           <button data-mode="image"><span class="navicon">▧</span>이미지 생성</button>
           <button data-mode="research"><span class="navicon">⌕</span>연구 모드</button>
           <button data-mode="code"><span class="navicon">⌘</span>Python 실행</button>
@@ -493,19 +492,35 @@
         toast(denied ? "대화 저장이 거부됐습니다. Firestore 규칙(astro_ai_conversations)을 배포하고, 계정이 config/owners 또는 부원으로 등록됐는지 확인해 주세요." : ("대화 저장 실패: " + (error?.message || "알 수 없는 오류")));
       }
     }
+    function convMillis(data) { const u = data && data.updatedAt; return (u && u.toMillis && u.toMillis()) || (u && u.seconds) || 0; }
+    function renderConversationRows(docs) {
+      const root = $("conversationList"); root.replaceChildren();
+      if (!docs.length) { const p = document.createElement("div"); p.className = "mini-note"; p.textContent = "저장된 대화가 없습니다."; root.append(p); return; }
+      docs.forEach(item => {
+        const data = item.data(); const row = document.createElement("div"); row.className = "sideconv";
+        const open = document.createElement("button"); open.textContent = data.title || "저장된 대화"; open.title = open.textContent; open.onclick = () => openConversation(item.id, data);
+        const del = document.createElement("button"); del.className = "del"; del.textContent = "×"; del.title = "대화 삭제"; del.onclick = async () => { if (!confirm("이 대화 기록을 삭제할까요?")) return; await deleteDoc(doc(state.db, "users", state.user.uid, "astro_ai_conversations", item.id)); if (state.activeConversationId === item.id) startNewConversation(); await loadConversations(); };
+        row.append(open, del); root.append(row);
+      });
+    }
     async function loadConversations() {
       if (!state.db || !state.user) return;
       try {
-        const snap = await getDocs(query(conversationRef(), orderBy("updatedAt", "desc"), limit(12)));
-        const root = $("conversationList"); root.replaceChildren();
-        snap.forEach(item => {
-          const data = item.data(); const row = document.createElement("div"); row.className = "sideconv";
-          const open = document.createElement("button"); open.textContent = data.title || "저장된 대화"; open.title = open.textContent; open.onclick = () => openConversation(item.id, data);
-          const del = document.createElement("button"); del.className = "del"; del.textContent = "×"; del.title = "대화 삭제"; del.onclick = async () => { if (!confirm("이 대화 기록을 삭제할까요?")) return; await deleteDoc(doc(state.db, "users", state.user.uid, "astro_ai_conversations", item.id)); if (state.activeConversationId === item.id) startNewConversation(); await loadConversations(); };
-          row.append(open, del); root.append(row);
-        });
+        const snap = await getDocs(query(conversationRef(), orderBy("updatedAt", "desc"), limit(20)));
+        renderConversationRows(snap.docs);
         $("conversationState").textContent = `${snap.size}개 대화 표시`;
-      } catch (error) { $("conversationState").textContent = "Firestore 규칙 업데이트 필요"; }
+      } catch (error) {
+        // 정렬 쿼리가 실패하면(인덱스/정렬 이슈 등) 정렬 없이 다시 시도한 뒤 클라이언트에서 정렬
+        try {
+          const snap2 = await getDocs(query(conversationRef(), limit(20)));
+          const docs = [...snap2.docs].sort((a, b) => convMillis(b.data()) - convMillis(a.data()));
+          renderConversationRows(docs);
+          $("conversationState").textContent = `${docs.length}개 대화 표시`;
+        } catch (e2) {
+          const denied = e2 && (e2.code === "permission-denied" || /permission|PERMISSION_DENIED/i.test(String(e2.message || e2)));
+          $("conversationState").textContent = denied ? "목록 불러오기 거부 · Firestore 규칙 배포 필요" : ("목록 불러오기 실패: " + ((e2 && e2.message) || error && error.message || ""));
+        }
+      }
     }
     function startNewConversation() {
       if (state.busy) { toast("먼저 중지 버튼을 눌러 주세요."); return; }
@@ -1451,8 +1466,10 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
     async function loadNotes(){
       if(!state.db||!state.user) return;
       try{
-        const snap=await getDocs(query(collection(state.db,"users",state.user.uid,"astro_ai_notes"),orderBy("createdAt","desc"),limit(50)));
-        state.notes=[]; snap.forEach(d=>{ const x=d.data(); state.notes.push({ id:d.id, title:x.title||"\ub178\ud2b8", text:x.text||"" }); });
+        let docs;
+        try{ docs=(await getDocs(query(collection(state.db,"users",state.user.uid,"astro_ai_notes"),orderBy("createdAt","desc"),limit(50)))).docs; }
+        catch(_){ docs=[...(await getDocs(query(collection(state.db,"users",state.user.uid,"astro_ai_notes"),limit(50)))).docs].sort((a,b)=>(((b.data().createdAt||{}).seconds)||0)-(((a.data().createdAt||{}).seconds)||0)); }
+        state.notes=[]; docs.forEach(d=>{ const x=d.data(); state.notes.push({ id:d.id, title:x.title||"\ub178\ud2b8", text:x.text||"" }); });
         renderNotes();
       }catch(e){ /* \uaddc\uce59 \ubbf8\ubc30\ud3ec \uc2dc \uc870\uc6a9\ud788 */ }
     }
@@ -1476,10 +1493,12 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       if(!state.db||!state.user) return;
       const root=$("teamList"); if(!root) return;
       try{
-        const snap=await getDocs(query(collection(state.db,"astro_ai_team_conversations"),orderBy("updatedAt","desc"),limit(20)));
+        let docs;
+        try{ docs=(await getDocs(query(collection(state.db,"astro_ai_team_conversations"),orderBy("updatedAt","desc"),limit(20)))).docs; }
+        catch(_){ docs=[...(await getDocs(query(collection(state.db,"astro_ai_team_conversations"),limit(20)))).docs].sort((a,b)=>(((b.data().updatedAt||{}).seconds)||0)-(((a.data().updatedAt||{}).seconds)||0)); }
         root.replaceChildren();
-        if(snap.empty){ const p=document.createElement("div"); p.className="mini-note"; p.textContent="\uacf5\uc720\ub41c \ud300 \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."; root.append(p); return; }
-        snap.forEach(d=>{
+        if(!docs.length){ const p=document.createElement("div"); p.className="mini-note"; p.textContent="\uacf5\uc720\ub41c \ud300 \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."; root.append(p); return; }
+        docs.forEach(d=>{
           const x=d.data(); const row=document.createElement("div"); row.className="sideconv";
           const o=document.createElement("button"); o.textContent=(x.title||"\ud300 \ub300\ud654")+" \u00b7 "+(x.authorName||""); o.title=o.textContent; o.onclick=()=>openTeamConversation(d.id,x); row.append(o);
           if(x.authorUid===state.user.uid || ["\uc6b4\uc601\ub2f4\ub2f9\uc790","\uad00\ub9ac\uc790","\uc9c0\ub3c4\uad50\uc0ac"].includes(state.role)){
@@ -1570,8 +1589,10 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       body.innerHTML="<div class='mini-note'>\ubd88\ub7ec\uc624\ub294 \uc911\u2026</div>";
       if(typeof dlg.showModal==="function") dlg.showModal();
       try{
-        const snap=await getDocs(query(collection(state.db,"astro_ai_usage"),orderBy("total","desc"),limit(200)));
-        const rows=[]; snap.forEach(d=>rows.push(d.data()));
+        let docs;
+        try{ docs=(await getDocs(query(collection(state.db,"astro_ai_usage"),orderBy("total","desc"),limit(200)))).docs; }
+        catch(_){ docs=(await getDocs(query(collection(state.db,"astro_ai_usage"),limit(200)))).docs; }
+        const rows=docs.map(d=>d.data()).sort((a,b)=>(Number(b.total)||0)-(Number(a.total)||0));
         if(!rows.length){ body.innerHTML="<div class='mini-note'>\uc544\uc9c1 \uc0ac\uc6a9 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</div>"; return; }
         const esc=v=>String(v==null?"":v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
         const total=rows.reduce((n,x)=>n+(Number(x.total)||0),0); const today=new Date().toISOString().slice(0,10);
