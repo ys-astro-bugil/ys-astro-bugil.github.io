@@ -73,7 +73,7 @@
 | 소개 | 동아리 소개, 항공부 · 우주부 소개, 연간 일정 |
 | 활동 | **달력으로 보기**: 날짜를 눌러 그날 활동 · 일정 확인. **목록 · 검색**: 기수별로 나뉜 활동 기록, 부서 · 기수 · 연도 · 분류로 찾기 |
 | 포트폴리오 | 프로젝트 · 수상 · 전람회 출품 · 탐구 보고서. 기수별 구분선으로 나뉘어 보임. |
-| 프로그램 | ASTRO가 만든 프로그램 모음. 지금은 **로켓 3D 설계**(부품 3D 보기 · 비행 시뮬레이션 · 기수별 설계)가 있음. |
+| 프로그램 | ASTRO가 만든 프로그램 모음. 기본 프로그램은 **로켓 3D 설계**이며, Astro AI는 배포 후 운영진이 프로그램 목록에 등록하면 부원 이상만 사용할 수 있음. |
 | 갤러리 | 활동 사진 모음 |
 | 공지사항 | 동아리 공지 |
 | 커뮤니티 | 글쓰기(서식 도구 · 미리보기 · 임시 저장), 댓글, 설문 · 투표. 작성자의 역할(부서 · 기수 · 직책)이 함께 보임. 하루 글 15개까지 쓸 수 있음. |
@@ -284,7 +284,7 @@
 ├── js/a.<버전>.js        사이트 코드 (하나로 묶어 최소화·난독화한 파일)
 ├── css/s.<버전>.css      디자인
 ├── assets/               로고 · 배경 사진
-├── programs/             프로그램 모음 (로켓 3D 등)
+├── programs/             프로그램 모음 (로켓 3D, Astro AI 등)
 ├── CNAME                 기존 사용자 도메인 연결 (astro-bugil.kro.kr) — 유지
 ├── .nojekyll             GitHub Pages가 파일을 바꾸지 않게 함 — 지우지 말 것
 ├── robots.txt
@@ -292,9 +292,21 @@
 └── README.md             이 문서
 ```
 
-## 9. Astro AI 추가 (2026-12)
+## 11. Astro AI 추가 (2026-12)
 - 프로그램 파일: `programs/astro-ai/index.html`
 - 프로그램 등록 주소: `programs/astro-ai/index.html`
 - 별도 API 백엔드 기본 코드: `backend/astro-ai/`
 - 설정 및 미구현 기능 안내: `ASTRO-AI-SETUP.md`
-- 주의: GitHub Pages는 정적 호스팅이므로 AI 모델과 Python API를 실행하지 않음. 별도 백엔드와 실제 추론 서버를 배포해야 함.
+- 주의: GitHub Pages는 정적 호스팅이므로 AI 모델을 직접 실행하지 않음. `backend/astro-ai/`의 Cloudflare Worker와 Workers AI를 별도로 배포해야 함. 프로그램 목록에도 운영진이 수동 등록해야 함.
+
+
+## Astro AI — 웹 내장 엔진 배포
+
+Astro AI는 별도 로컬 Docker 설치 없이 브라우저에서 필요한 파일 엔진을 지연 로딩합니다. AI 추론은 `backend/astro-ai/`의 Cloudflare Worker가 담당합니다.
+
+- 전체 배포 순서: `ASTRO-AI-SETUP.md`
+- 파일 형식·엔진별 지원 범위: `ASTRO-AI-CAPABILITIES.md`
+- Firebase 전체 규칙과 Supabase 전체 SQL: ZIP과 별도로 제공되는 파일을 각 콘솔에 적용
+- Cloudflare Worker: `backend/astro-ai/`
+
+GitHub Pages는 정적 사이트이므로 Worker를 별도로 배포하고, `programs/astro-ai/index.html`의 `API_BASE`를 실제 Worker 주소로 바꿔야 합니다.

@@ -1,37 +1,31 @@
-# Astro AI Gateway (prototype)
+# Astro AI Cloudflare Worker
 
-This is a minimal API gateway, not a hosted GPU and not a complete agent runtime. It connects the static Astro AI frontend to an OpenAI-compatible inference endpoint.
+The Worker handles AI inference, member verification, research-policy enforcement, web search, ASTRO archive retrieval, and chat APIs. Browser file engines are loaded lazily by `programs/astro-ai/index.html`; no local Docker, Tika daemon, or LibreOffice service is required for the normal member workflow.
 
-## Run locally
-
-```bash
-cd backend/astro-ai
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Set environment variables from `.env.example` in your deployment platform. Do not commit `.env` or real tokens. Start:
+## Deploy
 
 ```bash
-uvicorn main:app --host 0.0.0.0 --port 8000
+npm install
+npx wrangler login
+npx wrangler deploy
 ```
 
-Configure `MODEL_BASE_URL` and `MODEL_NAME` for an OpenAI-compatible server such as vLLM or llama.cpp. The inference server must be running and reachable from this gateway. Kaggle/Colab notebook sessions are ephemeral and should not be treated as reliable public production servers.
+After deployment, set the returned Worker URL in `programs/astro-ai/index.html` as `API_BASE` and commit the updated HTML to GitHub Pages.
 
-## Important before public deployment
+## Optional secrets
 
-- Set `ASTRO_ACCESS_TOKEN` to a long random secret; the prototype uses one shared access token and is not suitable for multi-user production authentication.
-- Restrict `ALLOWED_ORIGINS` to the exact website origin.
-- Put the gateway behind HTTPS and rate limiting.
-- For real Firebase authentication, verify Firebase ID tokens on the backend. Do not trust a user ID sent by the browser.
-- Do not expose Firebase service-account keys or Supabase `service_role` keys in frontend code.
-- Add per-user authorization, quotas, request logging with privacy controls, and abuse protection.
-- File uploads and code execution are not implemented by this prototype. Do not execute model-generated code on the API host. Use isolated disposable containers with CPU, memory, network, disk, and time limits.
-- Image generation is not implemented yet; connect a separately hosted image model service before enabling it.
-- Persist chat history in Firestore/Supabase only after defining security rules and retention policy.
+```bash
+npx wrangler secret put TAVILY_API_KEY
+npx wrangler secret put GOOGLE_AI_API_KEY
+npx wrangler secret put OPENROUTER_API_KEY
+```
 
-## Research mode policy
+Never put provider keys in public HTML/JavaScript or commit them to GitHub. Cloudflare manages these as Worker secrets. External free tiers and Workers AI daily allocations still apply.
 
-The system prompt is intentionally research-friendly: it avoids blanket refusals for sensitive academic topics and supports defensive/controlled research, while retaining boundaries against actionable real-world harm. A club or institutional affiliation does not make unrestricted deployment safe or remove the need for authorization, supervision, and applicable law.
+## Browser file engines
+
+The frontend lazy-loads PDF.js, Mammoth, SheetJS, Papa Parse, JSZip, Tesseract.js, PptxGenJS, html2pdf.js, Three.js, Dxf-Parser, SQL.js, Hyparquet, and ExifR from pinned CDN URLs. Pyodide runs in a browser module Worker. Video representative frames are extracted using the browser video decoder and Canvas. The frontend routes supported formats to the appropriate parser before sending extracted content to the AI model.
+
+This is not a universal parser for every proprietary format. For example, legacy DOC/PPT, full DWG/SolidWorks projects, full Parquet scans, and some binary scientific formats are unsupported or metadata-only. See `ASTRO-AI-CAPABILITIES.md` for the exact scope.
+
+The research-policy endpoint permits writes only when the authenticated Firebase identity is in `config/owners.emails`. The full Firestore Rules file is provided separately as `FIREBASE-FIRESTORE-RULES-COMPLETE.txt`.

@@ -1,0 +1,18 @@
+name = "astro-ai-api"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[vars]
+FIREBASE_PROJECT_ID = "astro-bugil-web"
+FIREBASE_API_KEY = "AIzaSyCMRKztTM7eawZJ7m6cYq837PxyKmEekls"
+SITE_ORIGINS = "https://ys-astro-bugil.github.io,https://astro-bugil.kro.kr"
+LLM_MODEL = "@cf/qwen/qwen3.8-27b"
+WORKERS_AI_FALLBACK_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash"
+VISION_MODEL = "@cf/qwen/qwen3.8-27b"
+IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+OPENROUTER_FREE_MODEL = "openrouter/free"
+

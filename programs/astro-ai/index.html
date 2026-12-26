@@ -1,63 +1,973 @@
 <!doctype html>
-<html lang="ko" data-astro="white">
+<html lang="ko" data-astro="navy">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071329">
+  <meta name="description" content="ASTRO 부원 전용 생성형 AI 연구·제작 작업공간">
   <script src="../common/embed.js"></script>
   <link rel="stylesheet" href="../common/skin.css">
-  <title>Astro AI</title>
-  <meta name="description" content="ASTRO 연구동아리 생성형 AI 작업공간">
+  <title>Astro AI · ASTRO</title>
   <style>
-    :root{color-scheme:light dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#283650;--txt:#edf3ff;--muted:#9eacc5;--accent:#8ba8ff;--good:#61d6a5;--warn:#ffca75;font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#24365e 0,transparent 45%),var(--bg);color:var(--txt);min-height:100vh}.app{max-width:1440px;margin:auto;padding:20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;min-height:100vh}.side,.main{background:rgba(18,26,45,.94);border:1px solid var(--line);border-radius:20px}.side{padding:18px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.orb{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#89aaff,#9a7bff);display:grid;place-items:center;color:#10182b;font-weight:900}.sub{color:var(--muted);font-size:12px;line-height:1.6}.nav{display:grid;gap:7px}.nav button,.secondary,.tool,.primary{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:11px;padding:11px 12px;text-align:left;cursor:pointer}.nav button.active{border-color:#718fe8;background:#25365b}.sidebottom{margin-top:auto;display:grid;gap:10px}.status{font-size:12px;color:var(--muted);padding:10px;border:1px solid var(--line);border-radius:10px}.main{display:flex;flex-direction:column;min-height:calc(100vh - 40px);overflow:hidden}.top{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.top h1{font-size:18px;margin:0}.pill{font-size:11px;border:1px solid #365d57;color:#9ae5c7;background:#14352e;padding:6px 9px;border-radius:99px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;flex:1;min-height:0}.chatcol{display:flex;flex-direction:column;min-height:620px}.messages{padding:24px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}.welcome{margin:auto;max-width:650px;text-align:center}.welcome h2{font-size:30px;margin:0 0 10px}.welcome p{color:var(--muted);line-height:1.7}.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}.suggestions button{font-size:12px}.msg{max-width:88%;padding:13px 15px;border-radius:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#263a65}.msg.assistant{align-self:flex-start;background:#1a2942;border:1px solid #2b3d5c}.msg .meta{font-size:10px;color:#aab9d2;margin-bottom:5px}.composer{padding:16px 20px;border-top:1px solid var(--line)}.composebox{background:#0d1527;border:1px solid #344565;border-radius:16px;padding:12px}.composebox textarea{width:100%;resize:vertical;min-height:72px;max-height:220px;background:transparent;border:0;outline:0;color:var(--txt);font:inherit}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.tool{font-size:12px;padding:8px 10px}.primary{background:#718fe8;color:#0b1222;border:0;font-weight:800;padding:9px 17px}.primary:disabled{opacity:.5;cursor:wait}.right{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}.card{border:1px solid var(--line);border-radius:13px;padding:13px}.card h3{font-size:13px;margin:0 0 9px}.card p,.card label{font-size:12px;color:var(--muted);line-height:1.6}.card input,.card select{width:100%;background:#0d1527;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:6px}.filelist{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.hint{font-size:11px;color:var(--muted);line-height:1.6}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#243657;border:1px solid #526d9f;padding:10px 14px;border-radius:10px;display:none;z-index:9}.preview{max-width:100%;border-radius:12px;margin-top:8px}.hidden{display:none!important}
-    @media(max-width:900px){.app{grid-template-columns:1fr;padding:10px}.side{display:none}.main{min-height:calc(100vh - 20px)}.workspace{grid-template-columns:1fr}.right{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chatcol{min-height:65vh}}
-    @media(max-width:560px){.right{grid-template-columns:1fr}.top{padding:14px}.messages{padding:14px}.composer{padding:12px}.msg{max-width:96%}}
+    :root{color-scheme:dark;--ai-bg:#071329;--ai-panel:#0d1b34;--ai-panel2:#102442;--ai-line:#213958;--ai-text:#eaf2ff;--ai-muted:#9eb2cf;--ai-blue:#78aaff;--ai-cyan:#6ce3e2;--ai-glow:rgba(91,153,255,.18);font-family:var(--font-body,Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -12%,rgba(53,103,178,.34),transparent 44%),radial-gradient(ellipse at 100% 80%,rgba(22,124,155,.12),transparent 38%),var(--ai-bg);color:var(--ai-text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1560px;margin:0 auto;padding:18px;min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr);gap:16px}.sidebar,.main{background:rgba(11,26,49,.94);border:1px solid var(--ai-line);border-radius:21px;box-shadow:0 18px 70px rgba(0,0,0,.16)}.sidebar{padding:18px;display:flex;flex-direction:column;gap:19px}.brand{display:flex;align-items:center;gap:11px}.brandmark{height:42px;width:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a9caff,#6a83ef 60%,#64d7d7);color:#06152d;font-weight:900;font-size:21px;box-shadow:0 8px 25px rgba(95,141,255,.25)}.brandname{font-weight:850;letter-spacing:.025em;font-size:18px}.eyebrow{font-size:10px;letter-spacing:.18em;color:#8ca8d1;text-transform:uppercase;margin-top:2px}.memberbox{border:1px solid #294769;border-radius:13px;padding:11px 12px;background:linear-gradient(130deg,rgba(42,87,132,.24),rgba(16,35,63,.45))}.memberline{display:flex;align-items:center;gap:8px;font-size:12px}.dot{height:7px;width:7px;border-radius:50%;background:#f0bd69;box-shadow:0 0 12px currentColor}.memberbox p{font-size:11px;color:var(--ai-muted);margin:6px 0 0;line-height:1.5}.navlabel{font-size:10px;color:#8199bb;letter-spacing:.14em;margin:2px 0 7px 7px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:#b9c9e0;padding:11px 12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:11px;font-size:13px}.nav button:hover{background:#112746}.nav button.active{background:linear-gradient(100deg,rgba(80,129,221,.23),rgba(51,93,143,.13));border-color:#355d8a;color:#fff}.navicon{width:19px;text-align:center;font-size:16px;color:#89b8ff}.sidefoot{margin-top:auto;display:grid;gap:9px}.mini-note{font-size:10px;color:#849ab8;line-height:1.65}.clearbtn{border:1px solid #29415f;background:#0a1a30;color:#9db2d0;border-radius:9px;padding:9px 10px;font-size:11px;text-align:left}.main{display:flex;flex-direction:column;min-height:calc(100vh - 36px);overflow:hidden}.topbar{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 23px;border-bottom:1px solid var(--ai-line);gap:12px}.top-title{display:flex;align-items:center;gap:10px}.top-title h1{font-size:16px;margin:0;font-weight:750}.top-sub{font-size:11px;color:var(--ai-muted);margin-top:3px}.statuspill{font-size:10px;color:#a8e9e4;background:rgba(24,99,105,.18);border:1px solid #28616b;border-radius:999px;padding:7px 10px;white-space:nowrap}.sources{margin-top:10px;padding-top:9px;border-top:1px solid #2c4767;display:grid;gap:5px}.sources a{color:#a9caff;font-size:11px;text-decoration:none}.sources a:hover{text-decoration:underline}.sideconvs{display:grid;gap:6px;max-height:210px;overflow:auto}.sideconv{display:flex;align-items:center;gap:6px}.sideconv button{min-width:0;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #284461;background:#0b1d34;color:#c0d5ef;border-radius:8px;padding:7px;font-size:10px}.sideconv .del{flex:0 0 27px;text-align:center;padding:7px 0;color:#e6a5a5}.toolbtn.active{border-color:#76d9d2;color:#eaffff;background:#17404b}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;flex:1;min-height:0}.conversation{display:flex;flex-direction:column;min-height:650px;min-width:0}.messages{flex:1;overflow:auto;padding:26px clamp(14px,3vw,42px);display:flex;flex-direction:column;gap:17px}.welcome{max-width:760px;width:100%;margin:auto;text-align:center;padding:40px 12px}.welcome-kicker{font-size:10px;letter-spacing:.22em;color:#8eb8f2;margin-bottom:13px}.welcome h2{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:0 0 14px;letter-spacing:-.04em}.welcome h2 span{background:linear-gradient(90deg,#dff0ff,#8eb8ff 53%,#79e5dc);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--ai-muted);font-size:13px;line-height:1.8;margin:0 auto;max-width:560px}.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:610px;margin:27px auto 0}.quick{border:1px solid #264365;background:rgba(16,39,69,.76);border-radius:13px;padding:13px;text-align:left;color:#dceaff;transition:.18s}.quick:hover{border-color:#5e91ce;transform:translateY(-2px);background:#142e50}.quick strong{display:block;font-size:12px;margin-bottom:5px}.quick small{font-size:10px;color:#91a8c7;line-height:1.5}.msg{max-width:min(88%,820px);border-radius:16px;padding:14px 16px;line-height:1.75;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:linear-gradient(135deg,#274a78,#1b3b66);border:1px solid #426b9c}.msg.assistant{align-self:flex-start;background:#10213b;border:1px solid #28415f}.msgmeta{font-size:10px;color:#8fa8c9;margin-bottom:6px;display:flex;align-items:center;gap:7px}.msg.assistant .msgmeta{color:#89b8ff}.msgcontent{white-space:pre-wrap}.msgcontent img{max-width:100%;border-radius:12px;margin-top:10px}.typing{color:#9db7da;font-size:12px;padding:10px 15px}.composer-wrap{padding:14px 22px 18px;border-top:1px solid var(--ai-line);background:rgba(7,20,39,.72)}.composer{border:1px solid #315174;background:#09182d;border-radius:16px;padding:12px 13px 10px;box-shadow:0 0 0 3px rgba(89,145,218,.04)}.composer:focus-within{border-color:#5e90c9;box-shadow:0 0 0 3px rgba(89,145,218,.1)}.composer textarea{width:100%;min-height:72px;max-height:220px;resize:vertical;background:transparent;border:0;outline:0;color:#eff6ff;font-size:13px;line-height:1.65}.composer textarea::placeholder{color:#748aa8}.composebar{display:flex;align-items:center;justify-content:space-between;gap:10px}.lefttools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.toolbtn{border:1px solid #294563;background:#10243f;color:#bad0eb;border-radius:9px;padding:8px 10px;font-size:11px}.toolbtn:hover{border-color:#5a83b2;color:white}.sendbtn{border:0;background:linear-gradient(105deg,#9ac6ff,#80a4fa 55%,#76d9d2);color:#08182f;font-size:12px;font-weight:850;border-radius:10px;padding:10px 16px;min-width:78px}.sendbtn:disabled{opacity:.45;cursor:wait}.attachlist{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.filechip{font-size:10px;color:#b6c9e3;background:#132b49;border:1px solid #315171;border-radius:8px;padding:5px 7px;display:flex;align-items:center;gap:6px}.filechip button{background:none;border:0;color:#a8bdd8;padding:0 2px}.composerhint{font-size:10px;color:#788eac;margin:8px 3px 0;line-height:1.55}.rightpanel{border-left:1px solid var(--ai-line);padding:17px 14px;display:flex;flex-direction:column;gap:12px;background:rgba(7,19,37,.3)}.info-card{border:1px solid #223c5b;background:rgba(14,32,56,.72);border-radius:13px;padding:13px}.info-card h3{font-size:11px;color:#cbdcf1;margin:0 0 9px}.info-card p{font-size:10px;line-height:1.65;color:#8fa6c4;margin:0}.info-stat{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:6px 0;border-bottom:1px solid rgba(49,75,105,.5);color:#8fa6c4}.info-stat:last-child{border:0}.info-stat span:last-child{color:#d1e1f5;text-align:right}.export-row{display:flex;gap:6px;margin-top:9px}.export-row select{min-width:0;flex:1;background:#09192e;color:#d6e5f7;border:1px solid #294663;border-radius:8px;padding:8px;font-size:10px}.export-row button{border:0;border-radius:8px;background:#527fba;color:white;padding:8px 10px;font-size:10px}.image-result{max-width:100%;border:1px solid #31577e;border-radius:14px;margin-top:10px}.image-actions{display:flex;gap:7px;margin-top:9px}.image-actions a{display:inline-block;text-decoration:none;background:#294f77;color:#e9f4ff;padding:8px 10px;border-radius:8px;font-size:11px}.gate{min-height:calc(100vh - 38px);display:grid;place-items:center;padding:25px}.gatebox{max-width:500px;width:100%;border:1px solid #2b4a6d;border-radius:20px;padding:30px;background:linear-gradient(145deg,#10294a,#0b1b34);text-align:center;box-shadow:0 25px 90px rgba(0,0,0,.22)}.gateicon{height:54px;width:54px;margin:0 auto 17px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,#9dc4ff,#6c8ce9);color:#071329;font-size:25px;font-weight:900}.gatebox h2{font-size:22px;margin:0 0 9px}.gatebox p{font-size:12px;line-height:1.8;color:#9db2cd}.gatebox a{display:inline-block;margin-top:9px;text-decoration:none;background:#8db7f4;color:#08182f;padding:11px 17px;border-radius:10px;font-size:12px;font-weight:800}.gate-status{font-size:11px;color:#90a6c5;margin-top:14px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:30;background:#173354;border:1px solid #4c79a7;color:#e9f4ff;border-radius:11px;padding:10px 15px;font-size:11px;box-shadow:0 12px 40px #0008;max-width:90vw}.mobile-menu{display:none}
+    @media(max-width:1040px){.shell{grid-template-columns:215px minmax(0,1fr);padding:10px;gap:10px}.workspace{grid-template-columns:minmax(0,1fr)}.rightpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--ai-line)}.conversation{min-height:62vh}}
+    @media(max-width:690px){.shell{display:block;padding:0;min-height:100vh}.sidebar{display:none}.main{border-radius:0;border:0;min-height:100vh}.topbar{height:58px;padding:0 14px}.conversation{min-height:65vh}.messages{padding:16px 12px}.composer-wrap{padding:11px 11px 14px}.rightpanel{padding:11px;grid-template-columns:1fr 1fr}.msg{max-width:95%;font-size:12px}.welcome{padding:28px 8px}.quickgrid{gap:7px}.quick{padding:11px}.quick small{font-size:9px}.statuspill{font-size:9px;padding:6px 8px}.top-sub{display:none}}
+    @media(max-width:420px){.rightpanel{grid-template-columns:1fr}.quickgrid{grid-template-columns:1fr}.composebar{align-items:flex-end}.toolbtn{padding:7px 8px}.sendbtn{padding:9px 12px;min-width:65px}}
+  
+    .admin-policy{border:1px solid #3b6089;background:linear-gradient(135deg,rgba(62,107,158,.22),rgba(13,32,57,.85))}.admin-policy button{width:100%;margin-top:9px}.policy-dialog{width:min(720px,calc(100vw - 26px));max-height:90vh;overflow:auto;background:#0c1e37;color:#edf5ff;border:1px solid #42658b;border-radius:18px;padding:20px;box-shadow:0 22px 80px #0009}.policy-dialog::backdrop{background:rgba(2,9,20,.78);backdrop-filter:blur(5px)}.policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.policy-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #284361;border-radius:10px;background:#0a192e;font-size:12px;color:#d6e5f7}.policy-option input{margin-top:2px;accent-color:#83baff}.policy-setting{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.policy-setting label{display:grid;gap:6px;color:#aec4df;font-size:11px}.policy-setting select,.engine-input{width:100%;background:#08172b;color:#eaf2ff;border:1px solid #315174;border-radius:8px;padding:9px;font-size:11px}.policy-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.policy-actions button,.engine-actions button{background:#315d90;color:#fff;border:1px solid #4979ac;border-radius:9px;padding:9px 12px;font-size:11px}.engine-actions{display:flex;gap:7px;margin-top:8px}.engine-actions button{flex:1}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}.filechips{font-size:10px;color:#9eb8d8;line-height:1.6;margin-top:7px}.msgdownload{display:inline-block;margin:6px 6px 0 0;padding:7px 9px;border:1px solid #345b80;border-radius:8px;color:#d8eaff;text-decoration:none;font-size:10px;background:#142d4a}.msgdownload:hover{border-color:#77a9de}.browser-engine-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.browser-engine-chip{border:1px solid #294663;background:#0b1b31;border-radius:8px;padding:7px;font-size:9px;color:#b9cde7}.browser-engine-chip span{display:block;color:#7fd6ce;font-size:8px;margin-top:3px}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}
   </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="brand"><div class="orb">A</div><div>ASTRO AI<div class="sub">Research workspace</div></div></div>
-    <div class="nav"><button class="active" data-mode="chat">✦ AI 대화</button><button data-mode="files">▤ 파일 작업</button><button data-mode="image">▧ 이미지 생성</button><button data-mode="research">⌕ 연구 모드</button></div>
-    <div class="sidebottom"><div class="status" id="backendStatus">백엔드 상태 확인 중…</div><div class="sub">ASTRO 연구동아리 전용 작업공간<br>실험적 배포 버전 · 0.1.0</div></div>
-  </aside>
-  <main class="main">
-    <header class="top"><h1 id="viewTitle">AI 대화</h1><span class="pill">연구 중심 설정</span></header>
-    <div class="workspace">
-      <section class="chatcol">
-        <div class="messages" id="messages">
-          <div class="welcome" id="welcome"><div class="orb" style="margin:0 auto 18px;width:54px;height:54px;font-size:22px">A</div><h2>무엇을 연구할까요?</h2><p>질문, 코드, 문서 분석부터 파일 작업까지 시작할 수 있습니다.<br>AI 백엔드 주소를 설정하면 실제 모델과 연결됩니다.</p><div class="suggestions"><button class="tool" data-prompt="이 연구 주제를 단계별로 분석하고 검증 가능한 가설을 제안해 줘.">연구 주제 분석</button><button class="tool" data-prompt="이 문제를 해결하는 Python 프로그램을 설계하고 코드를 작성해 줘.">코드 작성</button><button class="tool" data-prompt="첨부한 자료의 핵심 주장, 근거, 한계, 추가 연구 질문을 정리해 줘.">자료 분석</button></div></div>
-        </div>
-        <div class="composer"><div class="composebox"><textarea id="prompt" placeholder="Astro AI에게 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composefoot"><div class="actions"><button class="tool" id="attachBtn">＋ 파일 첨부</button><button class="tool" id="downloadBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept=".txt,.md,.csv,.json,.py,.js,.html,.css,.xml,.yaml,.yml,.log,.pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp"></div><button class="primary" id="sendBtn">전송 ↑</button></div><div class="filelist" id="attached"></div></div><div class="hint" style="margin-top:8px">파일 내용은 브라우저에서 읽을 수 있는 형식만 대화에 첨부됩니다. 실행·저장은 백엔드 연결 및 권한 설정이 필요합니다.</div></div>
-      </section>
-      <aside class="right">
-        <div class="card"><h3>연결 설정</h3><label>AI 백엔드 주소<input id="apiBase" placeholder="https://your-api.example.com"></label><label>접속 코드<input id="accessCode" type="password" placeholder="백엔드에서 발급한 코드"></label><button class="tool" id="saveSettings" style="margin-top:9px;width:100%">설정 저장</button><p>접속 코드는 이 브라우저의 세션에만 저장됩니다. 실제 서비스에서는 사용자별 인증을 백엔드에서 검증해야 합니다.</p></div>
-        <div class="card"><h3>작업 도구</h3><button class="tool" id="makeText" style="width:100%;margin-bottom:7px">텍스트 파일 만들기</button><button class="tool" id="makeCode" style="width:100%;margin-bottom:7px">코드 파일 만들기</button><button class="tool" id="imageInfo" style="width:100%">이미지 생성 상태</button><p id="toolNote">파일은 브라우저에서 다운로드할 수 있습니다. AI가 직접 생성한 파일 저장은 백엔드 도구 연결이 필요합니다.</p></div>
-        <div class="card"><h3>첨부 파일</h3><div id="fileNames" class="filelist">첨부된 파일 없음</div></div>
-        <div class="card"><h3>운영 안내</h3><p>GPU가 연결되지 않거나 무료 할당량이 소진되면 AI 응답이 일시 중단될 수 있습니다. 대화 데이터의 영구 저장은 별도 DB 연동이 필요합니다.</p></div>
-      </aside>
+  <div id="gate" class="gate">
+    <div class="gatebox">
+      <div class="gateicon">A</div>
+      <div class="eyebrow">ASTRO MEMBER ACCESS</div>
+      <h2 id="gateTitle">Astro AI 접속 확인 중</h2>
+      <p id="gateText">ASTRO 로그인과 부원 권한을 확인하고 있습니다.</p>
+      <a id="loginLink" class="hidden" href="../../#login" target="_top">ASTRO 로그인으로 이동</a>
+      <div class="gate-status" id="gateStatus">Firebase 인증 연결 중…</div>
     </div>
-  </main>
-</div><div class="toast" id="toast"></div>
-<script>
-(()=>{
- const $=id=>document.getElementById(id);let files=[],lastOutput='';let mode='chat';
- const toast=s=>{const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
- const base=()=>($('apiBase').value||'').trim().replace(/\/$/,'');
- function add(role,text){$('welcome')?.remove();const d=document.createElement('div');d.className='msg '+role;const m=document.createElement('div');m.className='meta';m.textContent=role==='user'?'나':'Astro AI';const c=document.createElement('div');c.textContent=text;d.append(m,c);$('messages').append(d);$('messages').scrollTop=$('messages').scrollHeight;return c}
- function saveFile(name,data,type='text/plain;charset=utf-8'){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
- async function check(){if(!base()){$('backendStatus').textContent='백엔드 주소 미설정';return}try{const r=await fetch(base()+'/health');$('backendStatus').textContent=r.ok?'백엔드 연결 가능':'백엔드 응답 오류'}catch{$('backendStatus').textContent='백엔드 연결 안 됨'}}
- $('saveSettings').onclick=()=>{sessionStorage.setItem('astroApiBase',base());sessionStorage.setItem('astroAccessCode',$('accessCode').value);toast('현재 브라우저 세션에 저장했습니다.');check()};
- $('apiBase').value=sessionStorage.getItem('astroApiBase')||'';$('accessCode').value=sessionStorage.getItem('astroAccessCode')||'';
- $('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{for(const f of e.target.files){let content='';if(f.size>2*1024*1024){toast(f.name+': 2MB 초과로 텍스트 첨부 제외');files.push({name:f.name,content:'[파일 크기 초과: '+f.size+' bytes]'});continue}if(/\.(txt|md|csv|json|py|js|html|css|xml|ya?ml|log)$/i.test(f.name)){content=await f.text()}else if(/\.(png|jpe?g|webp)$/i.test(f.name)){content='[이미지 파일: '+f.name+'; 이미지 분석 기능은 비전 모델 연결 후 활성화]'}else{content='[파일: '+f.name+'; 텍스트 추출 기능은 백엔드 연결 후 활성화]'}files.push({name:f.name,content})} $('attached').textContent=files.map(x=>x.name).join(' · ');$('fileNames').textContent=files.length?files.map(x=>x.name).join('\n'):'첨부된 파일 없음';e.target.value=''};
- async function send(){const p=$('prompt').value.trim();if(!p&&!files.length)return;if(!base()){toast('먼저 AI 백엔드 주소를 설정하세요.');return}const payload=p+(files.length?'\n\n[첨부 파일]\n'+files.map(f=>'### '+f.name+'\n'+f.content).join('\n\n'):'');add('user',payload);$('prompt').value='';const out=add('assistant','응답 생성 중…');$('sendBtn').disabled=true;try{const r=await fetch(base()+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+($('accessCode').value||'')},body:JSON.stringify({message:p,attachments:files.map(f=>({name:f.name,content:f.content})),mode})});const data=await r.json();if(!r.ok)throw new Error(data.detail||'요청 실패');out.textContent=data.reply||'(빈 응답)';lastOutput=out.textContent;files=[];$('attached').textContent='';$('fileNames').textContent='첨부된 파일 없음'}catch(e){out.textContent='오류: '+e.message+'\n백엔드 주소, 접속 코드, GPU 모델 서버 설정을 확인하세요.'}finally{$('sendBtn').disabled=false}}
- $('sendBtn').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
- $('downloadBtn').onclick=()=>{if(!lastOutput)return toast('저장할 AI 결과가 없습니다.');saveFile('astro-ai-result.txt',lastOutput)};
- $('makeText').onclick=()=>{const s=prompt('파일에 저장할 내용을 입력하세요.');if(s!==null)saveFile('astro-note.txt',s)};
- $('makeCode').onclick=()=>{const s=prompt('코드를 붙여넣으세요.');if(s!==null)saveFile('astro-code.py',s,'text/x-python')};
- $('imageInfo').onclick=()=>toast('이미지 생성은 별도 이미지 모델 서버 연결 후 활성화됩니다.');
- document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;$('prompt').focus()});
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;$('viewTitle').textContent=({chat:'AI 대화',files:'파일 작업',image:'이미지 생성',research:'연구 모드'})[mode];$('prompt').placeholder=({chat:'Astro AI에게 요청하세요…',files:'생성하거나 수정할 파일을 설명하세요…',image:'원하는 이미지의 내용을 설명하세요…',research:'연구 질문과 분석할 내용을 입력하세요…'})[mode];$('toolNote').textContent=mode==='image'?'이미지 생성 모델 서버를 연결해야 실제 이미지가 생성됩니다.':'현재 선택 모드: '+mode+' · 백엔드에서 모드별 정책과 도구를 구성해야 합니다.'});
- check();
-})();
-</script>
-</body></html>
+  </div>
+
+  <div class="shell hidden" id="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brandmark">A</div><div><div class="brandname">ASTRO AI</div><div class="eyebrow">RESEARCH INTELLIGENCE</div></div></div>
+      <div class="memberbox"><div class="memberline"><span class="dot" style="color:#6de0b0;background:#6de0b0"></span><span id="memberName">ASTRO Member</span></div><p id="memberRole">부원 권한 확인 완료</p></div>
+      <div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-mode="chat"><span class="navicon">✦</span>AI 대화</button><button data-mode="files"><span class="navicon">▤</span>파일 분석·작성</button><button data-mode="image"><span class="navicon">▧</span>이미지 생성</button><button data-mode="research"><span class="navicon">⌕</span>연구 모드</button><button data-mode="code"><span class="navicon">⌘</span>Python 실행</button></nav></div>
+      <div class="sidefoot"><button class="clearbtn" id="newChat">＋ 새 대화</button><div class="sideconvs" id="conversationList"></div><button class="clearbtn" id="clearChat">↺ 현재 대화 비우기</button><div class="mini-note">ASTRO 구성원 전용 도구<br>요청은 로그인 계정의 부원 권한을 서버에서 확인한 뒤 처리합니다.</div><div class="mini-note">ASTRO AI · RESEARCH BUILD 2.0</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="top-title"><div><h1 id="viewTitle">AI 대화</h1><div class="top-sub">연구 · 설계 · 코딩 · 문서 제작을 위한 통합 작업공간</div></div></div><span class="statuspill" id="statusPill">AI 연결 확인 중</span></header>
+      <div class="workspace">
+        <section class="conversation">
+          <div class="messages" id="messages">
+            <div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>생각을 설계하고,<br><span>아이디어를 현실로.</span></h2><p>복잡한 연구 질문부터 코드 작성, 자료 분석, 이미지 제작까지.<br>ASTRO AI가 작업의 맥락을 이어가며 함께 해결합니다.</p><div class="quickgrid"><button class="quick" data-prompt="이 주제를 연구 질문, 핵심 원리, 검증 방법, 예상 한계로 나누어 분석해 줘."><strong>⌕ 연구 주제 분석</strong><small>근거와 가설을 정리하고 검증 계획 제안</small></button><button class="quick" data-prompt="요구사항을 먼저 정리한 다음 실행 가능한 Python 코드를 작성하고 예외 처리와 테스트 예시도 포함해 줘."><strong>⌘ 코드·프로그램 작성</strong><small>설계, 구현, 오류 분석 및 개선</small></button><button class="quick" data-prompt="첨부한 자료의 내용을 빠짐없이 읽고 핵심 주장, 데이터, 근거, 한계, 후속 질문을 정리해 줘."><strong>▤ 자료·문서 분석</strong><small>PDF, DOCX, XLSX, PPTX, EPUB, ODT, 코드, 3D CAD, 이미지, 음성·영상</small></button><button class="quick" data-prompt="주어진 조건을 정리하고 가능한 해결 방법을 비교한 뒤 가장 타당한 설계안을 제시해 줘."><strong>⚙ 공학 설계·문제 해결</strong><small>조건 분석, 계산, 설계 대안 비교</small></button></div></div>
+          </div>
+          <div class="composer-wrap"><div class="composer"><textarea id="prompt" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composebar"><div class="lefttools"><button class="toolbtn" id="attachBtn">＋ 파일 첨부</button><button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button><button class="toolbtn" id="saveBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept="*/*"></div><button class="sendbtn" id="sendBtn">전송 ↑</button></div><div class="attachlist" id="attachList"></div></div><div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. 이미지 최대 4장. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상 파일을 브라우저 엔진으로 자동 분석합니다. 일부 전용 바이너리 형식은 제한될 수 있습니다.</div></div>
+        </section>
+        <aside class="rightpanel">
+          <div class="info-card"><h3>시스템 상태</h3><div class="info-stat"><span>계정 권한</span><span id="authState">확인 완료</span></div><div class="info-stat"><span>AI 백엔드</span><span id="apiState">확인 중</span></div></div>
+          <div class="info-card"><h3>파일 작업</h3><p>일반 문서·표·슬라이드·코드·연구 데이터·압축 파일을 분석합니다. 생성 결과는 형식별 엔진으로 내려받을 수 있습니다.</p><div class="export-row"><select id="exportType"><option value="md">Markdown</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="pptx">PowerPoint (PPTX)</option><option value="pdf">PDF</option><option value="txt">텍스트</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="py">Python</option><option value="js">JavaScript</option><option value="ipynb">Jupyter Notebook</option><option value="rtf">RTF</option><option value="epub">EPUB</option><option value="odt">OpenDocument Text (ODT)</option><option value="ods">OpenDocument Sheet (ODS)</option><option value="odp">OpenDocument Slides (ODP)</option><option value="tex">LaTeX</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="jsonl">JSON Lines</option><option value="sql">SQL</option><option value="r">R</option><option value="m">MATLAB / Octave</option><option value="scad">OpenSCAD</option><option value="gcode">G-code</option><option value="srt">자막 SRT</option><option value="vtt">자막 VTT</option><option value="svg">SVG 벡터 이미지</option><option value="mermaid">Mermaid 다이어그램</option><option value="drawio">Draw.io XML</option><option value="toml">TOML</option><option value="ini">INI</option><option value="css">CSS</option><option value="ts">TypeScript</option><option value="tsx">TypeScript React</option><option value="jsx">React JSX</option><option value="c">C</option><option value="cpp">C++</option><option value="h">C/C++ 헤더</option><option value="java">Java</option><option value="go">Go</option><option value="rs">Rust</option><option value="sh">Shell Script</option><option value="ps1">PowerShell</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX</option><option value="dxf">CAD DXF(ASCII)</option><option value="step">CAD STEP(텍스트)</option><option value="stp">CAD STP(텍스트)</option><option value="obj">3D OBJ</option><option value="mtl">3D MTL 재질</option><option value="stl">STL(ASCII)</option><option value="gltf">glTF JSON</option><option value="ply">PLY(ASCII)</option><option value="vtk">VTK(텍스트)</option><option value="vtu">VTU XML</option><option value="msh">Gmsh MSH(텍스트)</option><option value="inp">Abaqus INP</option><option value="bdf">Nastran BDF</option><option value="pdb">PDB 구조</option><option value="cif">CIF 구조</option><option value="mol">MOL 화학구조</option><option value="sdf">SDF 화학구조</option><option value="ics">iCalendar</option><option value="vcf">vCard</option><option value="bib">BibTeX</option><option value="rst">reStructuredText</option><option value="adoc">AsciiDoc</option><option value="zip">프로젝트 ZIP 묶음</option></select><button id="exportBtn">저장</button></div></div>
+          <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다. 첨부 원본과 생성 이미지 바이너리는 별도 보관하지 않습니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div></div><div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동기록·일정·포트폴리오·부서 아카이브·업무 보드와 아카이브의 텍스트 첨부파일을 검색해 답변에 참고합니다. 모델 자체를 재학습시키지는 않습니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·부서 아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div><div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>별도 설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러오며, 파일 내용은 기본적으로 브라우저에서 추출한 뒤 AI에 전달합니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트·페이지</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office 내부 구조</span></div><div class="browser-engine-chip">Tesseract.js<span>한국어·영어 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PowerPoint 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 메시 분석 보조</span></div><div class="browser-engine-chip">Dxf-Parser<span>2D CAD 도면 구조</span></div><div class="browser-engine-chip">SQL.js<span>SQLite 데이터베이스</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet 연구 데이터</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타데이터</span></div><div class="browser-engine-chip">Pyodide<span>Python·과학 계산</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다. 사용자 PC에 Docker 설치가 필요하지 않습니다.</div></div><div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이, 연구 범위, 검색·검증 기능을 관리합니다. 저장 권한은 서버에서 다시 확인합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
+          <div class="info-card"><h3>무료 사용 안내</h3><p>ASTRO 자체 토큰 잔액·일일 차감은 없습니다. 다만 1회 응답 상한과 기본 과부하 방지 제한이 있으며, AI 제공자의 일일 무료 연산량·혼잡도에 따라 일시 제한될 수 있습니다.</p></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog class="policy-dialog" id="policyDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">OWNER CONTROL</div><h2 style="font-size:18px;margin:5px 0 0">Astro AI 연구 정책 설정</h2></div><button class="toolbtn" id="closePolicyBtn" type="button">닫기</button></div>
+    <p style="font-size:11px;color:#9fb5d3;line-height:1.7">이 설정은 ASTRO 운영담당자만 저장할 수 있습니다. 정상적인 연구·공학·과학 활동을 폭넓게 지원하며, 안전상 허용되지 않는 실행 지침을 해제하는 옵션은 제공하지 않습니다.</p>
+    <div class="policy-setting"><label>추론 깊이<select id="policyReasoning"><option value="standard">표준</option><option value="deep">심층</option><option value="maximum">최고 수준</option></select></label><label>답변 상세도<select id="policyDetail"><option value="concise">간결</option><option value="detailed">상세</option><option value="academic">학술 보고서 수준</option></select></label></div>
+    <div class="policy-grid">
+      <label class="policy-option"><input type="checkbox" data-policy="engineeringResearch"> 공학·설계 연구 지원</label><label class="policy-option"><input type="checkbox" data-policy="scienceResearch"> 과학·실험 연구 지원</label>
+      <label class="policy-option"><input type="checkbox" data-policy="mathVerification"> 계산·단위·차원 검산</label><label class="policy-option"><input type="checkbox" data-policy="codeAssistance"> 코드 작성·테스트·디버깅</label>
+      <label class="policy-option"><input type="checkbox" data-policy="multimodalAnalysis"> 이미지·도표 멀티모달 분석</label><label class="policy-option"><input type="checkbox" data-policy="fileAnalysis"> 파일 구조·내용 분석</label>
+      <label class="policy-option"><input type="checkbox" data-policy="archiveSearch"> ASTRO 자료·부서 아카이브 검색</label><label class="policy-option"><input type="checkbox" data-policy="webResearch"> 웹 검색 에이전트</label>
+      <label class="policy-option"><input type="checkbox" data-policy="sourceCitations"> 외부·내부 출처 표시</label><label class="policy-option"><input type="checkbox" data-policy="collaborativeReview"> 독립 검토·대안 비교</label>
+    </div>
+    <div class="policy-actions"><button id="reloadPolicyBtn" type="button">현재 설정 다시 불러오기</button><button id="savePolicyBtn" type="button">정책 저장</button></div>
+    <div class="engine-state" id="policyState"></div>
+  </dialog>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCMRKztTM7eawZJ7m6cYq837PxyKmEekls",
+      authDomain: "astro-bugil-web.firebaseapp.com",
+      projectId: "astro-bugil-web",
+      storageBucket: "astro-bugil-web.firebasestorage.app",
+      messagingSenderId: "70893000906",
+      appId: "1:70893000906:web:d85c7201379370a68f7c33"
+    };
+    // Cloudflare Worker 배포 후 이 주소만 실제 workers.dev 주소로 바꾸세요.
+    const API_BASE = "https://astro-ai-api.YOUR_SUBDOMAIN.workers.dev";
+    const $ = (id) => document.getElementById(id);
+    const state = { user: null, idToken: "", db: null, role: "", mode: "chat", history: [], files: [], lastOutput: "", apiReady: false, busy: false, imageResult: "", webSearch: false, activeConversationId: "", conversationsLoaded: false, researchPolicy: null };
+
+    function toast(message) {
+      const el = $("toast"); el.textContent = message; el.classList.remove("hidden");
+      clearTimeout(toast._timer); toast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+    function gate(title, text, status, showLogin = false) {
+      $("gateTitle").textContent = title; $("gateText").textContent = text; $("gateStatus").textContent = status;
+      $("loginLink").classList.toggle("hidden", !showLogin); $("gate").classList.remove("hidden"); $("app").classList.add("hidden");
+    }
+    function showApp() { $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); }
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+    async function checkClientMembership(user) {
+      if (!user.email || !user.emailVerified) return { allowed: false, reason: "이메일 인증을 완료한 계정으로 로그인해 주세요." };
+      const db = getFirestore(app);
+      const email = user.email.toLowerCase();
+      const [profileSnap, adminSnap, ownersSnap] = await Promise.all([
+        getDoc(doc(db, "users", user.uid)),
+        getDoc(doc(db, "admins", email)),
+        getDoc(doc(db, "config", "owners"))
+      ]);
+      const profile = profileSnap.exists() ? profileSnap.data() : {};
+      const owners = ownersSnap.exists() && Array.isArray(ownersSnap.data().emails) ? ownersSnap.data().emails.map(x => String(x).toLowerCase()) : [];
+      const owner = owners.includes(email), admin = adminSnap.exists();
+      const member = profile.member === true;
+      const banned = profile.banned === true;
+      if (banned) return { allowed: false, reason: "현재 계정은 이용이 제한되어 있습니다." };
+      if (owner || admin) return { allowed: true, role: owner ? "운영담당자" : (adminSnap.data()?.teacher ? "지도교사" : "관리자") };
+      if (member) return { allowed: true, role: profile.position === "captain" ? "기장" : profile.position === "vice" ? "부기장" : "부원" };
+      return { allowed: false, reason: "Astro AI는 ASTRO 부원 이상만 이용할 수 있습니다. 부원 등록 상태를 운영진에게 확인해 주세요." };
+    }
+
+    function setApiState(ready, text) {
+      state.apiReady = ready; $("apiState").textContent = text; $("statusPill").textContent = ready ? "연구 도구 온라인" : "연결 확인 필요";
+      $("sendBtn").disabled = (!ready && state.mode !== "code") || !state.user || state.busy;
+    }
+    async function checkBackend() {
+      if (API_BASE.includes("YOUR_SUBDOMAIN")) { setApiState(false, "주소 설정 필요"); return; }
+      try {
+        const r = await fetch(API_BASE + "/health", { method: "GET" });
+        if (!r.ok) throw new Error("health");
+        await r.json(); setApiState(true, "연결됨");
+      } catch { setApiState(false, "연결 실패"); }
+    }
+    async function refreshToken() { if (!state.user) throw new Error("로그인 상태가 아닙니다."); state.idToken = await state.user.getIdToken(); return state.idToken; }
+    async function apiPost(path, payload) {
+      if (!state.apiReady) throw new Error("AI 백엔드 주소가 아직 연결되지 않았습니다.");
+      const token = await refreshToken();
+      const response = await fetch(API_BASE + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(payload) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "AI 요청에 실패했습니다.");
+      return data;
+    }
+    const conversationRef = () => collection(state.db, "users", state.user.uid, "astro_ai_conversations");
+    function newId() { return crypto.randomUUID ? crypto.randomUUID() : "c" + Date.now().toString(36) + Math.random().toString(36).slice(2); }
+    async function persistConversation() {
+      if (!state.db || !state.user || !state.history.length) return;
+      if (!state.activeConversationId) state.activeConversationId = newId();
+      const firstUser = state.history.find(x => x.role === "user")?.content || "새 대화";
+      const title = String(firstUser).replace(/\s+/g, " ").slice(0, 48);
+      // Keep cloud documents comfortably below Firestore's per-document size cap.
+      const messages = state.history.slice(-24).map(x => ({ role: x.role, content: String(x.content).slice(0, 6000) }));
+      try {
+        await setDoc(doc(state.db, "users", state.user.uid, "astro_ai_conversations", state.activeConversationId), { title, messages, updatedAt: serverTimestamp(), ownerUid: state.user.uid }, { merge: true });
+        $("conversationState").textContent = "개인 클라우드에 저장됨";
+        await loadConversations();
+      } catch (error) { $("conversationState").textContent = "클라우드 저장 실패 · Firestore 규칙 확인"; toast("답변은 생성되었지만 대화를 저장하지 못했습니다. Firestore 규칙을 업데이트해 주세요."); }
+    }
+    async function loadConversations() {
+      if (!state.db || !state.user) return;
+      try {
+        const snap = await getDocs(query(conversationRef(), orderBy("updatedAt", "desc"), limit(12)));
+        const root = $("conversationList"); root.replaceChildren();
+        snap.forEach(item => {
+          const data = item.data(); const row = document.createElement("div"); row.className = "sideconv";
+          const open = document.createElement("button"); open.textContent = data.title || "저장된 대화"; open.title = open.textContent; open.onclick = () => openConversation(item.id, data);
+          const del = document.createElement("button"); del.className = "del"; del.textContent = "×"; del.title = "대화 삭제"; del.onclick = async () => { if (!confirm("이 대화 기록을 삭제할까요?")) return; await deleteDoc(doc(state.db, "users", state.user.uid, "astro_ai_conversations", item.id)); if (state.activeConversationId === item.id) startNewConversation(); await loadConversations(); };
+          row.append(open, del); root.append(row);
+        });
+        $("conversationState").textContent = `${snap.size}개 대화 표시`;
+      } catch (error) { $("conversationState").textContent = "Firestore 규칙 업데이트 필요"; }
+    }
+    function startNewConversation() {
+      state.history = []; state.activeConversationId = newId(); state.lastOutput = ""; state.imageResult = "";
+      $("messages").innerHTML = `<div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>새로운 탐구를<br><span>시작해 볼까요?</span></h2><p>연구, 설계, 코딩, 자료 분석을 시작하세요.</p></div>`;
+    }
+    function openConversation(id, data) {
+      state.activeConversationId = id; state.history = Array.isArray(data.messages) ? data.messages : []; state.lastOutput = [...state.history].reverse().find(x => x.role === "assistant")?.content || "";
+      $("messages").replaceChildren(); state.history.forEach(m => addMessage(m.role, m.content));
+      toast("저장된 대화를 불러왔습니다.");
+    }
+
+    function addMessage(role, text, image = "", sources = [], knowledgeSources = []) {
+      $("welcome")?.remove();
+      const box = document.createElement("div"); box.className = "msg " + role;
+      const meta = document.createElement("div"); meta.className = "msgmeta"; meta.textContent = role === "user" ? "YOU" : "ASTRO AI";
+      const content = document.createElement("div"); content.className = "msgcontent"; content.textContent = text || "";
+      box.append(meta, content);
+      if (image) {
+        const img = document.createElement("img"); img.className = "image-result"; img.src = image; img.alt = "Astro AI 생성 이미지"; content.append(document.createElement("br"), img);
+        const actions = document.createElement("div"); actions.className = "image-actions";
+        const link = document.createElement("a"); link.href = image; link.download = "astro-ai-image.png"; link.textContent = "이미지 저장"; actions.append(link); content.append(actions);
+      }
+      if (Array.isArray(sources) && sources.length) {
+        const sourceBox = document.createElement("div"); sourceBox.className = "sources";
+        const label = document.createElement("div"); label.textContent = "참고 출처"; label.className = "msgmeta"; sourceBox.append(label);
+        sources.forEach(source => { try { const url = new URL(source.url); if (url.protocol !== "https:") return; const a = document.createElement("a"); a.href = url.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = source.title || url.hostname; sourceBox.append(a); } catch {} });
+        content.append(sourceBox);
+      }
+      if (Array.isArray(knowledgeSources) && knowledgeSources.length) {
+        const internalBox = document.createElement("div"); internalBox.className = "sources";
+        const label = document.createElement("div"); label.textContent = "ASTRO 내부 참고자료"; label.className = "msgmeta"; internalBox.append(label);
+        knowledgeSources.forEach(item => { const row = document.createElement("div"); row.textContent = `${item.source || "내부 자료"} · ${item.title || "자료"}`; row.style.cssText = "font-size:11px;color:#b6c9e3"; internalBox.append(row); });
+        content.append(internalBox);
+      }
+      $("messages").append(box); $("messages").scrollTop = $("messages").scrollHeight;
+      return box;
+    }
+    function setBusy(value) { state.busy = value; $("sendBtn").disabled = value || (!state.apiReady && state.mode !== "code") || !state.user; $("sendBtn").textContent = value ? "처리 중…" : "전송 ↑"; }
+
+    const browserEnginePromises = new Map();
+    const BROWSER_ENGINES = {
+      pdfjs: { label: "PDF.js", load: async () => import("https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs") },
+      mammoth: { label: "Mammoth DOCX", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js"); return window.mammoth; } },
+      sheetjs: { label: "SheetJS", load: async () => { await ensureScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"); return window.XLSX; } },
+      jszip: { label: "JSZip", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"); return window.JSZip; } },
+      tesseract: { label: "Tesseract OCR", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"); return window.Tesseract; } },
+      pptx: { label: "PptxGenJS", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js"); return window.PptxGenJS || window.pptxgen; } },
+      pdfExport: { label: "HTML2PDF", load: async () => { await ensureScript("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"); return window.html2pdf; } },
+      three: { label: "Three.js", load: async () => import("https://esm.sh/three@0.170.0") },
+      papaparse: { label: "Papa Parse", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"); return window.Papa; } },
+      sqlite: { label: "SQL.js SQLite", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"); if (!window.initSqlJs) throw new Error("SQL.js 초기화 모듈을 찾을 수 없습니다."); return window.initSqlJs({ locateFile: file => "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/" + file }); } },
+      parquet: { label: "Hyparquet", load: async () => import("https://cdn.jsdelivr.net/npm/hyparquet@1.35.3/src/hyparquet.min.js") },
+      dxf: { label: "Dxf-Parser", load: async () => { const m = await import("https://esm.sh/dxf-parser@1.1.2"); return m.default || m.DxfParser || m; } },
+      exif: { label: "ExifR", load: async () => import("https://esm.sh/exifr@7.1.3") }
+    };
+    async function loadBrowserEngine(name) {
+      if (!BROWSER_ENGINES[name]) throw new Error(`지원하지 않는 브라우저 엔진: ${name}`);
+      if (!browserEnginePromises.has(name)) {
+        const task = Promise.resolve().then(() => BROWSER_ENGINES[name].load()).catch(error => { browserEnginePromises.delete(name); throw new Error(`${BROWSER_ENGINES[name].label} 로드 실패: ${error.message || error}`); });
+        browserEnginePromises.set(name, task);
+      }
+      const engine = await browserEnginePromises.get(name);
+      updateEngineStatus(`${BROWSER_ENGINES[name].label} 엔진 로드 완료`);
+      return engine;
+    }
+    function activeEngineNames() { return [...browserEnginePromises.keys()].filter(k => BROWSER_ENGINES[k]).map(k => BROWSER_ENGINES[k].label); }
+    function updateEngineStatus(message = "필요한 엔진을 요청 시 불러옵니다.") {
+      const status = $("fileEngineState"); if (status) status.textContent = `${message}${activeEngineNames().length ? " · 로드됨: " + activeEngineNames().join(", ") : ""}`;
+    }
+    async function analyzeVideoInBrowser(file) {
+      const url = URL.createObjectURL(file); const video = document.createElement("video"); video.muted = true; video.preload = "metadata"; video.playsInline = true;
+      try {
+        await new Promise((resolve, reject) => { video.onloadedmetadata = resolve; video.onerror = () => reject(new Error("브라우저에서 이 영상 코덱을 읽지 못했습니다.")); video.src = url; });
+        const duration = Number.isFinite(video.duration) ? video.duration : 0;
+        if (!duration) return { text: `영상 파일: ${file.name}
+크기: ${file.size} bytes
+길이: 확인 불가`, data: "" };
+        const times = [...new Set([0.05, duration * .25, duration * .5, duration * .75].map(x => Math.max(0, Math.min(duration - .05, x))))];
+        const frames = [];
+        for (const time of times) {
+          await new Promise(resolve => { const done = () => resolve(); video.onseeked = done; video.currentTime = time; setTimeout(done, 2500); });
+          const canvas = document.createElement("canvas"); canvas.width = 480; canvas.height = 270;
+          const ctx = canvas.getContext("2d"); ctx.fillStyle = "#071329"; ctx.fillRect(0,0,480,270);
+          const scale = Math.min(480 / (video.videoWidth || 480), 270 / (video.videoHeight || 270));
+          const w = (video.videoWidth || 480) * scale, h = (video.videoHeight || 270) * scale;
+          ctx.drawImage(video, (480-w)/2, (270-h)/2, w, h); ctx.fillStyle = "#fff"; ctx.font = "14px sans-serif"; ctx.fillText(`${time.toFixed(1)}s`, 10, 22); frames.push(canvas);
+        }
+        const sheet = document.createElement("canvas"); sheet.width = 960; sheet.height = Math.ceil(frames.length / 2) * 290;
+        const ctx = sheet.getContext("2d"); ctx.fillStyle = "#071329"; ctx.fillRect(0,0,sheet.width,sheet.height);
+        frames.forEach((frame,i) => ctx.drawImage(frame, (i%2)*480, Math.floor(i/2)*290, 480, 270));
+        return { data: sheet.toDataURL("image/jpeg", .82), text: `브라우저 영상 프레임 분석
+파일: ${file.name}
+길이: ${duration.toFixed(2)}초
+크기: ${file.size.toLocaleString()} bytes
+대표 프레임: ${frames.length}개 추출. 영상 음성 트랙은 브라우저 호환성 때문에 자동 분리하지 않았습니다. 오디오 파일을 별도로 첨부하면 음성 전사를 실행할 수 있습니다.` };
+      } finally { URL.revokeObjectURL(url); video.remove(); }
+    }
+    async function analyzeStlWithThree(buffer) {
+      try {
+        const THREE = await loadBrowserEngine("three");
+        const mod = await import("https://esm.sh/three@0.170.0/examples/jsm/loaders/STLLoader.js");
+        const geometry = new mod.STLLoader().parse(buffer); geometry.computeBoundingBox();
+        const box = geometry.boundingBox; const size = new THREE.Vector3(); box.getSize(size);
+        const summary = `
+Three.js 형상 검증: 정점 ${geometry.attributes.position?.count || 0}, 삼각형 ${(geometry.attributes.position?.count || 0)/3}, 크기 X=${size.x.toFixed(3)} Y=${size.y.toFixed(3)} Z=${size.z.toFixed(3)}`;
+        geometry.dispose(); updateEngineStatus("STL 메시 분석 완료"); return summary;
+      } catch (error) { updateEngineStatus("기본 STL 분석기 사용"); return `
+Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습니다: ${error.message}`; }
+    }
+    async function ocrFile(file) {
+      await loadBrowserEngine("tesseract");
+      if (!window.Tesseract) return "";
+      const worker = await window.Tesseract.createWorker("kor+eng");
+      try { const result = await worker.recognize(file); return String(result.data?.text || "").trim(); }
+      finally { await worker.terminate(); }
+    }
+    async function ocrCanvas(canvas) {
+      await loadBrowserEngine("tesseract");
+      const worker = await window.Tesseract.createWorker("kor+eng");
+      try { const result = await worker.recognize(canvas); return String(result.data?.text || "").trim(); }
+      finally { await worker.terminate(); }
+    }
+    async function imageToDataUrl(file) {
+      try {
+        let bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        canvas.getContext("2d", { alpha: false }).drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close?.();
+        return canvas.toDataURL("image/jpeg", .86);
+      } catch { return ""; }
+    }
+    function parseObj(text) {
+      const vertices = []; let faces = 0, lines = 0;
+      for (const line of text.split(/\r?\n/)) { if (line.startsWith("v ")) { const n=line.trim().split(/\s+/).slice(1,4).map(Number); if(n.length===3&&n.every(Number.isFinite)) vertices.push(n); } else if (line.startsWith("f ")) faces++; else if (line.startsWith("l ")) lines++; }
+      const bounds = [0,1,2].map(i => vertices.length ? [Math.min(...vertices.map(v=>v[i])),Math.max(...vertices.map(v=>v[i]))] : [0,0]);
+      return `OBJ 3D 모델 분석\n정점: ${vertices.length}\n면: ${faces}\n선: ${lines}\n축별 최소·최대 범위: X ${bounds[0].join(" ~ ")}, Y ${bounds[1].join(" ~ ")}, Z ${bounds[2].join(" ~ ")}\n\n원본 일부:\n${text.slice(0,18000)}`;
+    }
+    function parseStl(buffer) {
+      const view = new DataView(buffer); const ascii = new TextDecoder().decode(new Uint8Array(buffer.slice(0, Math.min(buffer.byteLength, 200000))));
+      let triangles = 0, kind = "ASCII";
+      if (buffer.byteLength >= 84) { const n = view.getUint32(80, true); if (84 + n * 50 <= buffer.byteLength) { triangles = n; kind = "Binary"; } }
+      if (!triangles) triangles = (ascii.match(/\bfacet\s+normal\b/g) || []).length;
+      return `STL 3D 메시 분석\n형식: ${kind}\n삼각형 수: ${triangles.toLocaleString()}\n파일 크기: ${buffer.byteLength.toLocaleString()} bytes\n정점 좌표·메시 형상은 원본 STL을 참조하세요.`;
+    }
+    function parseDxf(text) {
+      const upper = text.toUpperCase(); const start = upper.indexOf("ENTITIES"), end = upper.indexOf("ENDSEC", start + 8);
+      const body = start >= 0 ? upper.slice(start, end > start ? end : undefined) : upper;
+      const kinds = [...body.matchAll(/\n0\s*\n([A-Z0-9_]+)/g)].map(x => x[1]); const counts = {};
+      kinds.forEach(k => counts[k] = (counts[k] || 0) + 1);
+      return `DXF 도면 엔터티 분석\n${Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([k,v])=>`${k}: ${v}`).join("\n")}\n\n도면 원문 일부:\n${text.slice(0,18000)}`;
+    }
+    function parseStep(text) {
+      const entities = [...text.matchAll(/^#\d+\s*=\s*([A-Z0-9_]+)\s*\(/gm)].map(x=>x[1]); const counts = {};
+      entities.forEach(k=>counts[k]=(counts[k]||0)+1);
+      return `STEP/ STP CAD 분석\n엔터티 수: ${entities.length}\n${Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,45).map(([k,v])=>`${k}: ${v}`).join("\n")}\n\n헤더와 형상 정의 일부:\n${text.slice(0,18000)}`;
+    }
+    async function extractZip(file) {
+      await loadBrowserEngine("jszip");
+      if (!window.JSZip) throw new Error("ZIP 분석 라이브러리를 불러오지 못했습니다.");
+      const zip = await window.JSZip.loadAsync(await file.arrayBuffer()); const parts = [];
+      const entries = Object.values(zip.files).filter(x => !x.dir).slice(0,120);
+      let expandedBytes = 0;
+      for (const entry of entries) {
+        if (!/\.(txt|md|csv|json|xml|html|xhtml|py|js|m|r|sql|yaml|yml|toml|ini|cfg|ipynb|srt|vtt)$/i.test(entry.name)) continue;
+        const declaredSize = Number(entry._data?.uncompressedSize || 0);
+        if (declaredSize > 8 * 1024 * 1024 || expandedBytes + declaredSize > 32 * 1024 * 1024) { parts.push(`[${entry.name}] 압축 해제 크기 제한으로 내용 생략`); continue; }
+        expandedBytes += declaredSize;
+        try { const text = await entry.async("text"); if (text.trim()) parts.push(`[${entry.name}]\n${text.slice(0,9000)}`); } catch {}
+      }
+      return `압축 파일 내부 파일 ${entries.length}개 중 텍스트 추출 ${parts.length}개\n목록:\n${entries.map(x=>x.name).join("\n")}\n\n${parts.join("\n\n").slice(0,26000)}`;
+    }
+    async function extractPdf(file) {
+      const pdfjs = await loadBrowserEngine("pdfjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
+      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise; const pages = [];
+      for (let i=1; i<=Math.min(pdf.numPages, 60); i++) {
+        const page = await pdf.getPage(i); const text = await page.getTextContent(); let content = text.items.map(x => x.str).join(" ").trim();
+        if (content.length < 25 && i <= 8) { const viewport = page.getViewport({ scale: 1.25 }); const canvas = document.createElement("canvas"); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height); await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise; try { content = await ocrCanvas(canvas); } catch {} }
+        pages.push(`[페이지 ${i}]\n${content || "텍스트를 추출하지 못했습니다."}`);
+      }
+      return `PDF 총 ${pdf.numPages}페이지 중 최대 60페이지 추출\n${pages.join("\n\n")}`;
+    }
+    async function extractPptx(file) {
+      await loadBrowserEngine("jszip");
+      if (!window.JSZip) throw new Error("PPTX 읽기 라이브러리를 불러오지 못했습니다.");
+      const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+      const names = Object.keys(zip.files).filter(n => /^ppt\/(slides|notesSlides)\/(slide|notesSlide)\d+\.xml$/.test(n)).sort();
+      const out = [];
+      for (const name of names) { const xml = await zip.file(name).async("text"); const doc = new DOMParser().parseFromString(xml, "application/xml"); const texts = [...doc.getElementsByTagName("a:t")].map(x => x.textContent).filter(Boolean); if (texts.length) out.push(`[${name}]\n${texts.join(" ")}`); }
+      return out.join("\n\n");
+    }
+    function selectBrowserEngineLabel(name) {
+      if (/\.pdf$/i.test(name)) return "PDF.js";
+      if (/\.docx$/i.test(name)) return "Mammoth";
+      if (/\.(xlsx?|xlsm|csv|tsv)$/i.test(name)) return "SheetJS";
+      if (/\.(zip|epub|3mf|odt|ods|odp|cbz|pptx)$/i.test(name)) return "JSZip + XML 파서";
+      if (/\.dxf$/i.test(name)) return "Dxf-Parser";
+      if (/\.(stl|obj|step|stp|gltf|glb|ply)$/i.test(name)) return "브라우저 CAD/3D 파서";
+      if (/\.(sqlite|sqlite3|db)$/i.test(name)) return "SQL.js";
+      if (/\.parquet$/i.test(name)) return "Hyparquet";
+      if (/\.(png|jpe?g|webp|gif|bmp|tiff?)$/i.test(name)) return "Canvas + Tesseract OCR";
+      if (/\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(name)) return "HTMLVideoElement + Canvas";
+      return "브라우저 기본 파서";
+    }
+    async function extractFile(file) {
+      const name = file.name.toLowerCase();
+      if (file.size > 24 * 1024 * 1024) throw new Error(`${file.name}: 파일당 최대 24MB까지 첨부할 수 있습니다.`);
+      const ext = (name.match(/\.([a-z0-9]+)$/i) || ["", ""])[1];
+      const imageFile = /\.(png|jpe?g|webp|gif|bmp|tiff?)$/i.test(name);
+      if (imageFile) {
+        let text = ""; try { text = await ocrFile(file); } catch {}
+        let exifText = "";
+        try {
+          const exifr = await loadBrowserEngine("exif");
+          const meta = await exifr.parse(file, { gps: false, tiff: true, exif: true, iptc: false, icc: false, xmp: false });
+          if (meta) {
+            const safe = ["Make", "Model", "DateTimeOriginal", "CreateDate", "ImageWidth", "ImageHeight", "Orientation"].filter(key => meta[key] !== undefined).map(key => `${key}: ${String(meta[key])}`);
+            if (safe.length) exifText = "\n\n이미지 비위치 메타데이터:\n" + safe.join("\n");
+          }
+        } catch {}
+        const data = await imageToDataUrl(file);
+        return { name: file.name, kind: data ? "image" : "text", data, engine: "Canvas + Tesseract OCR + ExifR", text: (text ? `이미지 OCR 결과:\n${text}` : "이미지 파일입니다. OCR에서 읽힌 텍스트가 없으면 시각 모델에서 분석합니다.") + exifText };
+      }
+      const isVideoUpload = /\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(name);
+      if (isVideoUpload) {
+        const media = await analyzeVideoInBrowser(file);
+        return { name: file.name, kind: media.data ? "image" : "text", data: media.data, text: media.text, engine: "브라우저 Video/Canvas 엔진" };
+      }
+      // 오디오는 서버 Whisper 전사 경로를 사용하고, 파일 자체는 브라우저에서 메타데이터를 확인합니다.
+      const isAudioUpload = /\.(mp3|wav|m4a|aac|flac|ogg|opus)$/i.test(name);
+      let text = "";
+      if (/\.(txt|md|json|jsonl|ndjson|py|pyi|js|mjs|cjs|ts|tsx|jsx|css|scss|less|xml|ya?ml|log|ini|cfg|conf|toml|sql|sh|bash|bat|ps1|java|kt|c|h|cpp|hpp|cs|go|rs|swift|php|rb|pl|lua|r|m|tex|bib|rst|adoc|mdx|vue|svelte|scad|gcode|nc|tap|srt|vtt|ass|sub|mtl)$/i.test(name)) text = await file.text();
+      else if (/\.(html?|xhtml)$/i.test(name)) { const raw = await file.text(); const doc = new DOMParser().parseFromString(raw, "text/html"); doc.querySelectorAll("script,style,noscript,svg").forEach(x=>x.remove()); text = `HTML 문서 구조\n제목: ${doc.title || "(없음)"}\n링크: ${doc.querySelectorAll("a").length}개 · 이미지: ${doc.querySelectorAll("img").length}개\n본문:\n${doc.body?.innerText || doc.documentElement.textContent || raw}`; }
+      else if (/\.(csv|tsv)$/i.test(name)) {
+        const Papa = await loadBrowserEngine("papaparse");
+        const parsed = await new Promise((resolve, reject) => Papa.parse(file, { preview: 121, skipEmptyLines: true, delimiter: name.endsWith(".tsv") ? "\t" : "", complete: resolve, error: reject }));
+        const rows = Array.isArray(parsed.data) ? parsed.data : [];
+        const header = rows[0] || [];
+        const preview = rows.slice(0,120).map(row => (Array.isArray(row) ? row : []).map(value => String(value ?? "").replace(/\t/g," ")).join(" | ")).join("\n");
+        text = `CSV/TSV 표 데이터 분석\n행 미리보기: ${rows.length}\n열: ${header.length}\n구분자: ${parsed.meta?.delimiter === "\t" ? "탭" : parsed.meta?.delimiter || "자동 감지"}\n열 이름/첫 행: ${header.join(" | ")}\n파싱 오류: ${(parsed.errors || []).length}\n미리보기(최대 120행):\n${preview}`;
+      }
+      else if (/\.pdf$/i.test(name)) {
+        text = await extractPdf(file);
+      }
+      else if (/\.(docx)$/i.test(name)) { await loadBrowserEngine("mammoth"); const result = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() }); text = result.value; }
+      else if (/\.(xlsx?|xlsm|csv|tsv)$/i.test(name)) { await loadBrowserEngine("sheetjs"); const wb = window.XLSX.read(await file.arrayBuffer(), { type: "array", cellFormula: true, cellStyles: true, raw: false }); text = wb.SheetNames.map(sheet => { const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[sheet], { header: 1, raw: false, defval: "" }); const head = rows[0] || []; const preview = rows.slice(0, 120); const numeric = head.map((h,i)=>({name:String(h||`열${i+1}`), values:rows.slice(1).map(r=>Number(String(r[i]??"").replace(/,/g,""))).filter(Number.isFinite)})).filter(x=>x.values.length>2); const stats = numeric.slice(0,18).map(x=>{const v=x.values;const mean=v.reduce((a,b)=>a+b,0)/v.length;const variance=v.reduce((a,b)=>a+(b-mean)**2,0)/v.length;return `${x.name}: n=${v.length}, 평균=${mean.toPrecision(6)}, 표준편차=${Math.sqrt(variance).toPrecision(6)}, 최소=${Math.min(...v)}, 최대=${Math.max(...v)}`;}).join("\n"); return `시트: ${sheet}\n행 수: ${rows.length} · 열 수: ${head.length}\n열 이름: ${head.join(" | ")}\n${stats ? "수치 열 통계:\n"+stats+"\n" : ""}데이터 미리보기(최대 120행):\n${window.XLSX.utils.sheet_to_csv(window.XLSX.utils.aoa_to_sheet(preview), { FS: "," })}`; }).join("\n\n"); }
+      else if (/\.pptx$/i.test(name)) text = await extractPptx(file);
+      else if (/\.(zip|epub|3mf|odt|ods|odp|cbz)$/i.test(name)) text = await extractZip(file);
+      else if (/\.ipynb$/i.test(name)) { const notebook = JSON.parse(await file.text()); text = (notebook.cells || []).map((cell,i) => `[셀 ${i+1} · ${cell.cell_type}]\n${(cell.source || []).join("")}\n${(cell.outputs || []).map(o=>(o.text || []).join("")).join("\n")}`).join("\n\n"); }
+      else if (/\.obj$/i.test(name)) text = parseObj(await file.text());
+      else if (/\.stl$/i.test(name)) { const buf=await file.arrayBuffer(); text = parseStl(buf) + await analyzeStlWithThree(buf); }
+      else if (/\.(step|stp)$/i.test(name)) text = parseStep(await file.text());
+      else if (/\.dxf$/i.test(name)) {
+        const raw = await file.text();
+        try {
+          const DxfParser = await loadBrowserEngine("dxf");
+          const parsed = new DxfParser().parse(raw);
+          const entities = Array.isArray(parsed.entities) ? parsed.entities : [];
+          const counts = {}; entities.forEach(entity => { const key = String(entity.type || "UNKNOWN"); counts[key] = (counts[key] || 0) + 1; });
+          const layers = Object.keys(parsed.tables?.layer?.layers || {});
+          text = `DXF CAD 파서 분석\n엔터티 ${entities.length}개\n레이어: ${layers.join(", ") || "확인되지 않음"}\n엔터티 종류:\n${Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k}: ${v}`).join("\n")}\n\n파서 경고가 있을 수 있으며, 3D 솔리드와 일부 특수 엔터티는 지원되지 않을 수 있습니다.`;
+        } catch (error) { text = parseDxf(raw) + `\n\nDxf-Parser 추가 분석은 사용할 수 없어 텍스트 기반 분석으로 대체했습니다: ${error.message}`; }
+      }
+      else if (/\.(gltf)$/i.test(name)) { const g=JSON.parse(await file.text()); text=`glTF 3D 장면 분석\n장면: ${(g.scenes||[]).length}\n노드: ${(g.nodes||[]).length}\n메시: ${(g.meshes||[]).length}\n재질: ${(g.materials||[]).length}\n애니메이션: ${(g.animations||[]).length}\n\n${JSON.stringify(g).slice(0,20000)}`; }
+      else if (/\.glb$/i.test(name)) { const b=await file.arrayBuffer(); const v=new DataView(b); if(v.getUint32(0,true)!==0x46546c67) throw new Error("GLB 파일 헤더가 올바르지 않습니다."); const len=v.getUint32(12,true); const jsonText=new TextDecoder().decode(new Uint8Array(b,20,Math.min(len,b.byteLength-20))).replace(/\0+$/g,""); const g=JSON.parse(jsonText); text=`GLB 3D 장면 분석\n노드: ${(g.nodes||[]).length}\n메시: ${(g.meshes||[]).length}\n재질: ${(g.materials||[]).length}\n애니메이션: ${(g.animations||[]).length}\n${JSON.stringify(g).slice(0,18000)}`; }
+      else if (/\.ply$/i.test(name)) { const header=(await file.slice(0,5000).text()).split("end_header")[0]; text=`PLY 메시 헤더\n${header}`; }
+      else if (/\.(sqlite|sqlite3|db)$/i.test(name)) {
+        const SQL = await loadBrowserEngine("sqlite");
+        const db = new SQL.Database(new Uint8Array(await file.arrayBuffer()));
+        try {
+          const tables = db.exec("SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")[0]?.values || [];
+          const parts = [];
+          for (const [tableName, createSql] of tables.slice(0,40)) {
+            const safeName = String(tableName).replace(/\"/g, '\"\"');
+            const result = db.exec(`SELECT * FROM \"${safeName}\" LIMIT 30`)[0];
+            parts.push(`테이블: ${tableName}\n스키마: ${createSql || "확인 불가"}\n열: ${(result?.columns || []).join(" | ")}\n미리보기: ${JSON.stringify(result?.values || []).slice(0,5000)}`);
+          }
+          text = `SQLite 데이터베이스 분석\n테이블 수: ${tables.length}\n${parts.join("\n\n") || "사용자 테이블이 없습니다."}`;
+        } finally { db.close(); }
+      }
+      else if (/\.parquet$/i.test(name)) {
+        const parquet = await loadBrowserEngine("parquet");
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const metadata = parquet.parquetMetadata(bytes);
+        const schema = parquet.parquetSchema(metadata);
+        const columns = (schema.children || []).map(column => `${column.element?.name || column.name || "열"} (${column.element?.type || "type 미상"})`);
+        text = `Apache Parquet 파일 메타데이터\n행 수: ${String(metadata.num_rows)}\nRow groups: ${(metadata.row_groups || []).length}\n열 구조:\n${columns.join("\n")}\n\n대용량 전체 행 데이터는 메타데이터만 먼저 읽었습니다. 전체 표 분석은 CSV/Excel로 변환하거나 Python 분석 모드에서 진행할 수 있습니다.`;
+      }
+      else if (/\.(npy)$/i.test(name)) { const b=await file.arrayBuffer(); const t=new TextDecoder().decode(new Uint8Array(b,0,Math.min(b.byteLength,1000))); text=`NumPy NPY 파일\n파일 크기: ${b.byteLength} bytes\n헤더:\n${t.slice(0,900)}`; }
+      else if (/\.(npz)$/i.test(name)) text = `NumPy NPZ 압축 배열\n${await extractZip(file)}`;
+      else if (/\.(mp3|wav|m4a|aac|flac|ogg|opus|mp4|mov|mkv|webm|avi)$/i.test(name)) { const isAudio=/\.(mp3|wav|m4a|aac|flac|ogg|opus)$/i.test(name); const blob=URL.createObjectURL(file); try { const media=document.createElement(isAudio?"audio":"video"); await new Promise(resolve=>{media.onloadedmetadata=resolve;media.onerror=resolve;media.src=blob;}); text=`미디어 파일 메타데이터\n형식: ${ext}\n길이(초): ${Number.isFinite(media.duration)?media.duration.toFixed(2):"확인 불가"}\n크기: ${file.size} bytes\n${isAudio?"전송할 때 Whisper 음성 인식으로 한국어·영어 전사를 시도합니다.":"영상은 브라우저가 지원하는 코덱에 한해 대표 프레임을 추출합니다. 음성은 별도 오디오 파일을 첨부하면 Whisper로 전사할 수 있습니다."}`; if(isAudio) return {name:file.name,kind:"audio",text,engine:"Whisper 음성 인식 대기"}; } finally { URL.revokeObjectURL(blob); } }
+      else if (/\.(dwg|iges|igs|sat|sldprt|sldasm|f3d|3dm|blend|fbx|gcode|nc|mat|h5|hdf5|nc4|parquet|feather|fits|fit|dcm|dicom|las|laz|pcd|bag|rosbag|onnx|pt|pth|safetensors)$/i.test(name)) {
+        const header = new Uint8Array(await file.slice(0,4096).arrayBuffer());
+        text = `연구·CAD 바이너리 파일 메타데이터\n파일명: ${file.name}\n확장자: ${ext}\n크기: ${file.size.toLocaleString()} bytes\n헤더 64바이트(hex): ${[...header.slice(0,64)].map(x=>x.toString(16).padStart(2,"0")).join(" ")}\n\n이 파일은 브라우저 기본 파서가 헤더와 메타데이터만 확인했습니다. 전체 구조 해석은 분야별 전용 WASM 파서가 필요할 수 있습니다.`;
+      } else {
+        const header = new Uint8Array(await file.slice(0, Math.min(256, file.size)).arrayBuffer());
+        const printable = header.every(b => b === 9 || b === 10 || b === 13 || (b >= 32 && b <= 126));
+        if (printable) text = await file.text();
+        else throw new Error(`${file.name}: 현재 브라우저에 적합한 파서가 없습니다. 파일 형식과 용도를 알려주면 지원 가능한 변환 경로를 안내합니다. 원본 파일은 그대로 유지됩니다.`);
+      }
+      return { name: file.name, kind: "text", text: String(text).slice(0, 28000), engine: selectBrowserEngineLabel(name) };
+    }
+    function renderAttachments() {
+      const root = $("attachList"); root.replaceChildren();
+      state.files.forEach((file,index) => { const chip = document.createElement("span"); chip.className = "filechip"; chip.textContent = file.name; const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", file.name + " 첨부 취소"); remove.onclick = () => { state.files.splice(index,1); renderAttachments(); }; chip.append(remove); root.append(chip); });
+    }
+    async function attachFiles(fileList) {
+      const newFiles = [...fileList];
+      if (state.files.length + newFiles.length > 8) { toast("한 번에 최대 8개 파일까지 첨부할 수 있습니다."); return; }
+      const pendingBytes = state.files.reduce((n,x)=>n+(x.sourceFile?.size||0),0) + newFiles.reduce((n,x)=>n+x.size,0);
+      if (pendingBytes > 48 * 1024 * 1024) { toast("브라우저 메모리 보호를 위해 한 번에 첨부하는 전체 파일은 48MB 이하여야 합니다."); return; }
+      for (const file of newFiles) {
+        try {
+          const parsed = await extractFile(file);
+          if (parsed.kind === "image" && state.files.filter(x => x.kind === "image").length >= 4) { toast("이미지는 한 번에 최대 4장까지 첨부할 수 있습니다."); continue; }
+          parsed.sourceFile = file; state.files.push(parsed);
+        } catch (error) { toast(error.message); }
+      }
+      renderAttachments(); $("fileInput").value = ""; updateEngineStatus("첨부 파일에 맞는 브라우저 분석기를 자동 선택했습니다.");
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer); let binary = ""; const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      return btoa(binary);
+    }
+    async function transcribeAudioFile(file) {
+      if (!state.apiReady) throw new Error("음성 전사를 위해 AI 서버 연결이 필요합니다.");
+      if (file.size > 8 * 1024 * 1024) throw new Error(`${file.name}: 무료 음성 인식 경로는 파일당 8MB까지 지원합니다. 오디오를 압축하거나 짧게 나눠 주세요.`);
+      const audio = arrayBufferToBase64(await file.arrayBuffer());
+      const data = await apiPost("/api/transcribe", { audio, filename: file.name, language: "ko" });
+      return String(data.text || "").trim();
+    }
+    function detectRequestedExport(prompt) {
+      const p = String(prompt || "").toLowerCase();
+      if (!/(만들|생성|저장|내보내|변환|제작|파일로|파일\s*형식)/.test(p)) return "";
+      const map = [[/\bpdf\b|pdf로|pdf 파일/,"pdf"],[/pptx|파워포인트|프레젠테이션|발표자료/,"pptx"],[/xlsx|엑셀|스프레드시트|excel/,"xlsx"],[/docx|워드|word 문서/,"docx"],[/epub|전자책/,"epub"],[/odt/,"odt"],[/ods/,"ods"],[/odp/,"odp"],[/마크다운|markdown|\bmd\b/,"md"],[/노트북|ipynb|주피터/,"ipynb"],[/csv/,"csv"],[/json/,"json"],[/zip|압축 파일|프로젝트 묶음/,"zip"]];
+      return map.find(([regex])=>regex.test(p))?.[1] || "";
+    }
+    function filesForEngineContext() {
+      return state.files.map(file => `${file.name}: ${file.engine || "브라우저 기본 파서"}; kind=${file.kind}; extractedChars=${(file.text || "").length}; visual=${!!file.data}`).join("\n");
+    }
+    async function sendChat(prompt) {
+      const text = String(prompt || $("prompt").value).trim();
+      if ((!text && !state.files.length) || state.busy) return;
+      if (state.mode === "image") return sendImage(text);
+      if (state.mode === "code") return executeCode(text);
+      if (!state.apiReady) { toast("AI 백엔드가 아직 연결되지 않았습니다."); return; }
+      const images = state.files.filter(f => f.kind === "image");
+      const textFiles = state.files.filter(f => f.text && f.text.trim());
+      let enriched = text || "첨부한 자료를 분석해 주세요.";
+      if (textFiles.length) enriched += "\n\n[첨부 파일 내용]\n" + textFiles.map(f => `--- ${f.name} (${f.engine || "브라우저 분석기"}) ---\n${f.text}`).join("\n\n");
+      if (filesForEngineContext()) enriched += "\n\n[브라우저 도구 실행 기록]\n" + filesForEngineContext() + "\nAI는 이미 추출된 결과를 바탕으로 분석하며, 추가 작업이 필요한 경우 사용자에게 필요한 파일 형식·변환·검증 절차를 명확히 안내합니다.";
+      if (enriched.length > 120000) enriched = enriched.slice(0,120000) + "\n[입력 길이 제한으로 일부 내용 생략]";
+      addMessage("user", text || "첨부 파일 분석 요청" + (state.files.length ? ` (${state.files.length}개)` : ""));
+      const imageData = images.map(x => x.data).filter(Boolean);
+      if (imageData.length) addMessage("user", "이미지 첨부: " + images.map(x=>x.name).join(", "));
+      $("prompt").value = ""; const files = state.files.slice(); state.files = []; renderAttachments(); setBusy(true);
+      const typing = document.createElement("div"); typing.className = "typing"; typing.textContent = "Astro AI가 내용을 분석하고 있습니다…"; $("messages").append(typing); $("messages").scrollTop = $("messages").scrollHeight;
+      try {
+        const audioFiles = [
+          ...files.filter(f => f.kind === "audio" && f.sourceFile).map(f => ({name:f.name,file:f.sourceFile})),
+          ...files.filter(f => f.audioFile).map(f => ({name:f.name,file:f.audioFile}))
+        ];
+        for (const audio of audioFiles) {
+          typing.textContent = `${audio.name} 음성을 전사하고 있습니다…`;
+          try {
+            const transcript = await transcribeAudioFile(audio.file);
+            enriched += `\n\n[음성 전사 · ${audio.name}]\n${transcript || "전사된 음성이 없습니다."}`;
+          } catch (e) { enriched += `\n\n[음성 전사 · ${audio.name}]\n전사 실패: ${e.message}`; }
+        }
+        const data = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0 });
+        typing.remove(); addMessage("assistant", data.reply, "", data.sources || [], data.knowledgeSources || []); state.history.push({ role: "user", content: enriched }, { role: "assistant", content: data.reply }); state.history = state.history.slice(-40); state.lastOutput = data.reply; await persistConversation();
+        const wanted = detectRequestedExport(text);
+        if (wanted && $("exportType")) {
+          $("exportType").value = wanted;
+          try { await exportOutput(); toast(`${wanted.toUpperCase()} 파일을 브라우저에서 생성했습니다.`); }
+          catch (exportError) { toast(`${wanted.toUpperCase()} 자동 생성 실패: ${exportError.message}`); }
+        }
+        if (data.webSearchUnavailable && state.webSearch) toast("웹 검색 API 키가 설정되지 않았습니다.");
+      } catch (error) { typing.remove(); addMessage("assistant", "요청을 처리하지 못했습니다.\n\n" + error.message); toast(error.message); state.files = files; renderAttachments(); }
+      finally { setBusy(false); }
+    }
+    async function resizeReferenceImage(dataUrl) {
+      if (!dataUrl) return "";
+      const img = await new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = dataUrl; });
+      const scale = Math.min(1, 510 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", .88);
+    }
+    async function sendImage(prompt) {
+      if (state.files.filter(f=>f.kind === "image").length > 4) { toast("참조 이미지는 최대 4장까지 선택할 수 있습니다."); return; }
+      const text = String(prompt || "").trim(); if (!text) { toast("이미지 생성·편집 지시를 입력해 주세요."); return; }
+      if (!state.apiReady) { toast("AI 백엔드가 아직 연결되지 않았습니다."); return; }
+      const references = state.files.filter(f => f.kind === "image").slice(0, 4);
+      const reference = references[0];
+      if (state.files.some(f => f.kind === "text")) { toast("이미지 모드에서는 참조 이미지 파일만 첨부해 주세요."); return; }
+      addMessage("user", (reference ? `참조 이미지 ${references.length}장 편집: ` : "이미지 생성: ") + text); $("prompt").value = ""; state.files = []; renderAttachments(); setBusy(true);
+      const typing = document.createElement("div"); typing.className = "typing"; typing.textContent = reference ? "참조 이미지를 반영해 편집하고 있습니다…" : "이미지를 생성하고 있습니다…"; $("messages").append(typing);
+      try {
+        const imageData = references.length ? await Promise.all(references.map(item => resizeReferenceImage(item.data))) : [];
+        const data = await apiPost("/api/image", { prompt: text, imageData }); typing.remove();
+        const imageNote = reference ? `참조 이미지 ${references.length}장 편집이 완료되었습니다.` : "이미지 생성이 완료되었습니다.";
+        addMessage("assistant", imageNote, data.image); state.imageResult = data.image; state.lastOutput = text;
+        state.history.push({ role: "user", content: (reference ? `참조 이미지 ${references.length}장 편집: ` : "이미지 생성: ") + text }, { role: "assistant", content: imageNote + " (이미지는 현재 브라우저에서 확인·저장)" }); state.history = state.history.slice(-40); await persistConversation();
+      } catch (error) { typing.remove(); addMessage("assistant", "이미지 생성·편집에 실패했습니다.\n\n" + error.message); toast(error.message); }
+      finally { setBusy(false); }
+    }
+    async function executeCode(code) {
+      if (state.researchPolicy?.codeAssistance === false) { toast("운영담당자 연구 정책에서 코드 실행 지원이 비활성화되어 있습니다."); return; }
+      if (!code.trim()) { toast("실행할 Python 코드를 입력해 주세요."); return; }
+      if (code.length > 24000) { toast("코드는 24,000자 이내로 입력해 주세요."); return; }
+      addMessage("user", "Python 코드 실행 요청\n" + code); $("prompt").value = ""; setBusy(true);
+      const typing = document.createElement("div"); typing.className = "typing"; typing.textContent = "브라우저 Worker에서 Python 실행 환경을 준비하고 있습니다…"; $("messages").append(typing);
+      let worker;
+      try {
+        worker = new Worker(new URL("./pyodide-worker.mjs", import.meta.url), { type: "module", name: "astro-ai-python" });
+        const inputFiles = [];
+        let inputTotal = 0;
+        for (const item of state.files) {
+          if (!item.sourceFile) continue;
+          if (item.sourceFile.size > 12 * 1024 * 1024 || inputTotal + item.sourceFile.size > 24 * 1024 * 1024) { toast(`${item.name}: 브라우저 Python 전달 용량(파일 12MB, 총 24MB)을 초과해 제외했습니다.`); continue; }
+          inputTotal += item.sourceFile.size;
+          inputFiles.push({ name: item.name, data: new Uint8Array(await item.sourceFile.arrayBuffer()) });
+        }
+        const transfer = inputFiles.map(f => f.data.buffer);
+        const data = await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => { worker.terminate(); reject(new Error("Python 실행이 180초를 초과해 종료되었습니다.")); }, 180000);
+          worker.onmessage = event => { if (event.data?.id !== 1) return; clearTimeout(timer); event.data.error ? reject(new Error(event.data.error)) : resolve(event.data); };
+          worker.onerror = event => { clearTimeout(timer); reject(new Error(event.message || "Pyodide Worker 오류")); };
+          worker.postMessage({ id: 1, python: code, files: inputFiles }, transfer);
+        });
+        const output = `[Pyodide 실행 결과]\n\n[표준 출력]\n${data.stdout || (data.result ? String(data.result) : "(출력 없음)")}\n\n[진단]\n${data.stderr || "(오류 없음)"}`;
+        typing.remove(); const box = addMessage("assistant", output); state.lastOutput = output;
+        if (Array.isArray(data.files) && data.files.length) {
+          const downloads = document.createElement("div");
+          for (const file of data.files) {
+            const blob = new Blob([file.data], { type: file.mime || "application/octet-stream" }); const url = URL.createObjectURL(blob);
+            const link = document.createElement("a"); link.className = "msgdownload"; link.href = url; link.download = file.name; link.textContent = `↓ ${file.name}`; downloads.append(link);
+          }
+          box.querySelector(".msgcontent").append(downloads);
+        }
+        state.history.push({ role: "user", content: "Python 코드 실행: " + code }, { role: "assistant", content: output + (data.files?.length ? "\n생성 파일: " + data.files.map(f=>f.name).join(", ") : "") }); state.history = state.history.slice(-40); await persistConversation();
+      } catch (error) { typing.remove(); addMessage("assistant", "코드 실행을 완료하지 못했습니다.\n" + error.message); toast(error.message); }
+      finally { worker?.terminate(); setBusy(false); }
+    }
+    const scriptLoadPromises = new Map();
+    async function ensureScript(src) {
+      if (scriptLoadPromises.has(src)) return scriptLoadPromises.get(src);
+      const task = new Promise((resolve, reject) => {
+        const existing = [...document.scripts].find(x => x.src === src && x.dataset.loaded === "yes");
+        if (existing) { resolve(); return; }
+        const script = document.createElement("script"); script.src = src; script.async = true; script.crossOrigin = "anonymous";
+        script.onload = () => { script.dataset.loaded = "yes"; resolve(); };
+        script.onerror = () => reject(new Error(`외부 브라우저 엔진을 불러오지 못했습니다: ${src}`));
+        document.head.append(script);
+      }).catch(error => { scriptLoadPromises.delete(src); throw error; });
+      scriptLoadPromises.set(src, task); return task;
+    }
+    async function exportPdf(content) {
+      await loadBrowserEngine("pdfExport");
+      if (!window.html2pdf) throw new Error("PDF 생성 도구를 불러오지 못했습니다.");
+      const node = document.createElement("article");
+      node.style.cssText = "background:#fff;color:#172338;padding:24mm 20mm;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;font-size:11pt;line-height:1.75;overflow-wrap:anywhere";
+      const title = document.createElement("h1"); title.textContent = "ASTRO AI 연구 결과";
+      title.style.cssText = "font-size:22pt;color:#17385f;border-bottom:2px solid #4a83bd;padding-bottom:8mm;margin:0 0 10mm";
+      node.append(title);
+      let list = null;
+      for (const raw of String(content).replace(/\r/g, "").split("\n")) {
+        const line = raw.trim();
+        if (!line) { list = null; continue; }
+        if (/^#{1,3}\s+/.test(line)) {
+          list = null;
+          const level = Math.min(3, (line.match(/^#+/) || ["#"])[0].length);
+          const heading = document.createElement(`h${level + 1}`);
+          heading.textContent = line.replace(/^#{1,3}\s+/, "");
+          heading.style.cssText = `color:${level === 1 ? "#17385f" : "#315b84"};font-size:${level === 1 ? "17pt" : level === 2 ? "14pt" : "12pt"};margin:8mm 0 3mm;break-after:avoid`;
+          node.append(heading);
+        } else if (/^[-*+]\s+/.test(line) || /^\d+[.)]\s+/.test(line)) {
+          if (!list) { list = document.createElement("ul"); list.style.cssText = "padding-left:8mm;margin:2mm 0 4mm"; node.append(list); }
+          const item = document.createElement("li"); item.textContent = line.replace(/^[-*+]\s+/, "").replace(/^\d+[.)]\s+/, "");
+          item.style.cssText = "margin:1.5mm 0;break-inside:avoid"; list.append(item);
+        } else {
+          list = null;
+          const paragraph = document.createElement("p"); paragraph.textContent = line;
+          paragraph.style.cssText = "margin:0 0 3mm;white-space:pre-wrap"; node.append(paragraph);
+        }
+      }
+      const footer = document.createElement("p"); footer.textContent = `ASTRO · ${new Date().toLocaleDateString("ko-KR")}`;
+      footer.style.cssText = "margin-top:12mm;padding-top:4mm;border-top:1px solid #d7e0eb;text-align:right;color:#75869a;font-size:9pt"; node.append(footer);
+      document.body.append(node);
+      try {
+        await window.html2pdf().set({ margin: 0, filename: "astro-ai-result.pdf", image: { type: "jpeg", quality: .94 }, html2canvas: { scale: 1.6, useCORS: true, backgroundColor: "#ffffff" }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }, pagebreak: { mode: ["css", "legacy"] } }).from(node).save();
+      } finally { node.remove(); }
+    }
+    async function exportPptx(content) {
+      await loadBrowserEngine("pptx");
+      const Pptx = window.pptxgen || window.PptxGenJS; if (!Pptx) throw new Error("PowerPoint 생성 도구를 불러오지 못했습니다.");
+      const deck = new Pptx(); deck.layout = "LAYOUT_WIDE"; deck.author = "ASTRO"; deck.subject = "Astro AI 연구 결과"; deck.title = "Astro AI 결과"; deck.theme = { headFontFace: "Malgun Gothic", bodyFontFace: "Malgun Gothic", lang: "ko-KR" };
+      const lines = String(content).replace(/\r/g, "").split("\n");
+      const sections = []; let sectionTitle = "연구 결과"; let block = [];
+      const pushSection = () => { if (block.some(x => x.trim())) sections.push({ title: sectionTitle, lines: block.slice() }); block = []; };
+      for (const line of lines) {
+        if (/^#{1,2}\s+/.test(line)) { pushSection(); sectionTitle = line.replace(/^#{1,2}\s+/, "").trim().slice(0, 80) || "연구 결과"; }
+        else block.push(line);
+      }
+      pushSection();
+      if (!sections.length) sections.push({ title: "연구 결과", lines: lines });
+      const cover = deck.addSlide(); cover.background = { color: "081B34" };
+      cover.addText("ASTRO AI", { x: .8, y: 1.25, w: 11.7, h: .55, fontFace: "Malgun Gothic", fontSize: 16, color: "75B9FF", charSpacing: 3 });
+      cover.addText("연구 결과 보고서", { x: .8, y: 2.15, w: 11.7, h: 1.0, fontFace: "Malgun Gothic", fontSize: 30, bold: true, color: "FFFFFF" });
+      cover.addText(new Date().toLocaleDateString("ko-KR"), { x: .8, y: 6.55, w: 11.7, h: .3, fontFace: "Malgun Gothic", fontSize: 10, color: "B7CBE5" });
+      const contentBottom = 6.85;
+      let slideCount = 0;
+      for (const section of sections) {
+        let slide = null, y = 1.18;
+        const startSlide = () => {
+          slide = deck.addSlide(); slide.background = { color: "F7FAFE" }; slideCount += 1;
+          slide.addText(section.title, { x: .55, y: .35, w: 12.2, h: .55, fontFace: "Malgun Gothic", fontSize: 22, color: "183A62", margin: 0, fit: "shrink" });
+          y = 1.18;
+        };
+        const addFooter = () => slide.addText(`ASTRO AI  ·  ${slideCount}`, { x: 10.4, y: 7.15, w: 2.4, h: .2, fontFace: "Malgun Gothic", fontSize: 8, color: "70839A", align: "right" });
+        startSlide();
+        for (const raw of section.lines) {
+          const line = raw.trim(); if (!line) continue;
+          const bullet = /^[-*+]\s+/.test(line) || /^\d+[.)]\s+/.test(line);
+          const text = line.replace(/^[-*+]\s+/, "").replace(/^\d+[.)]\s+/, "").replace(/^>\s*/, "");
+          const visualLines = Math.max(1, Math.ceil(text.length / 76));
+          const height = Math.min(1.35, .30 * visualLines + .1);
+          if (y + height > contentBottom && y > 1.18) { addFooter(); startSlide(); }
+          slide.addText(text, { x: bullet ? .9 : .7, y, w: bullet ? 11.55 : 11.9, h: height, fontFace: "Malgun Gothic", fontSize: 13, color: "1D2A3A", valign: "mid", margin: .04, bullet: bullet ? { indent: 12 } : undefined, fit: "shrink", breakLine: false });
+          y += height + .09;
+        }
+        addFooter();
+      }
+      await deck.writeFile({ fileName: "astro-ai-result.pptx" });
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+    async function makeOdf(content, kind) {
+      await loadBrowserEngine("jszip");
+      if(!window.JSZip) throw new Error("ODF ZIP 엔진을 불러오지 못했습니다.");
+      const zip = new window.JSZip();
+      const mime = kind === "text" ? "application/vnd.oasis.opendocument.text" : kind === "spreadsheet" ? "application/vnd.oasis.opendocument.spreadsheet" : "application/vnd.oasis.opendocument.presentation";
+      zip.file("mimetype", mime, {compression:"STORE"});
+      zip.folder("META-INF").file("manifest.xml", `<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="${mime}"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>`);
+      const lines=String(content).replace(/\r/g,"").split("\n");
+      let body="";
+      if(kind==="text") {
+        body=lines.map(line=>/^#{1,6}\s/.test(line)?`<text:h text:outline-level="${(line.match(/^#+/)[0].length)}">${escapeHtml(line.replace(/^#+\s*/,""))}</text:h>`:`<text:p>${escapeHtml(line)||" "}</text:p>`).join("");
+        body=`<office:body><office:text>${body}</office:text></office:body>`;
+      } else if(kind==="spreadsheet") {
+        const rows=lines.map(line=>line.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(cell=>cell.replace(/^"|"$/g,"")));
+        body=`<office:body><office:spreadsheet><table:table table:name="ASTRO AI">${rows.map(row=>`<table:table-row>${row.map(cell=>`<table:table-cell office:value-type="string"><text:p>${escapeHtml(cell)}</text:p></table:table-cell>`).join("")}</table:table-row>`).join("")}</table:table></office:spreadsheet></office:body>`;
+      } else {
+        const sections=[];let title="연구 결과",block=[];
+        const push=()=>{sections.push({title,lines:block});block=[];};
+        for(const line of lines){if(/^#{1,2}\s+/.test(line)){if(block.length||sections.length)push();title=line.replace(/^#+\s*/,"").slice(0,100); }else block.push(line);} if(block.length||!sections.length)push();
+        body=`<office:body><office:presentation>${sections.map((sec,i)=>`<draw:page draw:name="page${i+1}" draw:style-name="dp1" draw:master-page-name="Default"><draw:frame draw:style-name="gr1" draw:name="Title${i+1}" text:anchor-type="page" svg:x="1cm" svg:y="1cm" svg:width="24cm" svg:height="2cm"><draw:text-box><text:p>${escapeHtml(sec.title)}</text:p></draw:text-box></draw:frame><draw:frame draw:style-name="gr1" draw:name="Body${i+1}" text:anchor-type="page" svg:x="1.5cm" svg:y="3.3cm" svg:width="22.5cm" svg:height="13cm"><draw:text-box>${sec.lines.map(x=>`<text:p>${escapeHtml(x)||" "}</text:p>`).join("")}</draw:text-box></draw:frame></draw:page>`).join("")}</office:presentation></office:body>`;
+      }
+      const ns='xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"';
+      zip.file("content.xml",`<?xml version="1.0" encoding="UTF-8"?><office:document-content ${ns} office:version="1.3">${body}</office:document-content>`);
+      zip.file("styles.xml",`<?xml version="1.0" encoding="UTF-8"?><office:document-styles ${ns} office:version="1.3"><office:styles/><office:automatic-styles><style:style style:name="gr1" style:family="graphic"><style:graphic-properties draw:stroke="none" draw:fill="none"/></style:style><style:style style:name="dp1" style:family="drawing-page"/></office:automatic-styles><office:master-styles><style:master-page style:name="Default"/></office:master-styles></office:document-styles>`);
+      zip.file("meta.xml",`<?xml version="1.0" encoding="UTF-8"?><office:document-meta ${ns} office:version="1.3"><office:meta><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">ASTRO AI 연구 결과</dc:title><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">ASTRO AI</dc:creator></office:meta></office:document-meta>`);
+      return zip.generateAsync({type:"blob",mimeType:mime});
+    }
+    async function makeEpub(content) {
+      await loadBrowserEngine("jszip");
+      if(!window.JSZip)throw new Error("EPUB 생성 ZIP 엔진을 불러오지 못했습니다.");
+      const zip=new window.JSZip();zip.file("mimetype","application/epub+zip",{compression:"STORE"});
+      zip.folder("META-INF").file("container.xml",`<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
+      const esc=escapeHtml(content).replace(/\r?\n/g,"<br/>"), body=`<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>ASTRO AI 연구 결과</title><meta charset="utf-8"/></head><body><h1>ASTRO AI 연구 결과</h1><p>${esc}</p></body></html>`;
+      const o=zip.folder("OEBPS");o.file("chapter.xhtml",body);o.file("nav.xhtml",`<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>목차</title></head><body><nav epub:type="toc"><h1>목차</h1><ol><li><a href="chapter.xhtml">연구 결과</a></li></ol></nav></body></html>`);
+      o.file("content.opf",`<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">astro-ai-${Date.now()}</dc:identifier><dc:title>ASTRO AI 연구 결과</dc:title><dc:language>ko</dc:language><dc:creator>ASTRO AI</dc:creator></metadata><manifest><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/></manifest><spine><itemref idref="chapter"/></spine></package>`);
+      return zip.generateAsync({type:"blob",mimeType:"application/epub+zip"});
+    }
+    async function exportProjectZip(content) {
+      await loadBrowserEngine("jszip");
+      if (!window.JSZip) throw new Error("프로젝트 ZIP 엔진을 불러오지 못했습니다.");
+      const zip = new window.JSZip();
+      const source = String(content || "");
+      const used = new Set(); let index = 0;
+      const languageExt = {python:"py",py:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",tsx:"tsx",jsx:"jsx",html:"html",css:"css",json:"json",yaml:"yaml",yml:"yml",toml:"toml",sql:"sql",bash:"sh",sh:"sh",powershell:"ps1",ps1:"ps1",c:"c",cpp:"cpp",java:"java",go:"go",rust:"rs",rs:"rs",r:"r",matlab:"m",m:"m",scad:"scad",xml:"xml",svg:"svg",mermaid:"mmd",dxf:"dxf",step:"step",stp:"stp",obj:"obj",mtl:"mtl",stl:"stl",gltf:"gltf",ply:"ply",vtk:"vtk",vtu:"vtu",msh:"msh",inp:"inp",bdf:"bdf",pdb:"pdb",cif:"cif",mol:"mol",sdf:"sdf",geojson:"geojson",kml:"kml",gpx:"gpx",rmd:"rmd",qmd:"qmd",graphql:"graphql",proto:"proto",dockerfile:"dockerfile",makefile:"makefile"};
+      const cleanName = value => String(value || "").replace(/^['"`]+|['"`]+$/g,"").replace(/\\/g,"/").split("/").map(part=>part.replace(/[^\p{L}\p{N}._-]/gu,"_")).filter(part=>part && part!=="." && part!=="..").join("/").slice(0,160) || `file-${++index}.txt`;
+      const named = /(?:^|\n)(?:#{1,6}\s*)?(?:파일명\s*:\s*|File\s*:\s*|===\s*FILE\s*:\s*)([^\n]+)\s*\n```[^\n]*\n([\s\S]*?)```/gi;
+      for (const match of source.matchAll(named)) { const name=cleanName(match[1]); if(!used.has(name)){zip.file(name,match[2]);used.add(name);} }
+      if (!used.size) {
+        const fences = /```([A-Za-z0-9_+.-]*)\s*\n([\s\S]*?)```/g;
+        for (const match of source.matchAll(fences)) {
+          const ext = languageExt[match[1].toLowerCase()] || "txt";
+          const name = `src/file-${String(++index).padStart(2,"0")}.${ext}`;
+          zip.file(name,match[2]); used.add(name);
+        }
+      }
+      if (!used.size) zip.file("result.md", source);
+      zip.file("README.md", `# ASTRO AI 프로젝트 결과\n\n생성 시각: ${new Date().toISOString()}\n\n원본 AI 답변 및 파일 목록을 확인하세요.\n\n${source.slice(0,40000)}`);
+      const blob = await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
+      downloadBlob(blob,"astro-ai-project.zip");
+    }
+    async function exportOutput() {
+      let content = state.lastOutput;
+      if (!content) { toast("저장할 AI 결과가 없습니다."); return; }
+      const ext = $("exportType").value;
+      if (["py","js","html","json","csv","css","ts","tsx","jsx","c","cpp","h","java","go","rs","sh","ps1","sql","r","m","scad","gcode","svg","mermaid","xml","yaml","toml","ini","geojson","kml","gpx","dxf","step","stp","obj","mtl","stl","gltf","ply","vtk","vtu","msh","inp","bdf","pdb","cif","mol","sdf","ics","vcf","bib","rst","adoc"].includes(ext)) {
+        const fenced = content.match(new RegExp("```(?:" + ext + "|[a-zA-Z0-9_-]*)\\s*\\n([\\s\\S]*?)```", "i"));
+        if (fenced) content = fenced[1];
+      }
+      if (ext === "zip") { try { await exportProjectZip(content); } catch (e) { toast(e.message); } return; }
+      if (ext === "pdf") { try { await exportPdf(content); } catch (e) { toast(e.message); } return; }
+      if (ext === "pptx") { try { await exportPptx(content); } catch (e) { toast(e.message); } return; }
+      if (["odt","ods","odp"].includes(ext)) { try { const kind=ext==="odt"?"text":ext==="ods"?"spreadsheet":"presentation"; downloadBlob(await makeOdf(content,kind),`astro-ai-result.${ext}`); } catch(e) { toast(e.message); } return; }
+      if (ext === "epub") { try { downloadBlob(await makeEpub(content),"astro-ai-result.epub"); } catch(e) { toast(e.message); } return; }
+      if (["tex","xml","yaml","yml","jsonl","sql","r","m","scad","gcode","srt","vtt","svg","mermaid","drawio","toml","ini","css","ts","tsx","jsx","c","cpp","h","java","go","rs","sh","ps1","geojson","kml","gpx","dxf","step","stp","obj","mtl","stl","gltf","ply","vtk","vtu","msh","inp","bdf","pdb","cif","mol","sdf","ics","vcf","bib","rst","adoc"].includes(ext)) {
+        const mime = ({xml:"application/xml;charset=utf-8",jsonl:"application/x-ndjson;charset=utf-8",svg:"image/svg+xml;charset=utf-8",geojson:"application/geo+json;charset=utf-8",gltf:"model/gltf+json;charset=utf-8",dxf:"image/vnd.dxf",step:"model/step",stp:"model/step",obj:"text/plain;charset=utf-8",mtl:"text/plain;charset=utf-8",stl:"model/stl",ply:"text/plain;charset=utf-8",drawio:"application/xml;charset=utf-8",ics:"text/calendar;charset=utf-8",vcf:"text/vcard;charset=utf-8",css:"text/css;charset=utf-8",srt:"application/x-subrip;charset=utf-8",vtt:"text/vtt;charset=utf-8"})[ext] || "text/plain;charset=utf-8";
+        downloadBlob(new Blob([content],{type:mime}),`astro-ai-result.${ext}`); return;
+      }
+      if (ext === "rtf") { const escaped=String(content).replace(/\\/g,"\\\\").replace(/\{/g,"\\{").replace(/\}/g,"\\}").replace(/\r?\n/g,"\\par\n"); const rtf=String.raw`{\rtf1\ansi\deff0{\fonttbl{\f0 Arial;}}\f0\fs22 ${escaped}}`; downloadBlob(new Blob([rtf],{type:"application/rtf"}),"astro-ai-result.rtf"); return; }
+      let blob;
+      let filename = `astro-ai-result.${ext}`;
+      if (ext === "docx") {
+        await loadBrowserEngine("jszip");
+        if (!window.JSZip) { toast("Word 생성 라이브러리를 불러오지 못했습니다."); return; }
+        const xmlEscape = value => String(value).replace(/[&<>\"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;", "'":"&apos;"}[ch]));
+        const paragraphs = content.split(/\r?\n/).map(line => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line || " ")}</w:t></w:r></w:p>`).join("");
+        const zip = new window.JSZip();
+        zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+        zip.folder("_rels").file(".rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+        zip.folder("word").file("document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`);
+        const buffer = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+        blob = buffer;
+      } else if (ext === "xlsx") {
+        await loadBrowserEngine("sheetjs");
+        if (!window.XLSX) { toast("Excel 생성 라이브러리를 불러오지 못했습니다."); return; }
+        const rows = [["Astro AI 결과"], ...content.split(/\r?\n/).map(line => [line])];
+        const sheet = window.XLSX.utils.aoa_to_sheet(rows);
+        sheet["!cols"] = [{ wch: 100 }];
+        const workbook = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(workbook, sheet, "Astro AI");
+        blob = new Blob([window.XLSX.write(workbook, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      } else if (ext === "ipynb") {
+        const notebook={cells:[{cell_type:"markdown",metadata:{},source:["# ASTRO AI 연구 결과\n"]},{cell_type:"code",execution_count:null,metadata:{},outputs:[],source:content.split(/\r?\n/).map(x=>x+"\n")}],metadata:{kernelspec:{display_name:"Python 3",language:"python",name:"python3"},language_info:{name:"python"}},nbformat:4,nbformat_minor:5};
+        blob=new Blob([JSON.stringify(notebook,null,2)],{type:"application/x-ipynb+json"});
+      } else {
+        const mime = ext === "html" ? "text/html;charset=utf-8" : ext === "json" ? "application/json;charset=utf-8" : ext === "csv" ? "text/csv;charset=utf-8" : "text/plain;charset=utf-8";
+        blob = new Blob([content], { type: mime });
+      }
+      downloadBlob(blob, filename);
+    }
+    const POLICY_DEFAULTS = { reasoningDepth:"maximum", detailLevel:"academic", archiveSearch:true, sourceCitations:true, engineeringResearch:true, scienceResearch:true, mathVerification:true, codeAssistance:true, webResearch:true, multimodalAnalysis:true, fileAnalysis:true, collaborativeReview:true };
+    function policyFormValues() {
+      const values={reasoningDepth:$("policyReasoning").value,detailLevel:$("policyDetail").value};
+      document.querySelectorAll("[data-policy]").forEach(el=>values[el.dataset.policy]=el.checked); return values;
+    }
+    function fillPolicyForm(values={}) {
+      const v={...POLICY_DEFAULTS,...values}; $("policyReasoning").value=v.reasoningDepth; $("policyDetail").value=v.detailLevel;
+      document.querySelectorAll("[data-policy]").forEach(el=>el.checked=!!v[el.dataset.policy]);
+    }
+    async function loadPolicy() {
+      $("policyState").textContent="서버에서 운영 정책을 불러오는 중…";
+      const result=await apiPost("/api/research-policy",{action:"get"}); fillPolicyForm(result.settings||{}); $("policyState").textContent=result.editable?"운영담당자 권한 확인 완료 · 변경 사항을 저장할 수 있습니다.":"읽기 전용 정책입니다.";
+    }
+    async function openPolicy() {
+      if(state.role!=="운영담당자"){toast("운영담당자만 연구 정책을 변경할 수 있습니다.");return;}
+      try{await loadPolicy();$("policyDialog").showModal();}catch(e){toast(e.message);}
+    }
+    async function savePolicy() {
+      if(state.role!=="운영담당자"){toast("운영담당자만 저장할 수 있습니다.");return;}
+      $("savePolicyBtn").disabled=true;$("policyState").textContent="저장 중…";
+      try{const result=await apiPost("/api/research-policy",{action:"save",settings:policyFormValues()});fillPolicyForm(result.settings);state.researchPolicy=result.settings;applyResearchPolicyUi();$("policyState").textContent="저장 완료 · 다음 AI 요청부터 적용됩니다.";toast("Astro AI 연구 정책을 저장했습니다.");}
+      catch(e){$("policyState").textContent=e.message;toast(e.message);}finally{$("savePolicyBtn").disabled=false;}
+    }
+    function applyResearchPolicyUi() {
+      const policy = state.researchPolicy;
+      if (!policy) return;
+      const disabled = {
+        files: policy.fileAnalysis === false,
+        image: policy.multimodalAnalysis === false,
+        code: policy.codeAssistance === false
+      };
+      document.querySelectorAll("[data-mode]").forEach(button => {
+        const mode = button.dataset.mode;
+        button.classList.toggle("hidden", !!disabled[mode]);
+      });
+      if (disabled[state.mode]) switchMode("chat");
+    }
+    function switchMode(mode) {
+      const policy = state.researchPolicy;
+      if (policy && ((mode === "files" && !policy.fileAnalysis) || (mode === "image" && !policy.multimodalAnalysis) || (mode === "code" && !policy.codeAssistance))) {
+        toast("운영담당자 연구 정책에서 해당 기능이 비활성화되어 있습니다."); return;
+      }
+      state.mode = mode; document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      const titles = { chat: "AI 대화", files: "파일 분석·작성", image: "이미지 생성·편집", research: "연구 모드", code: "Python 코드 실행" };
+      const placeholders = { chat: "Astro AI에게 무엇이든 요청하세요…", files: "분석할 자료를 첨부하거나 만들 파일의 내용을 설명하세요…", image: "참조 이미지 최대 4장을 첨부한 뒤 바꿀 부분을 설명하거나 새 이미지를 묘사하세요…", research: "연구 질문과 분석할 내용을 입력하세요…", code: "실행할 Python 코드를 입력하세요…" };
+      $("viewTitle").textContent = titles[mode]; $("prompt").placeholder = placeholders[mode];
+      $("sendBtn").disabled = (!state.apiReady && mode !== "code") || !state.user || state.busy;
+      $("composerHint").textContent = mode === "image" ? "참조 이미지를 최대 4장 첨부하면 함께 반영해 편집을 시도합니다." : mode === "code" ? "Pyodide가 사용자 브라우저의 Worker에서 Python을 실행합니다. import된 지원 패키지는 자동 로드되며 /astro_output 폴더에 만든 파일은 다운로드할 수 있습니다." : "PDF·Office·압축·코드·연구 데이터·CAD·3D·이미지·미디어 파일을 브라우저 엔진이 자동 판별합니다. 엔진은 필요할 때만 불러오며 Docker 설치가 필요하지 않습니다. 연구 모드에서는 정책이 허용된 범위에서 웹 검색을 수행합니다.";
+    }
+
+    $("attachBtn").onclick = () => $("fileInput").click();
+    $("fileInput").onchange = e => attachFiles(e.target.files);
+    $("sendBtn").onclick = () => sendChat();
+    $("prompt").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); } });
+    $("exportBtn").onclick = exportOutput; $("saveBtn").onclick = exportOutput;
+    $("newChat").onclick = startNewConversation;
+    $("clearChat").onclick = startNewConversation;
+    $("webSearchBtn").onclick = () => { state.webSearch = !state.webSearch; $("webSearchBtn").classList.toggle("active", state.webSearch); $("webSearchBtn").textContent = state.webSearch ? "⌕ 웹 검색 ON" : "⌕ 웹 검색 OFF"; };
+    if ($("fileEngineState")) updateEngineStatus();
+    $("openPolicyBtn").onclick = openPolicy; $("closePolicyBtn").onclick = () => $("policyDialog").close();
+    $("reloadPolicyBtn").onclick = loadPolicy; $("savePolicyBtn").onclick = savePolicy;
+    async function syncArchiveAttachmentText() {
+      const snapshot = await getDocs(query(collection(state.db, "archive"), limit(500)));
+      const records = [];
+      let skipped = 0, failed = 0, totalFiles = 0;
+      const allowedStorageHost = hostname => hostname === "pxxyckyltonpcmrzbrkk.supabase.co" || hostname === "firebasestorage.googleapis.com" || hostname === "storage.googleapis.com" || hostname.endsWith(".firebasestorage.app");
+      for (const archiveDoc of snapshot.docs) {
+        const archive = archiveDoc.data() || {};
+        const files = Array.isArray(archive.files) ? archive.files : [];
+        for (const item of files) {
+          if (totalFiles >= 500) { skipped++; continue; }
+          const fileName = String(item?.name || item?.filename || "").slice(0, 160);
+          const fileUrl = String(item?.url || "");
+          if (!fileName || !fileUrl) { skipped++; continue; }
+          let url;
+          try { url = new URL(fileUrl); } catch { skipped++; continue; }
+          if (url.protocol !== "https:" || !allowedStorageHost(url.hostname)) { skipped++; continue; }
+          if (!/\.(pdf|docx?|xlsx?|xlsm|pptx?|odt|ods|odp|rtf|epub|zip|cbz|3mf|txt|md|mdx|csv|tsv|json|jsonl|ipynb|py|js|mjs|ts|tsx|jsx|html|htm|css|xml|ya?ml|log|ini|cfg|toml|sql|sh|java|c|h|cpp|go|rs|r|m|tex|bib|rst|scad|gcode|nc|step|stp|iges|igs|dxf|stl|obj|mtl|ply|gltf|glb|npy|npz|mat|h5|hdf5|parquet|sqlite3?|db|fits|srt|vtt|mp3|wav|m4a|mp4|mov|mkv|webm|png|jpe?g|webp|gif|bmp|tiff?)$/i.test(fileName)) { skipped++; continue; }
+          totalFiles++;
+          try {
+            const response = await fetch(url.href, { method: "GET", redirect: "follow" });
+            if (!response.ok) throw new Error("자료 파일 다운로드 실패");
+            const finalUrl = new URL(response.url || url.href);
+            if (finalUrl.protocol !== "https:" || !allowedStorageHost(finalUrl.hostname)) throw new Error("허용되지 않은 파일 저장소로 이동했습니다.");
+            const blob = await response.blob();
+            if (!blob.size || blob.size > 24 * 1024 * 1024) throw new Error("파일 크기 제한");
+            const file = new File([blob], fileName, { type: blob.type || "application/octet-stream" });
+            const extracted = await extractFile(file);
+            if (!extracted.text || extracted.text.trim().length < 40) { skipped++; continue; }
+            records.push({ sourceId: archiveDoc.id, title: String(archive.title || "부서 아카이브 자료"), dept: String(archive.dept || ""), kind: String(archive.kind || ""), fileName, text: extracted.text.slice(0, 10000) });
+          } catch (error) { failed++; }
+        }
+      }
+      if (!records.length && failed > 0) {
+        return { message: `첨부파일 본문을 가져오지 못했습니다. ${failed}개 다운로드/분석 실패, ${skipped}개 제외. 기존 첨부파일 색인은 유지했습니다.` };
+      }
+      let imported = 0;
+      const acceptedFiles = [];
+      for (let i = 0; i < records.length; i += 12) {
+        const batch = records.slice(i, i + 12);
+        const result = await apiPost("/api/knowledge/import-archive", { records: batch, completeSync: false, activeFiles: [] });
+        imported += result.imported || 0;
+        acceptedFiles.push(...(Array.isArray(result.acceptedFiles) ? result.acceptedFiles : []));
+      }
+      if (failed === 0) {
+        await apiPost("/api/knowledge/import-archive", { records: [], completeSync: true, activeFiles: acceptedFiles });
+      }
+      return { message: `텍스트 아카이브 파일 ${imported}개를 추가 색인했습니다. 실패 ${failed}개, 형식·빈 문서 제외 ${skipped}개. ${failed ? "일부 파일을 가져오지 못해 이전 색인은 보존했습니다." : "이전 첨부파일 색인을 최신 목록에 맞춰 정리했습니다."}` };
+    }
+    $("syncKnowledgeBtn").onclick = async () => {
+      $("syncKnowledgeBtn").disabled = true;
+      $("knowledgeState").textContent = "공개 자료·부서 아카이브 메타데이터를 동기화하고 있습니다…";
+      try {
+        const result = await apiPost("/api/knowledge/sync", {});
+        $("knowledgeState").textContent = result.message;
+        const archiveResult = await syncArchiveAttachmentText();
+        $("knowledgeState").textContent = result.message + " " + archiveResult.message;
+        toast("사이트 자료와 부서 아카이브 동기화가 완료되었습니다.");
+      } catch (e) { $("knowledgeState").textContent = e.message; toast(e.message); }
+      finally { $("syncKnowledgeBtn").disabled = false; }
+    };
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => switchMode(b.dataset.mode)));
+    document.querySelectorAll("[data-prompt]").forEach(b => b.addEventListener("click", () => { $("prompt").value = b.dataset.prompt; $("prompt").focus(); }));
+
+    let app;
+    try { app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG); }
+    catch (error) { gate("인증 시스템 연결 실패", "Firebase 인증을 초기화하지 못했습니다.", error.message); }
+    if (app) {
+      const auth = getAuth(app);
+      onAuthStateChanged(auth, async (user) => {
+        state.user = user || null;
+        if (!user) { gate("로그인이 필요합니다", "Astro AI는 ASTRO 부원 이상 전용 프로그램입니다. 먼저 ASTRO 사이트에 로그인해 주세요.", "로그인 계정을 찾을 수 없습니다.", true); return; }
+        gate("부원 권한 확인 중", "로그인 계정의 부원·운영진 등록 상태를 확인하고 있습니다.", "회원 권한 조회 중…");
+        try {
+          const membership = await checkClientMembership(user);
+          if (!membership.allowed) { gate("부원 전용 프로그램입니다", membership.reason, "이 계정에는 Astro AI 사용 권한이 없습니다.", false); return; }
+          state.idToken = await user.getIdToken(); state.db = getFirestore(app); state.role = membership.role; $("memberName").textContent = user.displayName || user.email || "ASTRO Member"; $("memberRole").textContent = membership.role + " · 접근 권한 확인"; $("authState").textContent = membership.role;
+          $("syncKnowledgeBtn").classList.toggle("hidden", !["운영담당자", "관리자", "지도교사"].includes(membership.role));
+          $("policyAdminCard").classList.toggle("hidden", membership.role !== "운영담당자");
+          showApp(); await checkBackend();
+          if (state.apiReady) {
+            try { const policy = await apiPost("/api/research-policy", { action: "get" }); state.researchPolicy = policy.settings || null; applyResearchPolicyUi(); }
+            catch { state.researchPolicy = null; }
+          }
+          await loadConversations();
+          if (!state.apiReady) toast("회원 권한은 확인되었습니다. 백엔드 주소 연결 후 AI 기능을 사용할 수 있습니다.");
+        } catch (error) { gate("회원 권한을 확인할 수 없습니다", "Firebase의 users, admins, config/owners 읽기 권한과 로그인 상태를 확인해 주세요.", error.message, false); }
+      });
+    }
+  </script>
+</body>
+</html>

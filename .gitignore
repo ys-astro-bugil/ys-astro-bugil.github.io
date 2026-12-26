@@ -6,3 +6,7 @@
 **/*serviceAccount*.json
 firestore.rules
 supabase-setup.sql
+
+# Deployment-only files (download separately; do not publish in the public Pages repository)
+FIREBASE-FIRESTORE-RULES-COMPLETE.txt
+SUPABASE-SETUP-COMPLETE.sql
