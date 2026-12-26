@@ -358,7 +358,7 @@
           <div class="info-card"><h3>파일 작업</h3><p>문서·표·슬라이드·코드·연구 데이터를 분석하고, 형식별 엔진으로 내려받습니다.</p><div class="export-row"><select id="exportType"><option value="md">Markdown</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="pptx">PowerPoint (PPTX)</option><option value="pdf">PDF</option><option value="txt">텍스트</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="py">Python</option><option value="js">JavaScript</option><option value="ipynb">Jupyter Notebook</option><option value="rtf">RTF</option><option value="epub">EPUB</option><option value="odt">ODT</option><option value="ods">ODS</option><option value="odp">ODP</option><option value="tex">LaTeX</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="jsonl">JSON Lines</option><option value="sql">SQL</option><option value="r">R</option><option value="m">MATLAB</option><option value="scad">OpenSCAD</option><option value="gcode">G-code</option><option value="srt">자막 SRT</option><option value="vtt">자막 VTT</option><option value="svg">SVG</option><option value="mermaid">Mermaid</option><option value="drawio">Draw.io</option><option value="toml">TOML</option><option value="ini">INI</option><option value="css">CSS</option><option value="ts">TypeScript</option><option value="tsx">TSX</option><option value="jsx">JSX</option><option value="c">C</option><option value="cpp">C++</option><option value="h">C/C++ 헤더</option><option value="java">Java</option><option value="go">Go</option><option value="rs">Rust</option><option value="sh">Shell</option><option value="ps1">PowerShell</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX</option><option value="dxf">DXF</option><option value="step">STEP</option><option value="stp">STP</option><option value="obj">OBJ</option><option value="mtl">MTL</option><option value="stl">STL</option><option value="gltf">glTF</option><option value="ply">PLY</option><option value="vtk">VTK</option><option value="vtu">VTU</option><option value="msh">MSH</option><option value="inp">Abaqus INP</option><option value="bdf">Nastran BDF</option><option value="pdb">PDB</option><option value="cif">CIF</option><option value="mol">MOL</option><option value="sdf">SDF</option><option value="ics">iCalendar</option><option value="vcf">vCard</option><option value="bib">BibTeX</option><option value="rst">reStructuredText</option><option value="adoc">AsciiDoc</option><option value="zip">프로젝트 ZIP</option></select><button id="exportBtn">저장</button></div></div>
           <div class="info-card"><h3>대화 공유·내보내기</h3><p>현재 대화를 파일로 저장하거나 부원이 볼 수 있는 팀 대화로 공유합니다.</p><div class="export-row"><button id="exportMdBtn">Markdown</button><button id="exportPdfBtn">PDF</button><button id="shareTeamBtn">팀에 공유</button></div></div>
           <div class="info-card"><h3>내 노트</h3><p>좋은 답변을 노트로 저장하고 "📒 노트 참고"를 켜면 다음 질문에 함께 참고합니다.</p><div class="notes-list" id="notesList"></div></div>
-          <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div></div>
+          <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div><button class="toolbtn" id="saveDiagBtn" type="button" style="margin-top:9px;width:100%">저장 진단</button><div class="mini-note" id="saveDiagState"></div></div>
           <div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동·일정·포트폴리오·아카이브의 텍스트를 검색해 답변에 참고합니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div>
           <div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러옵니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office</span></div><div class="browser-engine-chip">Tesseract<span>한·영 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PPTX 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 분석</span></div><div class="browser-engine-chip">Dxf-Parser<span>CAD 도면</span></div><div class="browser-engine-chip">SQL.js<span>SQLite</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타</span></div><div class="browser-engine-chip">Pyodide<span>Python</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다.</div></div>
           <div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이·연구 범위·검색 기능을 관리합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
@@ -907,6 +907,22 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       const map = [[/\bpdf\b|pdf로|pdf 파일/,"pdf"],[/pptx|파워포인트|프레젠테이션|발표자료/,"pptx"],[/xlsx|엑셀|스프레드시트|excel/,"xlsx"],[/docx|워드|word 문서/,"docx"],[/epub|전자책/,"epub"],[/odt/,"odt"],[/ods/,"ods"],[/odp/,"odp"],[/마크다운|markdown|\bmd\b/,"md"],[/노트북|ipynb|주피터/,"ipynb"],[/csv/,"csv"],[/json/,"json"],[/zip|압축 파일|프로젝트 묶음/,"zip"]];
       return map.find(([regex])=>regex.test(p))?.[1] || "";
     }
+    // 자동 다운로드 대신, 사용자가 직접 누르는 다운로드 버튼을 답변에 추가
+    function addDownloadButton(box, content, ext) {
+      const mc = box && box.querySelector(".msgcontent"); if (!mc) return;
+      const row = document.createElement("div"); row.style.marginTop = "8px";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "msgdownload";
+      const base = `\u2193 ${ext.toUpperCase()} \ud30c\uc77c\ub85c \uc800\uc7a5`;
+      btn.textContent = base;
+      btn.onclick = async () => {
+        btn.disabled = true; btn.textContent = "\ud30c\uc77c \uc0dd\uc131 \uc911\u2026";
+        const prev = state.lastOutput; state.lastOutput = content; if ($("exportType")) $("exportType").value = ext;
+        try { await exportOutput(); btn.textContent = `\u2193 ${ext.toUpperCase()} \ub2e4\uc2dc \uc800\uc7a5`; }
+        catch (e) { toast("\ud30c\uc77c \uc0dd\uc131 \uc2e4\ud328: " + (e.message || "")); btn.textContent = base; }
+        finally { state.lastOutput = prev; btn.disabled = false; }
+      };
+      row.append(btn); mc.append(row);
+    }
     function filesForEngineContext() {
       return state.files.map(file => `${file.name}: ${file.engine || "브라우저 기본 파서"}; kind=${file.kind}; extractedChars=${(file.text || "").length}; visual=${!!file.data}`).join("\n");
     }
@@ -967,14 +983,10 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
         reply += note; clearTimeout(timer);
         await loadRenderer();
         const box = view.closest(".msg"); box.remove();
-        addMessage("assistant", reply, "", meta.sources || [], meta.knowledgeSources || []);
+        const abox = addMessage("assistant", reply, "", meta.sources || [], meta.knowledgeSources || []);
         state.history.push({ role: "user", content: enriched, display: text || "첨부 파일 분석 요청" }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation(); logUsage("chat");
         const wanted = detectRequestedExport(text);
-        if (wanted && $("exportType")) {
-          $("exportType").value = wanted;
-          try { await exportOutput(); toast(`${wanted.toUpperCase()} 파일을 브라우저에서 생성했습니다.`); }
-          catch (exportError) { toast(`${wanted.toUpperCase()} 자동 생성 실패: ${exportError.message}`); }
-        }
+        if (wanted && $("exportType")) addDownloadButton(abox, reply, wanted);
         if (meta.webSearchUnavailable && state.webSearch) toast("웹 검색 API 키가 설정되지 않았습니다.");
       } catch (error) {
         typing.remove(); state.files = files; renderAttachments();
@@ -1636,6 +1648,26 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
     if($("exportPdfBtn")) $("exportPdfBtn").onclick=exportConversationPdf;
     if($("shareTeamBtn")) $("shareTeamBtn").onclick=shareToTeam;
     if($("openUsageBtn")) $("openUsageBtn").onclick=openUsage;
+    async function diagnoseSave(auto){
+      const el=$("saveDiagState");
+      if(!state.db||!state.user){ if(el) el.textContent="로그인 상태가 아닙니다."; return; }
+      if(el) el.textContent="진단 중…"; const id="__selftest__"+newId();
+      try{
+        await setDoc(doc(state.db,"users",state.user.uid,"astro_ai_conversations",id),{ title:"저장 진단", messages:[{role:"user",content:"test"}], updatedAt:serverTimestamp(), ownerUid:state.user.uid });
+        await deleteDoc(doc(state.db,"users",state.user.uid,"astro_ai_conversations",id)).catch(()=>{});
+        if(el) el.textContent="✅ 저장 정상 — 규칙·권한 모두 OK";
+        if(!auto) toast("저장 기능이 정상입니다.");
+      }catch(e){
+        const denied = e && (e.code==="permission-denied" || /permission|PERMISSION_DENIED/i.test(String(e.message||e)));
+        const msg = denied
+          ? "❌ 대화 저장 거부됨. firestore.rules를 Firebase에 배포하고, config/owners.emails에 내 이메일(소문자)이 있는지 확인하세요. (AI 채팅은 돼도 저장은 규칙이 있어야 됩니다)"
+          : ("❌ 저장 실패: "+((e&&e.message)||e));
+        if(el) el.textContent=msg;
+        $("conversationState").textContent = denied ? "저장 불가 · Firestore 규칙 배포 필요" : "저장 오류";
+        toast(denied ? "대화가 저장되지 않습니다 → Firestore 규칙 배포 필요. (작업 패널 '저장 진단' 참고)" : ("저장 오류: "+((e&&e.message)||"")));
+      }
+    }
+    if($("saveDiagBtn")) $("saveDiagBtn").onclick=()=>diagnoseSave(false);
     if($("usageCloseBtn")) $("usageCloseBtn").onclick=()=>$("usageDialog").close();
     if($("previewCloseBtn")) $("previewCloseBtn").onclick=()=>$("previewDialog").close();
     $("prompt").addEventListener("input",onMentionInput);
@@ -1664,7 +1696,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
             catch { state.researchPolicy = null; }
           }
           await loadConversations();
-          loadNotes(); loadTeamConversations();
+          loadNotes(); loadTeamConversations(); diagnoseSave(true);
           if (!state.apiReady) toast("회원 권한은 확인되었습니다. 백엔드 주소 연결 후 AI 기능을 사용할 수 있습니다.");
         } catch (error) { gate("회원 권한을 확인할 수 없습니다", "Firebase의 users, admins, config/owners 읽기 권한과 로그인 상태를 확인해 주세요.", error.message, false); }
       });
