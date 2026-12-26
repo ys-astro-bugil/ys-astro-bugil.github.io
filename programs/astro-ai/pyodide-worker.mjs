@@ -87,6 +87,8 @@ self.onmessage = async (event) => {
     const wrapped = `
 import os, sys, json, traceback
 os.environ["MPLBACKEND"] = "Agg"
+import warnings
+warnings.filterwarnings("ignore", message=".*non-interactive.*")
 os.makedirs(ASTRO_OUTPUT_DIR, exist_ok=True)
 os.makedirs(ASTRO_INPUT_DIR, exist_ok=True)
 print("[Astro AI] 브라우저 Python 준비 완료")
@@ -102,6 +104,16 @@ ${String(python || "")}
     } catch (error) {
       stderr.push(error?.message || String(error));
     }
+    // 화면이 없으므로 열린 matplotlib 그림을 파일로 저장
+    try {
+      await pyodide.runPythonAsync(`
+import sys as _s
+if "matplotlib.pyplot" in _s.modules:
+    _p = _s.modules["matplotlib.pyplot"]
+    for _n in _p.get_fignums():
+        _p.figure(_n).savefig(f"/astro_output/figure_{_n}.png", dpi=130, bbox_inches="tight")
+`);
+    } catch (error) { stderr.push("그래프 저장 실패: " + (error?.message || error)); }
     const files = collectFiles(pyodide, "/astro_output");
     safePostMessage({ id, result, stdout: stdout.join("\n"), stderr: stderr.join("\n"), files }, files.map(f => f.data.buffer));
   } catch (error) {

@@ -16,6 +16,8 @@
     @media(max-width:420px){.rightpanel{grid-template-columns:1fr}.quickgrid{grid-template-columns:1fr}.composebar{align-items:flex-end}.toolbtn{padding:7px 8px}.sendbtn{padding:9px 12px;min-width:65px}}
   
     .admin-policy{border:1px solid #3b6089;background:linear-gradient(135deg,rgba(62,107,158,.22),rgba(13,32,57,.85))}.admin-policy button{width:100%;margin-top:9px}.policy-dialog{width:min(720px,calc(100vw - 26px));max-height:90vh;overflow:auto;background:#0c1e37;color:#edf5ff;border:1px solid #42658b;border-radius:18px;padding:20px;box-shadow:0 22px 80px #0009}.policy-dialog::backdrop{background:rgba(2,9,20,.78);backdrop-filter:blur(5px)}.policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.policy-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #284361;border-radius:10px;background:#0a192e;font-size:12px;color:#d6e5f7}.policy-option input{margin-top:2px;accent-color:#83baff}.policy-setting{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.policy-setting label{display:grid;gap:6px;color:#aec4df;font-size:11px}.policy-setting select,.engine-input{width:100%;background:#08172b;color:#eaf2ff;border:1px solid #315174;border-radius:8px;padding:9px;font-size:11px}.policy-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.policy-actions button,.engine-actions button{background:#315d90;color:#fff;border:1px solid #4979ac;border-radius:9px;padding:9px 12px;font-size:11px}.engine-actions{display:flex;gap:7px;margin-top:8px}.engine-actions button{flex:1}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}.filechips{font-size:10px;color:#9eb8d8;line-height:1.6;margin-top:7px}.msgdownload{display:inline-block;margin:6px 6px 0 0;padding:7px 9px;border:1px solid #345b80;border-radius:8px;color:#d8eaff;text-decoration:none;font-size:10px;background:#142d4a}.msgdownload:hover{border-color:#77a9de}.browser-engine-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.browser-engine-chip{border:1px solid #294663;background:#0b1b31;border-radius:8px;padding:7px;font-size:9px;color:#b9cde7}.browser-engine-chip span{display:block;color:#7fd6ce;font-size:8px;margin-top:3px}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}
+
+    .md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}.md p,.md ul,.md ol,.md table{margin:.6em 0}.md h1,.md h2,.md h3{font-size:1.15em;margin:.9em 0 .4em}.md pre{overflow-x:auto;background:#050e1f;border:1px solid var(--ai-line);border-radius:0 0 10px 10px;padding:10px;margin:0 0 .8em;white-space:pre}.md code{font-family:ui-monospace,Consolas,monospace;font-size:.93em}.md table{border-collapse:collapse;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--ai-line);padding:4px 8px}.md a{color:var(--ai-cyan)}.md .katex-display{overflow-x:auto;overflow-y:hidden}.codebar{display:flex;justify-content:flex-end;gap:6px;margin-top:.8em;padding:4px 6px;background:#0a1830;border:1px solid var(--ai-line);border-bottom:0;border-radius:10px 10px 0 0}.codebar button{font-size:11px;background:none;border:1px solid var(--ai-line);border-radius:6px;color:var(--ai-text);padding:2px 9px}.image-result,.plot{max-width:100%}
   </style>
 </head>
 <body>
@@ -44,7 +46,7 @@
           <div class="messages" id="messages">
             <div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>생각을 설계하고,<br><span>아이디어를 현실로.</span></h2><p>복잡한 연구 질문부터 코드 작성, 자료 분석, 이미지 제작까지.<br>ASTRO AI가 작업의 맥락을 이어가며 함께 해결합니다.</p><div class="quickgrid"><button class="quick" data-prompt="이 주제를 연구 질문, 핵심 원리, 검증 방법, 예상 한계로 나누어 분석해 줘."><strong>⌕ 연구 주제 분석</strong><small>근거와 가설을 정리하고 검증 계획 제안</small></button><button class="quick" data-prompt="요구사항을 먼저 정리한 다음 실행 가능한 Python 코드를 작성하고 예외 처리와 테스트 예시도 포함해 줘."><strong>⌘ 코드·프로그램 작성</strong><small>설계, 구현, 오류 분석 및 개선</small></button><button class="quick" data-prompt="첨부한 자료의 내용을 빠짐없이 읽고 핵심 주장, 데이터, 근거, 한계, 후속 질문을 정리해 줘."><strong>▤ 자료·문서 분석</strong><small>PDF, DOCX, XLSX, PPTX, EPUB, ODT, 코드, 3D CAD, 이미지, 음성·영상</small></button><button class="quick" data-prompt="주어진 조건을 정리하고 가능한 해결 방법을 비교한 뒤 가장 타당한 설계안을 제시해 줘."><strong>⚙ 공학 설계·문제 해결</strong><small>조건 분석, 계산, 설계 대안 비교</small></button></div></div>
           </div>
-          <div class="composer-wrap"><div class="composer"><textarea id="prompt" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composebar"><div class="lefttools"><button class="toolbtn" id="attachBtn">＋ 파일 첨부</button><button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button><button class="toolbtn" id="saveBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept="*/*"></div><button class="sendbtn" id="sendBtn">전송 ↑</button></div><div class="attachlist" id="attachList"></div></div><div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. 이미지 최대 4장. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상 파일을 브라우저 엔진으로 자동 분석합니다. 일부 전용 바이너리 형식은 제한될 수 있습니다.</div></div>
+          <div class="composer-wrap"><div class="composer"><textarea id="prompt" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composebar"><div class="lefttools"><button class="toolbtn" id="attachBtn">＋ 파일 첨부</button><button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button><button class="toolbtn" id="rocketBtn" type="button">🚀 로켓 설계</button><button class="toolbtn" id="saveBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept="*/*"></div><button class="sendbtn" id="sendBtn">전송 ↑</button></div><div class="attachlist" id="attachList"></div></div><div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. 이미지 최대 4장. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상 파일을 브라우저 엔진으로 자동 분석합니다. 일부 전용 바이너리 형식은 제한될 수 있습니다.</div></div>
         </section>
         <aside class="rightpanel">
           <div class="info-card"><h3>시스템 상태</h3><div class="info-stat"><span>계정 권한</span><span id="authState">확인 완료</span></div><div class="info-stat"><span>AI 백엔드</span><span id="apiState">확인 중</span></div></div>
@@ -55,6 +57,11 @@
       </div>
     </main>
   </div>
+  <dialog class="policy-dialog" id="rocketDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:18px;margin:0">로켓 설계 불러오기</h2><button class="toolbtn" type="button" onclick="this.closest('dialog').close()">닫기</button></div>
+    <p style="font-size:12px;color:#9fb5d3">사이트의 로켓 3D에 올라온 설계입니다. 설계 패키지 ZIP을 직접 첨부해도 됩니다.</p>
+    <div id="rocketList" style="display:grid;gap:8px"></div>
+  </dialog>
   <dialog class="policy-dialog" id="policyDialog">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">OWNER CONTROL</div><h2 style="font-size:18px;margin:5px 0 0">Astro AI 연구 정책 설정</h2></div><button class="toolbtn" id="closePolicyBtn" type="button">닫기</button></div>
     <p style="font-size:11px;color:#9fb5d3;line-height:1.7">이 설정은 ASTRO 운영담당자만 저장할 수 있습니다. 정상적인 연구·공학·과학 활동을 폭넓게 지원하며, 안전상 허용되지 않는 실행 지침을 해제하는 옵션은 제공하지 않습니다.</p>
@@ -72,6 +79,7 @@
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module">
+    import { loadRenderer, renderMarkdown, readStream, buildRocket } from "./extras.js";
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, collection, getDocs, setDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -106,12 +114,12 @@
       const email = user.email.toLowerCase();
       const [profileSnap, adminSnap, ownersSnap] = await Promise.all([
         getDoc(doc(db, "users", user.uid)),
-        getDoc(doc(db, "admins", email)),
-        getDoc(doc(db, "config", "owners"))
+        getDoc(doc(db, "admins", email)).catch(() => null),
+        getDoc(doc(db, "config", "owners")).catch(() => null)
       ]);
       const profile = profileSnap.exists() ? profileSnap.data() : {};
-      const owners = ownersSnap.exists() && Array.isArray(ownersSnap.data().emails) ? ownersSnap.data().emails.map(x => String(x).toLowerCase()) : [];
-      const owner = owners.includes(email), admin = adminSnap.exists();
+      const owners = ownersSnap?.exists() && Array.isArray(ownersSnap.data().emails) ? ownersSnap.data().emails.map(x => String(x).toLowerCase()) : [];
+      const owner = owners.includes(email), admin = !!adminSnap?.exists();
       const member = profile.member === true;
       const banned = profile.banned === true;
       if (banned) return { allowed: false, reason: "현재 계정은 이용이 제한되어 있습니다." };
@@ -136,7 +144,8 @@
     async function apiPost(path, payload) {
       if (!state.apiReady) throw new Error("AI 백엔드 주소가 아직 연결되지 않았습니다.");
       const token = await refreshToken();
-      const response = await fetch(API_BASE + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(payload) });
+      const response = await fetch(API_BASE + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify(payload), signal: state.abort?.signal });
+      if (response.ok && response.headers.get("content-type")?.includes("text/event-stream")) return response;
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "AI 요청에 실패했습니다.");
       return data;
@@ -171,10 +180,12 @@
       } catch (error) { $("conversationState").textContent = "Firestore 규칙 업데이트 필요"; }
     }
     function startNewConversation() {
+      if (state.busy) { toast("먼저 중지 버튼을 눌러 주세요."); return; }
       state.history = []; state.activeConversationId = newId(); state.lastOutput = ""; state.imageResult = "";
       $("messages").innerHTML = `<div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>새로운 탐구를<br><span>시작해 볼까요?</span></h2><p>연구, 설계, 코딩, 자료 분석을 시작하세요.</p></div>`;
     }
     function openConversation(id, data) {
+      if (state.busy) { toast("먼저 중지 버튼을 눌러 주세요."); return; }
       state.activeConversationId = id; state.history = Array.isArray(data.messages) ? data.messages : []; state.lastOutput = [...state.history].reverse().find(x => x.role === "assistant")?.content || "";
       $("messages").replaceChildren(); state.history.forEach(m => addMessage(m.role, m.content));
       toast("저장된 대화를 불러왔습니다.");
@@ -185,6 +196,8 @@
       const box = document.createElement("div"); box.className = "msg " + role;
       const meta = document.createElement("div"); meta.className = "msgmeta"; meta.textContent = role === "user" ? "YOU" : "ASTRO AI";
       const content = document.createElement("div"); content.className = "msgcontent"; content.textContent = text || "";
+      if (role === "assistant" && text) loadRenderer().then(() => renderMarkdown(content.firstElementChild || content, text, runFromChat));
+      if (role === "assistant") { const body = document.createElement("div"); body.textContent = text || ""; content.textContent = ""; content.append(body); }
       box.append(meta, content);
       if (image) {
         const img = document.createElement("img"); img.className = "image-result"; img.src = image; img.alt = "Astro AI 생성 이미지"; content.append(document.createElement("br"), img);
@@ -206,7 +219,15 @@
       $("messages").append(box); $("messages").scrollTop = $("messages").scrollHeight;
       return box;
     }
-    function setBusy(value) { state.busy = value; $("sendBtn").disabled = value || (!state.apiReady && state.mode !== "code") || !state.user; $("sendBtn").textContent = value ? "처리 중…" : "전송 ↑"; }
+    function setBusy(value) {
+      state.busy = value; state.abort = value ? new AbortController() : null;
+      $("sendBtn").disabled = !value && ((!state.apiReady && state.mode !== "code") || !state.user);
+      $("sendBtn").textContent = value ? "■ 중지" : "전송 ↑";
+    }
+    function runFromChat(code) {
+      if (state.busy) { toast("지금 작업이 끝난 뒤 실행해 주세요."); return; }
+      executeCode(code, true);
+    }
 
     const browserEnginePromises = new Map();
     const BROWSER_ENGINES = {
@@ -220,7 +241,7 @@
       three: { label: "Three.js", load: async () => import("https://esm.sh/three@0.170.0") },
       papaparse: { label: "Papa Parse", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"); return window.Papa; } },
       sqlite: { label: "SQL.js SQLite", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"); if (!window.initSqlJs) throw new Error("SQL.js 초기화 모듈을 찾을 수 없습니다."); return window.initSqlJs({ locateFile: file => "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/" + file }); } },
-      parquet: { label: "Hyparquet", load: async () => import("https://cdn.jsdelivr.net/npm/hyparquet@1.35.3/src/hyparquet.min.js") },
+      parquet: { label: "Hyparquet", load: async () => import("https://cdn.jsdelivr.net/npm/hyparquet@1.35.3/src/index.js") },
       dxf: { label: "Dxf-Parser", load: async () => { const m = await import("https://esm.sh/dxf-parser@1.1.2"); return m.default || m.DxfParser || m; } },
       exif: { label: "ExifR", load: async () => import("https://esm.sh/exifr@7.1.3") }
     };
@@ -475,6 +496,51 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       const root = $("attachList"); root.replaceChildren();
       state.files.forEach((file,index) => { const chip = document.createElement("span"); chip.className = "filechip"; chip.textContent = file.name; const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", file.name + " 첨부 취소"); remove.onclick = () => { state.files.splice(index,1); renderAttachments(); }; chip.append(remove); root.append(chip); });
     }
+    const asAttachment = rocket => {
+      const [first, ...rest] = rocket.files;
+      const source = first ? new File([first.text], first.name) : new File([rocket.text], "rocket.txt");
+      return { name: rocket.label, kind: "text", engine: "로켓 설계 분석", text: rocket.text.slice(0, 28000), sourceFile: source, extraFiles: rest };
+    };
+    async function extractRocketZip(file) {
+      if (!/\.zip$/i.test(file.name) || file.size > 24 * 1024 * 1024) return null;
+      const JSZip = await loadBrowserEngine("jszip");
+      const zip = await JSZip.loadAsync(await file.arrayBuffer()).catch(() => null);
+      const entry = zip && Object.values(zip.files).find(f => /^([^/]+\/)?rocket\.json$/.test(f.name));
+      if (!entry) return null;
+      const base = entry.name.slice(0, -"rocket.json".length);
+      const read = async path => { const f = zip.file(base + path); if (!f || f._data?.uncompressedSize > 4_000_000) return null; return f.async("string"); };
+      return asAttachment(await buildRocket(JSON.parse(await entry.async("string")), read));
+    }
+    async function loadRocketDesign(design) {
+      const siteRoot = new URL("../../", location.href);
+      const get = async url => {
+        if (url.origin !== location.origin && url.hostname !== "pxxyckyltonpcmrzbrkk.supabase.co") throw new Error("허용되지 않은 저장소입니다.");
+        const r = await fetch(url); if (!r.ok) throw new Error(`설계 파일을 읽지 못했습니다 (${r.status})`);
+        const text = await r.text(); if (text.length > 4_000_000) throw new Error("설계 파일이 너무 큽니다."); return text;
+      };
+      const manifestUrl = new URL(design.manifestUrl, siteRoot);
+      const rocket = await buildRocket(JSON.parse(await get(manifestUrl)), path => get(new URL(path, manifestUrl)).catch(() => null));
+      if (state.files.length >= 8) throw new Error("첨부는 최대 8개입니다.");
+      state.files.push(asAttachment(rocket)); renderAttachments();
+    }
+    $("rocketBtn").onclick = async () => {
+      const list = $("rocketList"); list.textContent = "불러오는 중…"; $("rocketDialog").showModal();
+      try {
+        const snap = await getDocs(query(collection(state.db, "rockets"), limit(50)));
+        list.textContent = snap.empty ? "등록된 설계가 없습니다." : "";
+        snap.forEach(item => {
+          const design = item.data(); if (!design.manifestUrl) return;
+          const button = document.createElement("button"); button.type = "button"; button.className = "toolbtn";
+          button.textContent = `${design.code || ""} ${design.name || item.id}`.trim();
+          button.onclick = async () => {
+            button.disabled = true;
+            try { await loadRocketDesign(design); $("rocketDialog").close(); if (!$("prompt").value) $("prompt").value = "이 로켓 설계의 비행·추력 결과를 분석하고 그래프를 그리는 Python 코드를 작성해 줘."; }
+            catch (error) { toast(error.message); button.disabled = false; }
+          };
+          list.append(button);
+        });
+      } catch (error) { list.textContent = "설계 목록을 읽지 못했습니다: " + error.message; }
+    };
     async function attachFiles(fileList) {
       const newFiles = [...fileList];
       if (state.files.length + newFiles.length > 8) { toast("한 번에 최대 8개 파일까지 첨부할 수 있습니다."); return; }
@@ -482,7 +548,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       if (pendingBytes > 48 * 1024 * 1024) { toast("브라우저 메모리 보호를 위해 한 번에 첨부하는 전체 파일은 48MB 이하여야 합니다."); return; }
       for (const file of newFiles) {
         try {
-          const parsed = await extractFile(file);
+          const parsed = await extractRocketZip(file) || await extractFile(file);
           if (parsed.kind === "image" && state.files.filter(x => x.kind === "image").length >= 4) { toast("이미지는 한 번에 최대 4장까지 첨부할 수 있습니다."); continue; }
           parsed.sourceFile = file; state.files.push(parsed);
         } catch (error) { toast(error.message); }
@@ -540,16 +606,46 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
             enriched += `\n\n[음성 전사 · ${audio.name}]\n${transcript || "전사된 음성이 없습니다."}`;
           } catch (e) { enriched += `\n\n[음성 전사 · ${audio.name}]\n전사 실패: ${e.message}`; }
         }
-        const data = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0 });
-        typing.remove(); addMessage("assistant", data.reply, "", data.sources || [], data.knowledgeSources || []); state.history.push({ role: "user", content: enriched }, { role: "assistant", content: data.reply }); state.history = state.history.slice(-40); state.lastOutput = data.reply; await persistConversation();
+        const res = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0, stream: true });
+        state.lastFiles = files;
+        let reply = "", meta = {}, note = "", view = null, timer = 0;
+        const draw = async () => {
+          timer = 0; await loadRenderer();
+          const box = $("messages"), bottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+          renderMarkdown(view, reply, runFromChat); if (bottom) box.scrollTop = box.scrollHeight;
+        };
+        const show = piece => {
+          if (!view) { typing.remove(); view = addMessage("assistant", "").querySelector(".msgcontent > div"); }
+          reply += piece; if (!timer) timer = setTimeout(draw, 150);
+        };
+        try {
+          if (res instanceof Response) {
+            const end = await readStream(res, { meta: m => { meta = m; }, text: show, thinking: () => { if (!view) typing.textContent = "Astro AI가 생각하고 있습니다…"; } });
+            if (!end.complete) note = "\n\n_(연결이 끊겨 답변이 중간에 멈췄습니다)_";
+            else if (end.truncated) note = "\n\n_(길이 제한으로 잘렸습니다. \"이어서\"라고 입력해 주세요)_";
+          } else { meta = res; show(res.reply); }
+        } catch (error) {
+          if (!reply) throw error;
+          note = error.name === "AbortError" ? "\n\n_(사용자가 중지함)_" : "\n\n_(오류로 답변이 중간에 멈췄습니다)_";
+        }
+        if (!reply) throw new Error("AI가 빈 답변을 보냈습니다. 다시 시도해 주세요.");
+        reply += note; clearTimeout(timer);
+        await loadRenderer();
+        const box = view.closest(".msg"); box.remove();
+        addMessage("assistant", reply, "", meta.sources || [], meta.knowledgeSources || []);
+        state.history.push({ role: "user", content: enriched }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation();
         const wanted = detectRequestedExport(text);
         if (wanted && $("exportType")) {
           $("exportType").value = wanted;
           try { await exportOutput(); toast(`${wanted.toUpperCase()} 파일을 브라우저에서 생성했습니다.`); }
           catch (exportError) { toast(`${wanted.toUpperCase()} 자동 생성 실패: ${exportError.message}`); }
         }
-        if (data.webSearchUnavailable && state.webSearch) toast("웹 검색 API 키가 설정되지 않았습니다.");
-      } catch (error) { typing.remove(); addMessage("assistant", "요청을 처리하지 못했습니다.\n\n" + error.message); toast(error.message); state.files = files; renderAttachments(); }
+        if (meta.webSearchUnavailable && state.webSearch) toast("웹 검색 API 키가 설정되지 않았습니다.");
+      } catch (error) {
+        typing.remove(); state.files = files; renderAttachments();
+        if (error.name === "AbortError") { $("prompt").value = text; toast("중지했습니다."); }
+        else { addMessage("assistant", "요청을 처리하지 못했습니다.\n\n" + error.message); toast(error.message); }
+      }
       finally { setBusy(false); }
     }
     async function resizeReferenceImage(dataUrl) {
@@ -578,28 +674,30 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       } catch (error) { typing.remove(); addMessage("assistant", "이미지 생성·편집에 실패했습니다.\n\n" + error.message); toast(error.message); }
       finally { setBusy(false); }
     }
-    async function executeCode(code) {
+    async function executeCode(code, fromChat = false) {
       if (state.researchPolicy?.codeAssistance === false) { toast("운영담당자 연구 정책에서 코드 실행 지원이 비활성화되어 있습니다."); return; }
       if (!code.trim()) { toast("실행할 Python 코드를 입력해 주세요."); return; }
       if (code.length > 24000) { toast("코드는 24,000자 이내로 입력해 주세요."); return; }
-      addMessage("user", "Python 코드 실행 요청\n" + code); $("prompt").value = ""; setBusy(true);
+      addMessage("user", "Python 코드 실행 요청\n" + code); if (!fromChat) $("prompt").value = ""; setBusy(true);
       const typing = document.createElement("div"); typing.className = "typing"; typing.textContent = "브라우저 Worker에서 Python 실행 환경을 준비하고 있습니다…"; $("messages").append(typing);
       let worker;
       try {
         worker = new Worker(new URL("./pyodide-worker.mjs", import.meta.url), { type: "module", name: "astro-ai-python" });
         const inputFiles = [];
         let inputTotal = 0;
-        for (const item of state.files) {
+        for (const item of (state.files.length ? state.files : state.lastFiles || [])) {
           if (!item.sourceFile) continue;
           if (item.sourceFile.size > 12 * 1024 * 1024 || inputTotal + item.sourceFile.size > 24 * 1024 * 1024) { toast(`${item.name}: 브라우저 Python 전달 용량(파일 12MB, 총 24MB)을 초과해 제외했습니다.`); continue; }
           inputTotal += item.sourceFile.size;
-          inputFiles.push({ name: item.name, data: new Uint8Array(await item.sourceFile.arrayBuffer()) });
+          inputFiles.push({ name: item.sourceFile.name, data: new Uint8Array(await item.sourceFile.arrayBuffer()) });
+          for (const extra of item.extraFiles || []) inputFiles.push({ name: extra.name, data: new TextEncoder().encode(extra.text) });
         }
         const transfer = inputFiles.map(f => f.data.buffer);
         const data = await new Promise((resolve, reject) => {
           const timer = setTimeout(() => { worker.terminate(); reject(new Error("Python 실행이 180초를 초과해 종료되었습니다.")); }, 180000);
           worker.onmessage = event => { if (event.data?.id !== 1) return; clearTimeout(timer); event.data.error ? reject(new Error(event.data.error)) : resolve(event.data); };
           worker.onerror = event => { clearTimeout(timer); reject(new Error(event.message || "Pyodide Worker 오류")); };
+          state.abort.signal.addEventListener("abort", () => { clearTimeout(timer); reject(new Error("사용자가 실행을 중지했습니다.")); });
           worker.postMessage({ id: 1, python: code, files: inputFiles }, transfer);
         });
         const output = `[Pyodide 실행 결과]\n\n[표준 출력]\n${data.stdout || (data.result ? String(data.result) : "(출력 없음)")}\n\n[진단]\n${data.stderr || "(오류 없음)"}`;
@@ -609,6 +707,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
           for (const file of data.files) {
             const blob = new Blob([file.data], { type: file.mime || "application/octet-stream" }); const url = URL.createObjectURL(blob);
             const link = document.createElement("a"); link.className = "msgdownload"; link.href = url; link.download = file.name; link.textContent = `↓ ${file.name}`; downloads.append(link);
+            if (/^image\/(png|jpeg)$/.test(file.mime)) { const img = document.createElement("img"); img.className = "plot"; img.src = url; img.alt = file.name; downloads.append(img); }
           }
           box.querySelector(".msgcontent").append(downloads);
         }
@@ -871,7 +970,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
 
     $("attachBtn").onclick = () => $("fileInput").click();
     $("fileInput").onchange = e => attachFiles(e.target.files);
-    $("sendBtn").onclick = () => sendChat();
+    $("sendBtn").onclick = () => state.busy ? state.abort?.abort() : sendChat();
     $("prompt").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); } });
     $("exportBtn").onclick = exportOutput; $("saveBtn").onclick = exportOutput;
     $("newChat").onclick = startNewConversation;

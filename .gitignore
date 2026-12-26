@@ -10,3 +10,7 @@ supabase-setup.sql
 # Deployment-only files (download separately; do not publish in the public Pages repository)
 FIREBASE-FIRESTORE-RULES-COMPLETE.txt
 SUPABASE-SETUP-COMPLETE.sql
+
+# Cloudflare Worker 작업 폴더
+node_modules/
+.wrangler/
