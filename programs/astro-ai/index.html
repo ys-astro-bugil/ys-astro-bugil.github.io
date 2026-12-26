@@ -258,6 +258,26 @@
     .msg.user .msgcontent{max-width:92%}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  /* ===== 추가 기능 스타일 ===== */
+  .modelsel{appearance:none;background-image:none;padding-right:11px;cursor:pointer}
+  .toolbtn.rec{border-color:#e06060;color:#e06060;background:color-mix(in srgb,#e06060 12%,transparent)}
+  .mention-pop{position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);max-height:260px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--pop-shadow,0 24px 60px rgba(0,0,0,.3));z-index:20;padding:5px}
+  .mention-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);padding:9px 10px;border-radius:9px;font-size:13px;cursor:pointer}
+  .mention-item:hover{background:var(--hover)}
+  .mention-item.muted{color:var(--muted);cursor:default}
+  .mention-item .mtag{flex:none;font-size:10px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:6px;padding:2px 7px}
+  .composer{position:relative}
+  .notes-list{display:grid;gap:4px;margin-top:9px;max-height:200px;overflow:auto}
+  .note-item{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+  .note-open{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:var(--fg);padding:8px 10px;font-size:12px;cursor:pointer}
+  .note-del{flex:0 0 28px;border:0;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;padding:8px 0}
+  .note-del:hover{color:#e06060}
+  .usage-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  .usage-table th,.usage-table td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  .usage-table th{background:var(--faint);font-weight:700}
+  .usage-table td:last-child,.usage-table th:last-child,.usage-table td:nth-child(3),.usage-table th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+  .preview-dialog{width:min(960px,calc(100vw - 26px))}
   </style>
 </head>
 <body>
@@ -286,6 +306,7 @@
         </nav>
       </div>
       <div class="side-sec"><div class="navlabel">최근 대화</div><div class="sideconvs" id="conversationList"></div></div>
+      <div class="side-sec"><div class="navlabel">팀 대화</div><div class="sideconvs" id="teamList"></div></div>
       <div class="memberbox"><div class="memberline"><span class="dot"></span><span id="memberName">ASTRO Member</span></div><p id="memberRole">부원 권한 확인 완료</p></div>
       <div class="sidefoot"><button class="clearbtn" id="clearChat">↺ 현재 대화 비우기</button><div class="mini-note">ASTRO 구성원 전용 · 요청은 로그인 계정의 권한을 서버에서 확인한 뒤 처리합니다.</div></div>
     </aside>
@@ -310,18 +331,23 @@
           <button class="scrollbtn hidden" id="scrollBtn" type="button" aria-label="맨 아래로"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
           <div class="composer-wrap">
             <div class="composer">
-              <textarea id="prompt" rows="1" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+              <textarea id="prompt" rows="1" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈 · @로 사이트 자료 참조)"></textarea>
+              <div class="mention-pop hidden" id="mentionPop"></div>
               <div class="composebar">
                 <div class="lefttools">
                   <button class="toolbtn" id="attachBtn" type="button">＋ 파일</button>
                   <button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button>
                   <button class="toolbtn" id="rocketBtn" type="button">🚀 로켓 설계</button>
                   <button class="toolbtn" id="saveBtn" type="button">↓ 결과 저장</button>
+                  <button class="toolbtn" id="voiceBtn" type="button">🎙 음성</button>
+                  <button class="toolbtn" id="notesBtn" type="button">📒 노트 참고 OFF</button>
+                  <select class="toolbtn modelsel" id="speedSel" title="모델 선택"><option value="auto">⚡ 자동</option><option value="fast">빠름</option><option value="deep">심층</option></select>
                   <input id="fileInput" type="file" multiple class="hidden" accept="*/*">
                 </div>
                 <button class="sendbtn" id="sendBtn" type="button" aria-label="전송" title="전송"><svg class="ic-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="ic-stop"></span></button>
               </div>
               <div class="attachlist" id="attachList"></div>
+              <div class="attachlist" id="mentionList"></div>
             </div>
             <div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상을 브라우저 엔진으로 자동 분석합니다.</div>
           </div>
@@ -330,10 +356,13 @@
           <div class="panel-head"><h2>작업 패널</h2><button class="iconbtn" id="panelCloseBtn" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <div class="info-card"><h3>시스템 상태</h3><div class="info-stat"><span>계정 권한</span><span id="authState">확인 완료</span></div><div class="info-stat"><span>AI 백엔드</span><span id="apiState">확인 중</span></div></div>
           <div class="info-card"><h3>파일 작업</h3><p>문서·표·슬라이드·코드·연구 데이터를 분석하고, 형식별 엔진으로 내려받습니다.</p><div class="export-row"><select id="exportType"><option value="md">Markdown</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="pptx">PowerPoint (PPTX)</option><option value="pdf">PDF</option><option value="txt">텍스트</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="py">Python</option><option value="js">JavaScript</option><option value="ipynb">Jupyter Notebook</option><option value="rtf">RTF</option><option value="epub">EPUB</option><option value="odt">ODT</option><option value="ods">ODS</option><option value="odp">ODP</option><option value="tex">LaTeX</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="jsonl">JSON Lines</option><option value="sql">SQL</option><option value="r">R</option><option value="m">MATLAB</option><option value="scad">OpenSCAD</option><option value="gcode">G-code</option><option value="srt">자막 SRT</option><option value="vtt">자막 VTT</option><option value="svg">SVG</option><option value="mermaid">Mermaid</option><option value="drawio">Draw.io</option><option value="toml">TOML</option><option value="ini">INI</option><option value="css">CSS</option><option value="ts">TypeScript</option><option value="tsx">TSX</option><option value="jsx">JSX</option><option value="c">C</option><option value="cpp">C++</option><option value="h">C/C++ 헤더</option><option value="java">Java</option><option value="go">Go</option><option value="rs">Rust</option><option value="sh">Shell</option><option value="ps1">PowerShell</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX</option><option value="dxf">DXF</option><option value="step">STEP</option><option value="stp">STP</option><option value="obj">OBJ</option><option value="mtl">MTL</option><option value="stl">STL</option><option value="gltf">glTF</option><option value="ply">PLY</option><option value="vtk">VTK</option><option value="vtu">VTU</option><option value="msh">MSH</option><option value="inp">Abaqus INP</option><option value="bdf">Nastran BDF</option><option value="pdb">PDB</option><option value="cif">CIF</option><option value="mol">MOL</option><option value="sdf">SDF</option><option value="ics">iCalendar</option><option value="vcf">vCard</option><option value="bib">BibTeX</option><option value="rst">reStructuredText</option><option value="adoc">AsciiDoc</option><option value="zip">프로젝트 ZIP</option></select><button id="exportBtn">저장</button></div></div>
+          <div class="info-card"><h3>대화 공유·내보내기</h3><p>현재 대화를 파일로 저장하거나 부원이 볼 수 있는 팀 대화로 공유합니다.</p><div class="export-row"><button id="exportMdBtn">Markdown</button><button id="exportPdfBtn">PDF</button><button id="shareTeamBtn">팀에 공유</button></div></div>
+          <div class="info-card"><h3>내 노트</h3><p>좋은 답변을 노트로 저장하고 "📒 노트 참고"를 켜면 다음 질문에 함께 참고합니다.</p><div class="notes-list" id="notesList"></div></div>
           <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div></div>
           <div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동·일정·포트폴리오·아카이브의 텍스트를 검색해 답변에 참고합니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div>
           <div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러옵니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office</span></div><div class="browser-engine-chip">Tesseract<span>한·영 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PPTX 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 분석</span></div><div class="browser-engine-chip">Dxf-Parser<span>CAD 도면</span></div><div class="browser-engine-chip">SQL.js<span>SQLite</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타</span></div><div class="browser-engine-chip">Pyodide<span>Python</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다.</div></div>
           <div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이·연구 범위·검색 기능을 관리합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
+          <div class="info-card hidden" id="usageCard"><h3>사용량 현황</h3><p>부원별 Astro AI 사용 횟수를 확인합니다.</p><button class="toolbtn" id="openUsageBtn">사용량 보기</button></div>
           <div class="info-card"><h3>무료 사용 안내</h3><p>ASTRO 자체 토큰 잔액·일일 차감은 없습니다. 1회 응답 상한과 과부하 방지 제한이 있으며, 제공자의 무료 연산량·혼잡도에 따라 일시 제한될 수 있습니다.</p></div>
         </aside>
       </div>
@@ -357,8 +386,19 @@
       <label class="policy-option"><input type="checkbox" data-policy="archiveSearch"> ASTRO 자료·부서 아카이브 검색</label><label class="policy-option"><input type="checkbox" data-policy="webResearch"> 웹 검색 에이전트</label>
       <label class="policy-option"><input type="checkbox" data-policy="sourceCitations"> 외부·내부 출처 표시</label><label class="policy-option"><input type="checkbox" data-policy="collaborativeReview"> 독립 검토·대안 비교</label>
     </div>
+    <label style="display:block;margin-top:10px;font-size:12px;color:var(--muted);font-weight:600">동아리 공통 지침 (CLAUDE.md 스타일 · 모든 부원 답변에 적용)</label>
+    <textarea id="policyInstructions" rows="5" maxlength="4000" placeholder="예) 항상 한국어로, 단계별로 설명하고 가정과 단위를 명시한다. 로켓 관련 답변엔 안전 주의를 덧붙인다. 동아리 약어·팀 규칙을 따른다." style="width:100%;margin-top:6px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;line-height:1.6;resize:vertical;min-height:110px"></textarea>
     <div class="policy-actions"><button id="reloadPolicyBtn" type="button">현재 설정 다시 불러오기</button><button id="savePolicyBtn" type="button">정책 저장</button></div>
     <div class="engine-state" id="policyState"></div>
+  </dialog>
+  <dialog class="policy-dialog" id="usageDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">USAGE</div><h2 style="font-size:18px;margin:5px 0 0">사용량 현황</h2></div><button class="toolbtn" id="usageCloseBtn" type="button">닫기</button></div>
+    <div id="usageBody" style="margin-top:14px"></div>
+  </dialog>
+  <dialog class="policy-dialog preview-dialog" id="previewDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">PREVIEW</div><h2 style="font-size:18px;margin:5px 0 0">라이브 미리보기</h2></div><button class="toolbtn" id="previewCloseBtn" type="button">닫기</button></div>
+    <p style="font-size:11px;color:var(--muted);margin:6px 0 10px">샌드박스 환경에서 안전하게 렌더링됩니다. 외부 네트워크·쿠키 접근은 차단됩니다.</p>
+    <iframe id="previewFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </dialog>
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
@@ -379,7 +419,7 @@
     // Cloudflare Worker 배포 후 이 주소만 실제 workers.dev 주소로 바꾸세요.
     const API_BASE = "https://astro-ai-api.yunthomas0120.workers.dev";
     const $ = (id) => document.getElementById(id);
-    const state = { user: null, idToken: "", db: null, role: "", mode: "chat", history: [], files: [], lastOutput: "", apiReady: false, busy: false, imageResult: "", webSearch: false, activeConversationId: "", conversationsLoaded: false, researchPolicy: null };
+    const state = { user: null, idToken: "", db: null, role: "", mode: "chat", history: [], files: [], lastOutput: "", apiReady: false, busy: false, imageResult: "", webSearch: false, activeConversationId: "", conversationsLoaded: false, researchPolicy: null, speed: "auto", useNotes: false, notes: [], mentionContext: [], teamLoaded: false };
 
     function toast(message) {
       const el = $("toast"); el.textContent = message; el.classList.remove("hidden");
@@ -447,7 +487,11 @@
         await setDoc(doc(state.db, "users", state.user.uid, "astro_ai_conversations", state.activeConversationId), { title, messages, updatedAt: serverTimestamp(), ownerUid: state.user.uid }, { merge: true });
         $("conversationState").textContent = "개인 클라우드에 저장됨";
         await loadConversations();
-      } catch (error) { $("conversationState").textContent = "클라우드 저장 실패 · Firestore 규칙 확인"; toast("답변은 생성되었지만 대화를 저장하지 못했습니다. Firestore 규칙을 업데이트해 주세요."); }
+      } catch (error) {
+        const denied = error?.code === "permission-denied" || /permission|insufficient|PERMISSION_DENIED/i.test(String(error?.message || error));
+        $("conversationState").textContent = denied ? "저장 권한 없음 · Firestore 규칙 배포 필요" : "클라우드 저장 실패 · 잠시 후 재시도";
+        toast(denied ? "대화 저장이 거부됐습니다. Firestore 규칙(astro_ai_conversations)을 배포하고, 계정이 config/owners 또는 부원으로 등록됐는지 확인해 주세요." : ("대화 저장 실패: " + (error?.message || "알 수 없는 오류")));
+      }
     }
     async function loadConversations() {
       if (!state.db || !state.user) return;
@@ -502,6 +546,7 @@
       }
       const actbar = document.createElement("div"); actbar.className = "msgactions";
       actbar.append(mkAct("copy", "복사", () => copyMsg(box)));
+      if (role === "assistant" && text) actbar.append(mkAct("note", "노트에 저장", () => saveNote(text)));
       box.append(actbar);
       $("messages").append(box); $("messages").scrollTop = $("messages").scrollHeight;
       refreshTailActions();
@@ -876,6 +921,8 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       let enriched = text || "첨부한 자료를 분석해 주세요.";
       if (textFiles.length) enriched += "\n\n[첨부 파일 내용]\n" + textFiles.map(f => `--- ${f.name} (${f.engine || "브라우저 분석기"}) ---\n${f.text}`).join("\n\n");
       if (filesForEngineContext()) enriched += "\n\n[브라우저 도구 실행 기록]\n" + filesForEngineContext() + "\nAI는 이미 추출된 결과를 바탕으로 분석하며, 추가 작업이 필요한 경우 사용자에게 필요한 파일 형식·변환·검증 절차를 명확히 안내합니다.";
+      if (state.useNotes && state.notes.length) enriched += "\n\n[내 저장 노트(참고 자료)]\n" + state.notes.slice(0, 20).map(n => `- ${n.title}: ${n.text}`).join("\n").slice(0, 8000);
+      if (state.mentionContext.length) { enriched += "\n\n[지정 참고 자료 @멘션]\n" + state.mentionContext.map(m => `--- ${m.title} ---\n${m.text}`).join("\n\n"); state.mentionContext = []; renderMentions(); }
       if (enriched.length > 120000) enriched = enriched.slice(0,120000) + "\n[입력 길이 제한으로 일부 내용 생략]";
       addMessage("user", text || "첨부 파일 분석 요청" + (state.files.length ? ` (${state.files.length}개)` : ""));
       const imageData = images.map(x => x.data).filter(Boolean);
@@ -894,7 +941,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
             enriched += `\n\n[음성 전사 · ${audio.name}]\n${transcript || "전사된 음성이 없습니다."}`;
           } catch (e) { enriched += `\n\n[음성 전사 · ${audio.name}]\n전사 실패: ${e.message}`; }
         }
-        const res = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0, stream: true });
+        const res = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, speed: state.speed, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0, stream: true });
         state.lastFiles = files;
         let reply = "", meta = {}, note = "", view = null, timer = 0;
         const draw = async () => {
@@ -921,7 +968,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
         await loadRenderer();
         const box = view.closest(".msg"); box.remove();
         addMessage("assistant", reply, "", meta.sources || [], meta.knowledgeSources || []);
-        state.history.push({ role: "user", content: enriched, display: text || "첨부 파일 분석 요청" }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation();
+        state.history.push({ role: "user", content: enriched, display: text || "첨부 파일 분석 요청" }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation(); logUsage("chat");
         const wanted = detectRequestedExport(text);
         if (wanted && $("exportType")) {
           $("exportType").value = wanted;
@@ -958,7 +1005,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
         const data = await apiPost("/api/image", { prompt: text, imageData }); typing.remove();
         const imageNote = reference ? `참조 이미지 ${references.length}장 편집이 완료되었습니다.` : "이미지 생성이 완료되었습니다.";
         addMessage("assistant", imageNote, data.image); state.imageResult = data.image; state.lastOutput = text;
-        state.history.push({ role: "user", content: (reference ? `참조 이미지 ${references.length}장 편집: ` : "이미지 생성: ") + text }, { role: "assistant", content: imageNote + " (이미지는 현재 브라우저에서 확인·저장)" }); state.history = state.history.slice(-40); await persistConversation();
+        state.history.push({ role: "user", content: (reference ? `참조 이미지 ${references.length}장 편집: ` : "이미지 생성: ") + text }, { role: "assistant", content: imageNote + " (이미지는 현재 브라우저에서 확인·저장)" }); state.history = state.history.slice(-40); await persistConversation(); logUsage("image");
       } catch (error) { typing.remove(); addMessage("assistant", "이미지 생성·편집에 실패했습니다.\n\n" + error.message); toast(error.message); }
       finally { setBusy(false); }
     }
@@ -999,7 +1046,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
           }
           box.querySelector(".msgcontent").append(downloads);
         }
-        state.history.push({ role: "user", content: "Python 코드 실행: " + code }, { role: "assistant", content: output + (data.files?.length ? "\n생성 파일: " + data.files.map(f=>f.name).join(", ") : "") }); state.history = state.history.slice(-40); await persistConversation();
+        state.history.push({ role: "user", content: "Python 코드 실행: " + code }, { role: "assistant", content: output + (data.files?.length ? "\n생성 파일: " + data.files.map(f=>f.name).join(", ") : "") }); state.history = state.history.slice(-40); await persistConversation(); logUsage("code");
       } catch (error) { typing.remove(); addMessage("assistant", "코드 실행을 완료하지 못했습니다.\n" + error.message); toast(error.message); }
       finally { worker?.terminate(); setBusy(false); }
     }
@@ -1208,11 +1255,11 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
     }
     const POLICY_DEFAULTS = { reasoningDepth:"maximum", detailLevel:"academic", archiveSearch:true, sourceCitations:true, engineeringResearch:true, scienceResearch:true, mathVerification:true, codeAssistance:true, webResearch:true, multimodalAnalysis:true, fileAnalysis:true, collaborativeReview:true };
     function policyFormValues() {
-      const values={reasoningDepth:$("policyReasoning").value,detailLevel:$("policyDetail").value};
+      const values={reasoningDepth:$("policyReasoning").value,detailLevel:$("policyDetail").value,customInstructions:(($("policyInstructions")&&$("policyInstructions").value)||"").slice(0,4000)};
       document.querySelectorAll("[data-policy]").forEach(el=>values[el.dataset.policy]=el.checked); return values;
     }
     function fillPolicyForm(values={}) {
-      const v={...POLICY_DEFAULTS,...values}; $("policyReasoning").value=v.reasoningDepth; $("policyDetail").value=v.detailLevel;
+      const v={...POLICY_DEFAULTS,...values}; $("policyReasoning").value=v.reasoningDepth; $("policyDetail").value=v.detailLevel; if($("policyInstructions")) $("policyInstructions").value=v.customInstructions||"";
       document.querySelectorAll("[data-policy]").forEach(el=>el.checked=!!v[el.dataset.policy]);
     }
     async function loadPolicy() {
@@ -1362,6 +1409,239 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
     (function(){ const mbox = $("messages"), sb = $("scrollBtn"); if(!mbox || !sb) return; mbox.addEventListener("scroll", () => { const near = mbox.scrollHeight - mbox.scrollTop - mbox.clientHeight < 120; sb.classList.toggle("hidden", near); }); sb.onclick = () => { mbox.scrollTop = mbox.scrollHeight; }; })();
     autoGrow();
 
+
+    /* ===== \ucd94\uac00 \uae30\ub2a5: \ub178\ud2b8\u00b7\ud300\ub300\ud654\u00b7\uc74c\uc131\u00b7\ub0b4\ubcf4\ub0b4\uae30\u00b7\uc0ac\uc6a9\ub7c9\u00b7\ubbf8\ub9ac\ubcf4\uae30\u00b7@\uba58\uc158\u00b7\ubaa8\ub378\uc120\ud0dd ===== */
+    _ACT.note = '<svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h5"/></svg>';
+
+    // --- \uc0ac\uc6a9\ub7c9 \uae30\ub85d (\uac01 \ud68c\uc6d0\uc774 \uc790\uc2e0\uc758 \uc9d1\uacc4\ubb38\uc11c\uc5d0 \uae30\ub85d) ---
+    async function logUsage(mode){
+      try{
+        if(!state.db||!state.user) return;
+        const ref=doc(state.db,"astro_ai_usage",state.user.uid);
+        const snap=await getDoc(ref).catch(()=>null);
+        const prev=(snap&&snap.exists())?snap.data():{};
+        const today=new Date().toISOString().slice(0,10);
+        const days=Object.assign({},prev.days||{}); days[today]=(Number(days[today])||0)+1;
+        await setDoc(ref,{ name:(state.user.displayName||state.user.email||"ASTRO").slice(0,80), email:(state.user.email||"").toLowerCase().slice(0,120), role:String(state.role||"").slice(0,20), total:(Number(prev.total)||0)+1, lastUsedAt:serverTimestamp(), lastMode:String(mode||"chat").slice(0,20), days }, { merge:true });
+      }catch(e){ /* \uae30\ub85d \uc2e4\ud328\ub294 \uc870\uc6a9\ud788 \ubb34\uc2dc */ }
+    }
+
+    // --- \ub178\ud2b8(\uc9c0\uc2dd \uc800\uc7a5) ---
+    async function saveNote(text){
+      if(!state.db||!state.user){ toast("\ub85c\uadf8\uc778 \ud6c4 \uc0ac\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."); return; }
+      const t=String(text||"").trim(); if(!t){ toast("\uc800\uc7a5\ud560 \ub0b4\uc6a9\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."); return; }
+      const title=t.replace(/[#*`>_~]/g,"").replace(/\s+/g," ").trim().slice(0,60)||"\ub178\ud2b8";
+      try{
+        await setDoc(doc(state.db,"users",state.user.uid,"astro_ai_notes",newId()),{ title, text:t.slice(0,8000), createdAt:serverTimestamp() });
+        toast("\ub178\ud2b8\uc5d0 \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4."); await loadNotes();
+      }catch(e){ toast(e?.code==="permission-denied" ? "\ub178\ud2b8 \uc800\uc7a5 \uac70\ubd80\ub428 \u00b7 Firestore \uaddc\uce59(astro_ai_notes) \ubc30\ud3ec \ud544\uc694" : ("\ub178\ud2b8 \uc800\uc7a5 \uc2e4\ud328: " + (e.message||""))); }
+    }
+    async function loadNotes(){
+      if(!state.db||!state.user) return;
+      try{
+        const snap=await getDocs(query(collection(state.db,"users",state.user.uid,"astro_ai_notes"),orderBy("createdAt","desc"),limit(50)));
+        state.notes=[]; snap.forEach(d=>{ const x=d.data(); state.notes.push({ id:d.id, title:x.title||"\ub178\ud2b8", text:x.text||"" }); });
+        renderNotes();
+      }catch(e){ /* \uaddc\uce59 \ubbf8\ubc30\ud3ec \uc2dc \uc870\uc6a9\ud788 */ }
+    }
+    function renderNotes(){
+      const root=$("notesList"); if(!root) return; root.replaceChildren();
+      if(!state.notes.length){ const p=document.createElement("div"); p.className="mini-note"; p.textContent="\uc800\uc7a5\ub41c \ub178\ud2b8\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."; root.append(p); return; }
+      state.notes.forEach(n=>{
+        const row=document.createElement("div"); row.className="note-item";
+        const b=document.createElement("button"); b.className="note-open"; b.textContent=n.title; b.title=n.text.slice(0,300); b.onclick=()=>{ $("prompt").value=($("prompt").value?($("prompt").value+"\n"):"")+n.text; autoGrow(); $("prompt").focus(); };
+        const x=document.createElement("button"); x.className="note-del"; x.textContent="\u00d7"; x.title="\ub178\ud2b8 \uc0ad\uc81c"; x.onclick=()=>deleteNote(n.id);
+        row.append(b,x); root.append(row);
+      });
+    }
+    async function deleteNote(id){
+      if(!confirm("\uc774 \ub178\ud2b8\ub97c \uc0ad\uc81c\ud560\uae4c\uc694?")) return;
+      try{ await deleteDoc(doc(state.db,"users",state.user.uid,"astro_ai_notes",id)); await loadNotes(); }catch(e){ toast("\uc0ad\uc81c \uc2e4\ud328: " + (e.message||"")); }
+    }
+
+    // --- \ud300(\uacf5\uc6a9) \ub300\ud654 ---
+    async function loadTeamConversations(){
+      if(!state.db||!state.user) return;
+      const root=$("teamList"); if(!root) return;
+      try{
+        const snap=await getDocs(query(collection(state.db,"astro_ai_team_conversations"),orderBy("updatedAt","desc"),limit(20)));
+        root.replaceChildren();
+        if(snap.empty){ const p=document.createElement("div"); p.className="mini-note"; p.textContent="\uacf5\uc720\ub41c \ud300 \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."; root.append(p); return; }
+        snap.forEach(d=>{
+          const x=d.data(); const row=document.createElement("div"); row.className="sideconv";
+          const o=document.createElement("button"); o.textContent=(x.title||"\ud300 \ub300\ud654")+" \u00b7 "+(x.authorName||""); o.title=o.textContent; o.onclick=()=>openTeamConversation(d.id,x); row.append(o);
+          if(x.authorUid===state.user.uid || ["\uc6b4\uc601\ub2f4\ub2f9\uc790","\uad00\ub9ac\uc790","\uc9c0\ub3c4\uad50\uc0ac"].includes(state.role)){
+            const del=document.createElement("button"); del.className="del"; del.textContent="\u00d7"; del.title="\ud300 \ub300\ud654 \uc0ad\uc81c";
+            del.onclick=async()=>{ if(!confirm("\uc774 \ud300 \ub300\ud654\ub97c \uc0ad\uc81c\ud560\uae4c\uc694?")) return; try{ await deleteDoc(doc(state.db,"astro_ai_team_conversations",d.id)); await loadTeamConversations(); }catch(e){ toast("\uc0ad\uc81c \uc2e4\ud328: "+(e.message||"")); } };
+            row.append(del);
+          }
+          root.append(row);
+        });
+      }catch(e){ root.replaceChildren(); const p=document.createElement("div"); p.className="mini-note"; p.textContent="\ud300 \ub300\ud654\ub97c \ubd88\ub7ec\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4(\uaddc\uce59 \ud655\uc778)."; root.append(p); }
+    }
+    async function shareToTeam(){
+      if(state.busy){ toast("\uc791\uc5c5\uc774 \ub05d\ub09c \ub4a4 \uacf5\uc720\ud574 \uc8fc\uc138\uc694."); return; }
+      if(!state.history.length){ toast("\uacf5\uc720\ud560 \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."); return; }
+      const first=state.history.find(x=>x.role==="user");
+      const title=String((first&&(first.display||first.content))||"\ud300 \ub300\ud654").replace(/\s+/g," ").slice(0,60);
+      const messages=state.history.slice(-24).map(x=>({ role:x.role, content:String(x.content).slice(0,6000) }));
+      try{
+        await setDoc(doc(state.db,"astro_ai_team_conversations",newId()),{ title, messages, authorUid:state.user.uid, authorName:(state.user.displayName||state.user.email||"ASTRO").slice(0,60), updatedAt:serverTimestamp() });
+        toast("\ud300 \ub300\ud654\ub85c \uacf5\uc720\ud588\uc2b5\ub2c8\ub2e4."); closeDrawers(); await loadTeamConversations();
+      }catch(e){ toast(e?.code==="permission-denied" ? "\uacf5\uc720 \uac70\ubd80\ub428 \u00b7 Firestore \uaddc\uce59(astro_ai_team_conversations) \ubc30\ud3ec \ud544\uc694" : ("\uacf5\uc720 \uc2e4\ud328: " + (e.message||""))); }
+    }
+    function openTeamConversation(id,data){
+      if(state.busy){ toast("\uba3c\uc800 \uc911\uc9c0 \ubc84\ud2bc\uc744 \ub20c\ub7ec \uc8fc\uc138\uc694."); return; }
+      state.activeConversationId=newId();
+      state.history=Array.isArray(data.messages)?data.messages.map(m=>({ role:m.role, content:m.content })):[];
+      state.lastOutput=[...state.history].reverse().find(x=>x.role==="assistant")?.content||"";
+      $("messages").replaceChildren(); state.history.forEach(m=>addMessage(m.role,m.content));
+      closeDrawers(); toast("\ud300 \ub300\ud654\ub97c \ubd88\ub7ec\uc654\uc2b5\ub2c8\ub2e4. \uc774\uc5b4\uc11c \ubcf4\ub0b4\uba74 \ub0b4 \ub300\ud654\ub85c \uc800\uc7a5\ub429\ub2c8\ub2e4."); }
+
+    // --- \ub300\ud654 \ub0b4\ubcf4\ub0b4\uae30 ---
+    function conversationToMd(){
+      const out=["# ASTRO AI \ub300\ud654 \uae30\ub85d","",`_${new Date().toLocaleString("ko-KR")}_`,""];
+      for(const m of state.history){ out.push(m.role==="user"?"## \ud83d\ude4b \uc9c8\ubb38":"## \ud83e\udd16 Astro AI"); out.push(""); out.push(String(m.display||m.content||"")); out.push(""); }
+      return out.join("\n");
+    }
+    function dlBlob(data,filename,mime){ const blob=new Blob([data],{type:mime||"text/plain;charset=utf-8"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),3000); }
+    function exportConversationMd(){ if(!state.history.length){ toast("\ub0b4\ubcf4\ub0bc \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."); return; } dlBlob(conversationToMd(),"astro-ai-conversation.md","text/markdown;charset=utf-8"); toast("Markdown\uc73c\ub85c \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4."); }
+    async function exportConversationPdf(){
+      if(!state.history.length){ toast("\ub0b4\ubcf4\ub0bc \ub300\ud654\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."); return; }
+      try{
+        await loadBrowserEngine("pdfExport");
+        if(!window.html2pdf) throw new Error("PDF \uc5d4\uc9c4\uc744 \ubd88\ub7ec\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.");
+        const node=document.createElement("article");
+        node.style.cssText="background:#fff;color:#172338;padding:18mm;font-family:'Malgun Gothic','Noto Sans KR',sans-serif;font-size:11pt;line-height:1.7;overflow-wrap:anywhere";
+        const h=document.createElement("h1"); h.textContent="ASTRO AI \ub300\ud654 \uae30\ub85d"; h.style.cssText="font-size:19pt;color:#17385f;border-bottom:2px solid #4a83bd;padding-bottom:5mm"; node.append(h);
+        for(const m of state.history){ const t=document.createElement("p"); t.textContent=(m.role==="user"?"\ud83d\ude4b \uc9c8\ubb38":"\ud83e\udd16 Astro AI"); t.style.cssText="margin:7mm 0 1mm;font-weight:700;color:#2456d6"; node.append(t); const b=document.createElement("div"); b.textContent=String(m.display||m.content||""); b.style.whiteSpace="pre-wrap"; node.append(b); }
+        await window.html2pdf().set({ margin:0, filename:"astro-ai-conversation.pdf", html2canvas:{scale:2,useCORS:true}, jsPDF:{unit:"mm",format:"a4"} }).from(node).save();
+        toast("PDF\ub85c \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4.");
+      }catch(e){ toast("PDF \uc800\uc7a5 \uc2e4\ud328: " + (e.message||"")); }
+    }
+
+    // --- \uc74c\uc131 \uc785\ub825 ---
+    let mediaRec=null, mediaChunks=[];
+    function blobToBase64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]||""); r.onerror=rej; r.readAsDataURL(blob); }); }
+    async function toggleVoice(){
+      const btn=$("voiceBtn");
+      if(mediaRec&&mediaRec.state==="recording"){ mediaRec.stop(); return; }
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast("\uc774 \ube0c\ub77c\uc6b0\uc800\ub294 \ub9c8\uc774\ud06c \ub179\uc74c\uc744 \uc9c0\uc6d0\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."); return; }
+      if(!state.apiReady){ toast("\uc74c\uc131 \uc778\uc2dd\uc744 \uc704\ud574 AI \ubc31\uc5d4\ub4dc \uc5f0\uacb0\uc774 \ud544\uc694\ud569\ub2c8\ub2e4."); return; }
+      try{
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        mediaChunks=[]; mediaRec=new MediaRecorder(stream);
+        mediaRec.ondataavailable=e=>{ if(e.data&&e.data.size) mediaChunks.push(e.data); };
+        mediaRec.onstop=async()=>{
+          stream.getTracks().forEach(t=>t.stop()); btn.classList.remove("rec");
+          const blob=new Blob(mediaChunks,{type:(mediaRec&&mediaRec.mimeType)||"audio/webm"});
+          if(blob.size<800){ btn.textContent="\ud83c\udf99 \uc74c\uc131"; toast("\ub179\uc74c\uc774 \ub108\ubb34 \uc9e7\uc2b5\ub2c8\ub2e4."); return; }
+          if(blob.size>8*1024*1024){ btn.textContent="\ud83c\udf99 \uc74c\uc131"; toast("\ub179\uc74c\uc774 8MB\ub97c \ucd08\uacfc\ud588\uc2b5\ub2c8\ub2e4. \ub354 \uc9e7\uac8c \ub9d0\ud574 \uc8fc\uc138\uc694."); return; }
+          btn.textContent="\ud83c\udf99 \uc778\uc2dd\uc911\u2026";
+          try{
+            const b64=await blobToBase64(blob); const token=await refreshToken();
+            const r=await fetch(API_BASE+"/api/transcribe",{ method:"POST", headers:{ "Content-Type":"application/json", Authorization:"Bearer "+token }, body:JSON.stringify({ audio:b64, filename:"voice.webm", language:"ko" }) });
+            const data=await r.json().catch(()=>({})); if(!r.ok) throw new Error(data.error||"\uc74c\uc131 \uc778\uc2dd \uc2e4\ud328");
+            const txt=String(data.text||"").trim();
+            if(txt){ $("prompt").value=($("prompt").value?($("prompt").value+" "):"")+txt; autoGrow(); $("prompt").focus(); toast("\uc74c\uc131\uc744 \ubc1b\uc544\uc168\uc2b5\ub2c8\ub2e4."); }
+            else toast("\uc778\uc2dd\ub41c \uc74c\uc131\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.");
+          }catch(e){ toast(e.message||"\uc74c\uc131 \uc778\uc2dd \uc2e4\ud328"); } finally{ btn.textContent="\ud83c\udf99 \uc74c\uc131"; }
+        };
+        mediaRec.start(); btn.classList.add("rec"); btn.textContent="\u25a0 \ub179\uc74c\uc911";
+      }catch(e){ toast("\ub9c8\uc774\ud06c \uc0ac\uc6a9 \uad8c\ud55c\uc774 \ud544\uc694\ud569\ub2c8\ub2e4."); }
+    }
+
+    // --- \uc0ac\uc6a9\ub7c9 \ub300\uc2dc\ubcf4\ub4dc ---
+    async function openUsage(){
+      if(!["\uc6b4\uc601\ub2f4\ub2f9\uc790","\uad00\ub9ac\uc790","\uc9c0\ub3c4\uad50\uc0ac"].includes(state.role)){ toast("\uc6b4\uc601\ub2f4\ub2f9\uc790\u00b7\uad00\ub9ac\uc790\ub9cc \ubcfc \uc218 \uc788\uc2b5\ub2c8\ub2e4."); return; }
+      const dlg=$("usageDialog"), body=$("usageBody"); if(!dlg||!body) return;
+      body.innerHTML="<div class='mini-note'>\ubd88\ub7ec\uc624\ub294 \uc911\u2026</div>";
+      if(typeof dlg.showModal==="function") dlg.showModal();
+      try{
+        const snap=await getDocs(query(collection(state.db,"astro_ai_usage"),orderBy("total","desc"),limit(200)));
+        const rows=[]; snap.forEach(d=>rows.push(d.data()));
+        if(!rows.length){ body.innerHTML="<div class='mini-note'>\uc544\uc9c1 \uc0ac\uc6a9 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</div>"; return; }
+        const esc=v=>String(v==null?"":v).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+        const total=rows.reduce((n,x)=>n+(Number(x.total)||0),0); const today=new Date().toISOString().slice(0,10);
+        let html="<p class='mini-note'>\uc804\uccb4 \uc0ac\uc6a9 "+total+"\ud68c \u00b7 \ubd80\uc6d0 "+rows.length+"\uba85</p><table class='usage-table'><thead><tr><th>\uc774\ub984</th><th>\uad8c\ud55c</th><th>\uc624\ub298</th><th>\ub204\uc801</th></tr></thead><tbody>";
+        rows.forEach(x=>{ html+="<tr><td>"+esc(x.name)+"</td><td>"+esc(x.role)+"</td><td>"+esc((x.days&&x.days[today])||0)+"</td><td>"+esc(x.total||0)+"</td></tr>"; });
+        html+="</tbody></table>"; body.innerHTML=html;
+      }catch(e){ body.innerHTML="<div class='mini-note'>\ubd88\ub7ec\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4: "+(e.message||"")+" (\uaddc\uce59 \ud655\uc778)</div>"; }
+    }
+
+    // --- \ub77c\uc774\ube0c \ubbf8\ub9ac\ubcf4\uae30 ---
+    window.__astroPreview=function(code,lang){
+      const dlg=$("previewDialog"), frame=$("previewFrame"); if(!dlg||!frame) return;
+      let html=String(code||"");
+      if(/language-(svg)\b/i.test(lang||"") && !/<html/i.test(html)) html="<!doctype html><meta charset=utf-8><body style='margin:0;display:grid;place-items:center;min-height:100vh;background:#fff'>"+html;
+      else if(!/<html/i.test(html) && !/<!doctype/i.test(html)) html="<!doctype html><meta charset=utf-8><body style='margin:12px;font-family:system-ui,sans-serif'>"+html;
+      frame.srcdoc=html;
+      if(typeof dlg.showModal==="function") dlg.showModal();
+    };
+
+    // --- @\uba58\uc158 (\uc0ac\uc774\ud2b8 \uc790\ub8cc \ucc38\uc870) ---
+    let mentionIndex=null, mentionLoading=null;
+    async function buildMentionIndex(){
+      if(mentionIndex) return mentionIndex;
+      if(mentionLoading) return mentionLoading;
+      mentionLoading=(async()=>{
+        const out=[]; const cols=[["notices","\uacf5\uc9c0"],["activity_posts","\ud65c\ub3d9"],["events","\uc77c\uc815"],["portfolio","\ud3ec\ud2b8\ud3f4\ub9ac\uc624"],["archive","\uc544\uce74\uc774\ube0c"]];
+        for(const [col,label] of cols){
+          try{ const snap=await getDocs(query(collection(state.db,col),limit(40)));
+            snap.forEach(d=>{ const x=d.data(); const title=String(x.title||x.subject||x.heading||x.name||"(\uc81c\ubaa9 \uc5c6\uc74c)").slice(0,80); out.push({ col, label, id:d.id, title, data:x }); });
+          }catch(e){ /* \uc811\uadfc \ubd88\uac00 \ucef¬\ub809\uc158 \uac74\ub108\ub700 */ }
+        }
+        mentionIndex=out; return out;
+      })();
+      return mentionLoading;
+    }
+    function docToText(x){
+      const fields=["title","subject","heading","content","text","body","description","summary","detail","activity","goal","method","result","conclusion"];
+      const parts=[]; for(const f of fields){ const v=x[f]; if(typeof v==="string"&&v.trim()) parts.push(v); }
+      return parts.join("\n").slice(0,4000);
+    }
+    async function onMentionInput(){
+      const ta=$("prompt"), pop=$("mentionPop"); if(!ta||!pop) return;
+      const pos=ta.selectionStart; const before=ta.value.slice(0,pos);
+      const m=/(^|\s)@([^\s@]{0,40})$/.exec(before);
+      if(!m){ pop.classList.add("hidden"); return; }
+      const q=m[2].toLowerCase(); const idx=await buildMentionIndex();
+      const hits=idx.filter(it=>it.title.toLowerCase().includes(q)||it.label.includes(q)).slice(0,8);
+      pop.replaceChildren();
+      if(!hits.length){ const d=document.createElement("div"); d.className="mention-item muted"; d.textContent="\uc77c\uce58\ud558\ub294 \uc790\ub8cc \uc5c6\uc74c"; pop.append(d); pop.classList.remove("hidden"); return; }
+      hits.forEach(it=>{ const b=document.createElement("button"); b.type="button"; b.className="mention-item";
+        const tag=document.createElement("span"); tag.className="mtag"; tag.textContent=it.label;
+        const tx=document.createElement("span"); tx.textContent=it.title; b.append(tag,tx);
+        b.onmousedown=e=>{ e.preventDefault(); pickMention(it,m); }; pop.append(b); });
+      pop.classList.remove("hidden");
+    }
+    function pickMention(it,match){
+      const ta=$("prompt"); const pos=ta.selectionStart; const after=ta.value.slice(pos);
+      const start=pos-match[0].length+(match[1]?match[1].length:0);
+      const insert="@"+it.title+" ";
+      ta.value=ta.value.slice(0,start)+insert+after; const np=start+insert.length; ta.selectionStart=ta.selectionEnd=np;
+      if(!state.mentionContext.some(x=>x.title===(it.label+": "+it.title))) state.mentionContext.push({ title:it.label+": "+it.title, text:docToText(it.data) });
+      $("mentionPop").classList.add("hidden"); renderMentions(); autoGrow(); ta.focus();
+    }
+    function renderMentions(){
+      const root=$("mentionList"); if(!root) return; root.replaceChildren();
+      state.mentionContext.forEach((mc,i)=>{ const chip=document.createElement("span"); chip.className="filechip"; chip.textContent="@ "+mc.title.slice(0,44); const x=document.createElement("button"); x.type="button"; x.textContent="\u00d7"; x.onclick=()=>{ state.mentionContext.splice(i,1); renderMentions(); }; chip.append(x); root.append(chip); });
+    }
+
+    // --- \uc640\uc774\uc5b4\ub9c1 ---
+    if($("speedSel")) $("speedSel").onchange=e=>{ state.speed=e.target.value; };
+    if($("notesBtn")) $("notesBtn").onclick=()=>{ state.useNotes=!state.useNotes; $("notesBtn").classList.toggle("active",state.useNotes); $("notesBtn").textContent=state.useNotes?"\ud83d\udcd2 \ub178\ud2b8 \ucc38\uace0 ON":"\ud83d\udcd2 \ub178\ud2b8 \ucc38\uace0 OFF"; if(state.useNotes&&!state.notes.length) loadNotes(); };
+    if($("voiceBtn")) $("voiceBtn").onclick=toggleVoice;
+    if($("exportMdBtn")) $("exportMdBtn").onclick=exportConversationMd;
+    if($("exportPdfBtn")) $("exportPdfBtn").onclick=exportConversationPdf;
+    if($("shareTeamBtn")) $("shareTeamBtn").onclick=shareToTeam;
+    if($("openUsageBtn")) $("openUsageBtn").onclick=openUsage;
+    if($("usageCloseBtn")) $("usageCloseBtn").onclick=()=>$("usageDialog").close();
+    if($("previewCloseBtn")) $("previewCloseBtn").onclick=()=>$("previewDialog").close();
+    $("prompt").addEventListener("input",onMentionInput);
+    $("prompt").addEventListener("blur",()=>setTimeout(()=>{ const p=$("mentionPop"); if(p) p.classList.add("hidden"); },160));
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const p=$("mentionPop"); if(p) p.classList.add("hidden"); } });
+
     let app;
     try { app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG); }
     catch (error) { gate("인증 시스템 연결 실패", "Firebase 인증을 초기화하지 못했습니다.", error.message); }
@@ -1377,12 +1657,14 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
           state.idToken = await user.getIdToken(); state.db = getFirestore(app); state.role = membership.role; $("memberName").textContent = user.displayName || user.email || "ASTRO Member"; $("memberRole").textContent = membership.role + " · 접근 권한 확인"; $("authState").textContent = membership.role;
           $("syncKnowledgeBtn").classList.toggle("hidden", !["운영담당자", "관리자", "지도교사"].includes(membership.role));
           $("policyAdminCard").classList.toggle("hidden", membership.role !== "운영담당자");
+          if($("usageCard")) $("usageCard").classList.toggle("hidden", !["운영담당자","관리자","지도교사"].includes(membership.role));
           showApp(); await checkBackend();
           if (state.apiReady) {
             try { const policy = await apiPost("/api/research-policy", { action: "get" }); state.researchPolicy = policy.settings || null; applyResearchPolicyUi(); }
             catch { state.researchPolicy = null; }
           }
           await loadConversations();
+          loadNotes(); loadTeamConversations();
           if (!state.apiReady) toast("회원 권한은 확인되었습니다. 백엔드 주소 연결 후 AI 기능을 사용할 수 있습니다.");
         } catch (error) { gate("회원 권한을 확인할 수 없습니다", "Firebase의 users, admins, config/owners 읽기 권한과 로그인 상태를 확인해 주세요.", error.message, false); }
       });
