@@ -2,7 +2,7 @@
 
 **주소: https://astro-bugil.kro.kr**
 
-이 저장소는 사이트의 **배포본**임. 저장소의 파일이 그대로 GitHub Pages로 공개됨.
+이 저장소(`ys-astro-bugil/ys-astro-bugil.github.io`)는 사이트의 **배포본**임. 저장소의 파일이 그대로 GitHub Pages로 공개됨.
 이 문서는 사이트를 쓰는 방법과, 운영진이 지켜야 할 운영 지침을 정리한 것임.
 
 > ⚠️ 이 저장소는 **공개 저장소**임. 비밀번호 · 개인정보 · 비밀 키를 절대 올리지 말 것. (아래 [7. 보안 수칙](#7-보안-수칙) 참고)
@@ -27,7 +27,7 @@
 
 | 구분 | 서비스 | 하는 일 |
 |---|---|---|
-| 화면 | GitHub Pages (이 저장소) | 사이트 파일을 공개함. |
+| 화면 | GitHub Pages (ys-astro-bugil/ys-astro-bugil.github.io) | 사이트 파일을 공개함. |
 | 로그인 · 데이터 | Firebase (Authentication · Firestore) | 계정, 게시물, 지원서, 메시지 등 모든 기록을 저장함. |
 | 사진 · 파일 | Supabase Storage | `astro-photos`(사진), `astro-models`(로켓 3D 설계 파일) |
 | 주소 | 내도메인.한국 (`kro.kr`) | `CNAME` 파일로 연결함. |
@@ -207,8 +207,8 @@
 
 처음 설정할 때만:
 - 저장소 Settings › Pages › Source: `main` 브랜치 `/ (root)`, **Enforce HTTPS** 켜기
-- Firebase 콘솔 › Authentication › 설정 › 승인된 도메인에 `astro-bugil.kro.kr` 추가
-- Supabase › Authentication › Third-party Auth에 Firebase 프로젝트(`astro-web-1e6f4`) 추가
+- Firebase 콘솔 › Authentication › Settings › Authorized domains에 `ys-astro-bugil.github.io`와 `astro-bugil.kro.kr` 추가
+- Supabase › Authentication › Third-party Auth에 Firebase 프로젝트 `astro-bugil-web` 추가
 
 ---
 
@@ -285,7 +285,7 @@
 ├── css/s.<버전>.css      디자인
 ├── assets/               로고 · 배경 사진
 ├── programs/             프로그램 모음 (로켓 3D 등)
-├── CNAME                 주소 연결 (astro-bugil.kro.kr) — 지우지 말 것
+├── CNAME                 기존 사용자 도메인 연결 (astro-bugil.kro.kr) — 유지
 ├── .nojekyll             GitHub Pages가 파일을 바꾸지 않게 함 — 지우지 말 것
 ├── robots.txt
 ├── apply.html 등         옛 주소 → 새 페이지로 자동 이동

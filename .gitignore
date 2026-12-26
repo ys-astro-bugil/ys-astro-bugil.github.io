@@ -1,0 +1,8 @@
+# Local secrets and backend credentials
+.env
+.env.*
+!.env.example
+**/service-account*.json
+**/*serviceAccount*.json
+firestore.rules
+supabase-setup.sql
