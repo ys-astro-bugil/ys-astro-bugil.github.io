@@ -51,6 +51,7 @@ export function renderMarkdown(el, text, onRun) {
     const button = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = () => fn(b); bar.append(b); };
     button("복사", b => navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = "복사됨"; }));
     if (onRun && /language-(python|py)\b/i.test(code.className)) button("▶ 실행", () => onRun(code.textContent));
+    if (typeof window !== "undefined" && window.__astroPreview && /language-(html|svg|xml|markup)\b/i.test(code.className)) button("미리보기", () => window.__astroPreview(code.textContent, code.className));
     code.parentElement.before(bar);
   });
 }
