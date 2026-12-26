@@ -1,23 +1,263 @@
 <!doctype html>
-<html lang="ko" data-astro="navy">
+<html lang="ko" data-astro="white">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071329">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ASTRO 부원 전용 생성형 AI 연구·제작 작업공간">
   <script src="../common/embed.js"></script>
+  <script>try{var q=new URLSearchParams(location.search);if(!q.get("theme")){var t=localStorage.getItem("astro-theme");if(t==="white"||t==="black"||t==="navy"){document.documentElement.setAttribute("data-astro",t);document.documentElement.setAttribute("data-theme",t==="white"?"light":"dark");}}}catch(e){}</script>
   <link rel="stylesheet" href="../common/skin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap">
   <title>Astro AI · ASTRO</title>
   <style>
-    :root{color-scheme:dark;--ai-bg:#071329;--ai-panel:#0d1b34;--ai-panel2:#102442;--ai-line:#213958;--ai-text:#eaf2ff;--ai-muted:#9eb2cf;--ai-blue:#78aaff;--ai-cyan:#6ce3e2;--ai-glow:rgba(91,153,255,.18);font-family:var(--font-body,Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif)}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -12%,rgba(53,103,178,.34),transparent 44%),radial-gradient(ellipse at 100% 80%,rgba(22,124,155,.12),transparent 38%),var(--ai-bg);color:var(--ai-text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1560px;margin:0 auto;padding:18px;min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr);gap:16px}.sidebar,.main{background:rgba(11,26,49,.94);border:1px solid var(--ai-line);border-radius:21px;box-shadow:0 18px 70px rgba(0,0,0,.16)}.sidebar{padding:18px;display:flex;flex-direction:column;gap:19px}.brand{display:flex;align-items:center;gap:11px}.brandmark{height:42px;width:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a9caff,#6a83ef 60%,#64d7d7);color:#06152d;font-weight:900;font-size:21px;box-shadow:0 8px 25px rgba(95,141,255,.25)}.brandname{font-weight:850;letter-spacing:.025em;font-size:18px}.eyebrow{font-size:10px;letter-spacing:.18em;color:#8ca8d1;text-transform:uppercase;margin-top:2px}.memberbox{border:1px solid #294769;border-radius:13px;padding:11px 12px;background:linear-gradient(130deg,rgba(42,87,132,.24),rgba(16,35,63,.45))}.memberline{display:flex;align-items:center;gap:8px;font-size:12px}.dot{height:7px;width:7px;border-radius:50%;background:#f0bd69;box-shadow:0 0 12px currentColor}.memberbox p{font-size:11px;color:var(--ai-muted);margin:6px 0 0;line-height:1.5}.navlabel{font-size:10px;color:#8199bb;letter-spacing:.14em;margin:2px 0 7px 7px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:#b9c9e0;padding:11px 12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:11px;font-size:13px}.nav button:hover{background:#112746}.nav button.active{background:linear-gradient(100deg,rgba(80,129,221,.23),rgba(51,93,143,.13));border-color:#355d8a;color:#fff}.navicon{width:19px;text-align:center;font-size:16px;color:#89b8ff}.sidefoot{margin-top:auto;display:grid;gap:9px}.mini-note{font-size:10px;color:#849ab8;line-height:1.65}.clearbtn{border:1px solid #29415f;background:#0a1a30;color:#9db2d0;border-radius:9px;padding:9px 10px;font-size:11px;text-align:left}.main{display:flex;flex-direction:column;min-height:calc(100vh - 36px);overflow:hidden}.topbar{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 23px;border-bottom:1px solid var(--ai-line);gap:12px}.top-title{display:flex;align-items:center;gap:10px}.top-title h1{font-size:16px;margin:0;font-weight:750}.top-sub{font-size:11px;color:var(--ai-muted);margin-top:3px}.statuspill{font-size:10px;color:#a8e9e4;background:rgba(24,99,105,.18);border:1px solid #28616b;border-radius:999px;padding:7px 10px;white-space:nowrap}.sources{margin-top:10px;padding-top:9px;border-top:1px solid #2c4767;display:grid;gap:5px}.sources a{color:#a9caff;font-size:11px;text-decoration:none}.sources a:hover{text-decoration:underline}.sideconvs{display:grid;gap:6px;max-height:210px;overflow:auto}.sideconv{display:flex;align-items:center;gap:6px}.sideconv button{min-width:0;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #284461;background:#0b1d34;color:#c0d5ef;border-radius:8px;padding:7px;font-size:10px}.sideconv .del{flex:0 0 27px;text-align:center;padding:7px 0;color:#e6a5a5}.toolbtn.active{border-color:#76d9d2;color:#eaffff;background:#17404b}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 245px;flex:1;min-height:0}.conversation{display:flex;flex-direction:column;min-height:650px;min-width:0}.messages{flex:1;overflow:auto;padding:26px clamp(14px,3vw,42px);display:flex;flex-direction:column;gap:17px}.welcome{max-width:760px;width:100%;margin:auto;text-align:center;padding:40px 12px}.welcome-kicker{font-size:10px;letter-spacing:.22em;color:#8eb8f2;margin-bottom:13px}.welcome h2{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:0 0 14px;letter-spacing:-.04em}.welcome h2 span{background:linear-gradient(90deg,#dff0ff,#8eb8ff 53%,#79e5dc);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--ai-muted);font-size:13px;line-height:1.8;margin:0 auto;max-width:560px}.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:610px;margin:27px auto 0}.quick{border:1px solid #264365;background:rgba(16,39,69,.76);border-radius:13px;padding:13px;text-align:left;color:#dceaff;transition:.18s}.quick:hover{border-color:#5e91ce;transform:translateY(-2px);background:#142e50}.quick strong{display:block;font-size:12px;margin-bottom:5px}.quick small{font-size:10px;color:#91a8c7;line-height:1.5}.msg{max-width:min(88%,820px);border-radius:16px;padding:14px 16px;line-height:1.75;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:linear-gradient(135deg,#274a78,#1b3b66);border:1px solid #426b9c}.msg.assistant{align-self:flex-start;background:#10213b;border:1px solid #28415f}.msgmeta{font-size:10px;color:#8fa8c9;margin-bottom:6px;display:flex;align-items:center;gap:7px}.msg.assistant .msgmeta{color:#89b8ff}.msgcontent{white-space:pre-wrap}.msgcontent img{max-width:100%;border-radius:12px;margin-top:10px}.typing{color:#9db7da;font-size:12px;padding:10px 15px}.composer-wrap{padding:14px 22px 18px;border-top:1px solid var(--ai-line);background:rgba(7,20,39,.72)}.composer{border:1px solid #315174;background:#09182d;border-radius:16px;padding:12px 13px 10px;box-shadow:0 0 0 3px rgba(89,145,218,.04)}.composer:focus-within{border-color:#5e90c9;box-shadow:0 0 0 3px rgba(89,145,218,.1)}.composer textarea{width:100%;min-height:72px;max-height:220px;resize:vertical;background:transparent;border:0;outline:0;color:#eff6ff;font-size:13px;line-height:1.65}.composer textarea::placeholder{color:#748aa8}.composebar{display:flex;align-items:center;justify-content:space-between;gap:10px}.lefttools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.toolbtn{border:1px solid #294563;background:#10243f;color:#bad0eb;border-radius:9px;padding:8px 10px;font-size:11px}.toolbtn:hover{border-color:#5a83b2;color:white}.sendbtn{border:0;background:linear-gradient(105deg,#9ac6ff,#80a4fa 55%,#76d9d2);color:#08182f;font-size:12px;font-weight:850;border-radius:10px;padding:10px 16px;min-width:78px}.sendbtn:disabled{opacity:.45;cursor:wait}.attachlist{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.filechip{font-size:10px;color:#b6c9e3;background:#132b49;border:1px solid #315171;border-radius:8px;padding:5px 7px;display:flex;align-items:center;gap:6px}.filechip button{background:none;border:0;color:#a8bdd8;padding:0 2px}.composerhint{font-size:10px;color:#788eac;margin:8px 3px 0;line-height:1.55}.rightpanel{border-left:1px solid var(--ai-line);padding:17px 14px;display:flex;flex-direction:column;gap:12px;background:rgba(7,19,37,.3)}.info-card{border:1px solid #223c5b;background:rgba(14,32,56,.72);border-radius:13px;padding:13px}.info-card h3{font-size:11px;color:#cbdcf1;margin:0 0 9px}.info-card p{font-size:10px;line-height:1.65;color:#8fa6c4;margin:0}.info-stat{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:6px 0;border-bottom:1px solid rgba(49,75,105,.5);color:#8fa6c4}.info-stat:last-child{border:0}.info-stat span:last-child{color:#d1e1f5;text-align:right}.export-row{display:flex;gap:6px;margin-top:9px}.export-row select{min-width:0;flex:1;background:#09192e;color:#d6e5f7;border:1px solid #294663;border-radius:8px;padding:8px;font-size:10px}.export-row button{border:0;border-radius:8px;background:#527fba;color:white;padding:8px 10px;font-size:10px}.image-result{max-width:100%;border:1px solid #31577e;border-radius:14px;margin-top:10px}.image-actions{display:flex;gap:7px;margin-top:9px}.image-actions a{display:inline-block;text-decoration:none;background:#294f77;color:#e9f4ff;padding:8px 10px;border-radius:8px;font-size:11px}.gate{min-height:calc(100vh - 38px);display:grid;place-items:center;padding:25px}.gatebox{max-width:500px;width:100%;border:1px solid #2b4a6d;border-radius:20px;padding:30px;background:linear-gradient(145deg,#10294a,#0b1b34);text-align:center;box-shadow:0 25px 90px rgba(0,0,0,.22)}.gateicon{height:54px;width:54px;margin:0 auto 17px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,#9dc4ff,#6c8ce9);color:#071329;font-size:25px;font-weight:900}.gatebox h2{font-size:22px;margin:0 0 9px}.gatebox p{font-size:12px;line-height:1.8;color:#9db2cd}.gatebox a{display:inline-block;margin-top:9px;text-decoration:none;background:#8db7f4;color:#08182f;padding:11px 17px;border-radius:10px;font-size:12px;font-weight:800}.gate-status{font-size:11px;color:#90a6c5;margin-top:14px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:30;background:#173354;border:1px solid #4c79a7;color:#e9f4ff;border-radius:11px;padding:10px 15px;font-size:11px;box-shadow:0 12px 40px #0008;max-width:90vw}.mobile-menu{display:none}
-    @media(max-width:1040px){.shell{grid-template-columns:215px minmax(0,1fr);padding:10px;gap:10px}.workspace{grid-template-columns:minmax(0,1fr)}.rightpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--ai-line)}.conversation{min-height:62vh}}
-    @media(max-width:690px){.shell{display:block;padding:0;min-height:100vh}.sidebar{display:none}.main{border-radius:0;border:0;min-height:100vh}.topbar{height:58px;padding:0 14px}.conversation{min-height:65vh}.messages{padding:16px 12px}.composer-wrap{padding:11px 11px 14px}.rightpanel{padding:11px;grid-template-columns:1fr 1fr}.msg{max-width:95%;font-size:12px}.welcome{padding:28px 8px}.quickgrid{gap:7px}.quick{padding:11px}.quick small{font-size:9px}.statuspill{font-size:9px;padding:6px 8px}.top-sub{display:none}}
-    @media(max-width:420px){.rightpanel{grid-template-columns:1fr}.quickgrid{grid-template-columns:1fr}.composebar{align-items:flex-end}.toolbtn{padding:7px 8px}.sendbtn{padding:9px 12px;min-width:65px}}
-  
-    .admin-policy{border:1px solid #3b6089;background:linear-gradient(135deg,rgba(62,107,158,.22),rgba(13,32,57,.85))}.admin-policy button{width:100%;margin-top:9px}.policy-dialog{width:min(720px,calc(100vw - 26px));max-height:90vh;overflow:auto;background:#0c1e37;color:#edf5ff;border:1px solid #42658b;border-radius:18px;padding:20px;box-shadow:0 22px 80px #0009}.policy-dialog::backdrop{background:rgba(2,9,20,.78);backdrop-filter:blur(5px)}.policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.policy-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #284361;border-radius:10px;background:#0a192e;font-size:12px;color:#d6e5f7}.policy-option input{margin-top:2px;accent-color:#83baff}.policy-setting{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.policy-setting label{display:grid;gap:6px;color:#aec4df;font-size:11px}.policy-setting select,.engine-input{width:100%;background:#08172b;color:#eaf2ff;border:1px solid #315174;border-radius:8px;padding:9px;font-size:11px}.policy-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.policy-actions button,.engine-actions button{background:#315d90;color:#fff;border:1px solid #4979ac;border-radius:9px;padding:9px 12px;font-size:11px}.engine-actions{display:flex;gap:7px;margin-top:8px}.engine-actions button{flex:1}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}.filechips{font-size:10px;color:#9eb8d8;line-height:1.6;margin-top:7px}.msgdownload{display:inline-block;margin:6px 6px 0 0;padding:7px 9px;border:1px solid #345b80;border-radius:8px;color:#d8eaff;text-decoration:none;font-size:10px;background:#142d4a}.msgdownload:hover{border-color:#77a9de}.browser-engine-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.browser-engine-chip{border:1px solid #294663;background:#0b1b31;border-radius:8px;padding:7px;font-size:9px;color:#b9cde7}.browser-engine-chip span{display:block;color:#7fd6ce;font-size:8px;margin-top:3px}.engine-state{font-size:10px;color:#8fa8c9;margin-top:7px;line-height:1.55}
+  /* ===== 사이트 테마 토큰 (skin.css 미로드 시 대비한 자급 정의) ===== */
+  :root,:root[data-astro=white]{--bg:#f3f6fb;--panel:#ffffff;--fg:#0e1838;--muted:#5a6580;--line:#d6ddea;--accent:#2456d6;--accent-ink:#fff;--soft:#eef2f9;--shadow:0 10px 30px rgba(20,40,100,.08);--font-body:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,sans-serif;--display:"Michroma",var(--font-body);color-scheme:light}
+  :root[data-astro=black]{--bg:#0b0b0e;--panel:#15161b;--fg:#f2f3f6;--muted:#a9adb8;--line:#2a2d36;--accent:#6f9bff;--accent-ink:#0b0b0e;--soft:#1c1e25;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+  :root[data-astro=navy]{--bg:#0a1640;--panel:#101f52;--fg:#f4f7ff;--muted:#b3c0e3;--line:#26397a;--accent:#7aa6ff;--accent-ink:#0a1640;--soft:#15276a;--shadow:0 10px 36px rgba(0,0,0,.4);color-scheme:dark}
+  :root{--radius:16px;--bubble:color-mix(in srgb,var(--accent) 12%,var(--panel));--hover:color-mix(in srgb,var(--fg) 7%,transparent);--faint:color-mix(in srgb,var(--fg) 4%,transparent);--ring:color-mix(in srgb,var(--accent) 24%,transparent);--mark:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#7ad0c8))}
+  *{box-sizing:border-box;min-width:0}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+  button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+  ::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+  .hidden{display:none!important}
+  a{color:var(--accent)}
+  /* 스크롤바 */
+  *::-webkit-scrollbar{width:10px;height:10px}
+  *::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 18%,transparent);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+  *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--fg) 30%,transparent);background-clip:padding-box}
 
-    .md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}.md p,.md ul,.md ol,.md table{margin:.6em 0}.md h1,.md h2,.md h3{font-size:1.15em;margin:.9em 0 .4em}.md pre{overflow-x:auto;background:#050e1f;border:1px solid var(--ai-line);border-radius:0 0 10px 10px;padding:10px;margin:0 0 .8em;white-space:pre}.md code{font-family:ui-monospace,Consolas,monospace;font-size:.93em}.md table{border-collapse:collapse;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--ai-line);padding:4px 8px}.md a{color:var(--ai-cyan)}.md .katex-display{overflow-x:auto;overflow-y:hidden}.codebar{display:flex;justify-content:flex-end;gap:6px;margin-top:.8em;padding:4px 6px;background:#0a1830;border:1px solid var(--ai-line);border-bottom:0;border-radius:10px 10px 0 0}.codebar button{font-size:11px;background:none;border:1px solid var(--ai-line);border-radius:6px;color:var(--ai-text);padding:2px 9px}.image-result,.plot{max-width:100%}
+  /* ===== 셸 ===== */
+  .shell{height:100dvh;display:grid;grid-template-columns:272px minmax(0,1fr);background:var(--bg)}
+  .shell.sb-collapsed{grid-template-columns:0 minmax(0,1fr)}
+
+  /* ===== 사이드바 ===== */
+  .sidebar{display:flex;flex-direction:column;gap:14px;padding:16px 14px;border-right:1px solid var(--line);background:var(--panel);min-height:0;overflow:auto;transition:transform .25s}
+  .shell.sb-collapsed .sidebar{opacity:0;pointer-events:none;overflow:hidden}
+  .brand{display:flex;align-items:center;gap:11px;padding:4px 4px 2px}
+  .brandmark{height:38px;width:38px;border-radius:11px;display:grid;place-items:center;background:var(--mark);color:#fff;font-weight:900;font-size:19px;font-family:var(--display);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .brandname{font-weight:800;letter-spacing:.02em;font-size:16px}
+  .eyebrow{font-family:var(--display);font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+  .newchat{display:flex;align-items:center;gap:9px;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;transition:.15s;box-shadow:var(--shadow)}
+  .newchat:hover{border-color:var(--accent);background:var(--faint)}
+  .newchat svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .side-sec{display:grid;gap:7px}
+  .navlabel{font-family:var(--display);font-size:9px;color:var(--muted);letter-spacing:.16em;margin:4px 0 2px 6px;text-transform:uppercase}
+  .nav{display:grid;gap:3px}
+  .nav button{border:1px solid transparent;background:transparent;color:var(--fg);padding:9px 11px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:11px;font-size:13.5px;transition:.12s}
+  .nav button:hover{background:var(--hover)}
+  .nav button.active{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);font-weight:600}
+  .navicon{width:18px;text-align:center;font-size:15px;opacity:.9}
+  .nav button.active .navicon{opacity:1}
+  .memberbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--faint)}
+  .memberline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+  .dot{height:7px;width:7px;border-radius:50%;background:#2fb37a;box-shadow:0 0 10px currentColor;flex:none}
+  .memberbox p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  .sideconvs{display:grid;gap:3px;overflow:auto;max-height:34vh;padding-right:2px}
+  .sideconv{display:flex;align-items:center;gap:4px;border-radius:9px}
+  .sideconv:hover{background:var(--hover)}
+  .sideconv button{min-width:0;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:var(--fg);padding:9px 10px;font-size:12.5px;border-radius:9px}
+  .sideconv .del{flex:0 0 28px;text-align:center;padding:9px 0;color:var(--muted);font-size:15px;opacity:0;transition:.12s}
+  .sideconv:hover .del{opacity:.8}
+  .sideconv .del:hover{color:#e06060;opacity:1}
+  .sidefoot{margin-top:auto;display:grid;gap:8px;padding-top:8px}
+  .clearbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:9px 11px;font-size:12px;text-align:left;transition:.12s}
+  .clearbtn:hover{background:var(--hover);color:var(--fg)}
+  .mini-note{font-size:10px;color:var(--muted);line-height:1.6;opacity:.85}
+
+  /* ===== 메인 ===== */
+  .main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
+  .topbar{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .iconbtn{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--fg);transition:.12s}
+  .iconbtn:hover{background:var(--hover)}
+  .iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .top-title{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1}
+  .top-title h1{font-size:15px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-sub{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .statuspill{font-size:11px;color:var(--muted);background:var(--faint);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+  .statuspill::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a23a;box-shadow:0 0 8px currentColor;color:#c9a23a}
+  .statuspill.ok::before{background:#2fb37a;color:#2fb37a}
+  .statuspill.bad::before{background:#e06060;color:#e06060}
+
+  /* ===== 대화 영역 ===== */
+  .workspace{flex:1;min-height:0;display:flex}
+  .conversation{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;position:relative}
+  .messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:24px;padding:28px 20px 16px;scroll-behavior:smooth}
+
+  /* 환영 화면 */
+  .welcome{max-width:720px;width:100%;margin:auto;text-align:center;padding:24px 12px}
+  .welcome-kicker{font-family:var(--display);font-size:10px;letter-spacing:.22em;color:var(--muted);margin-bottom:14px}
+  .welcome h2{font-size:clamp(26px,4vw,40px);line-height:1.18;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+  .welcome h2 span{background:var(--mark);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .welcome p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto;max-width:540px}
+  .quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;margin:28px auto 0}
+  .quick{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 15px;text-align:left;color:var(--fg);transition:.16s;box-shadow:var(--shadow)}
+  .quick:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .quick strong{display:block;font-size:13px;margin-bottom:5px;font-weight:700}
+  .quick small{font-size:11px;color:var(--muted);line-height:1.55}
+
+  /* 메시지 */
+  .msg{width:100%;max-width:768px;margin:0 auto;position:relative}
+  .msgmeta{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:9px;font-weight:600}
+  .msg.assistant .msgmeta::before{content:"A";width:26px;height:26px;border-radius:8px;background:var(--mark);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;font-family:var(--display)}
+  .msg.user .msgmeta{display:none}
+  .msg.user{text-align:right}
+  .msg.user .msgcontent{display:inline-block;text-align:left;max-width:86%;background:var(--bubble);border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:18px 18px 6px 18px;padding:11px 16px;font-size:14.5px;line-height:1.7}
+  .msg.assistant .msgcontent{font-size:15px;line-height:1.78}
+  .msgcontent{white-space:pre-wrap}
+  .msgcontent .md{white-space:normal}
+  .msgcontent img{max-width:100%;border-radius:12px;margin-top:10px}
+  .typing{max-width:768px;width:100%;margin:0 auto;color:var(--muted);font-size:13px;padding:2px 0;display:flex;align-items:center;gap:9px}
+  .typing::before{content:"";width:26px;height:26px;border-radius:8px;background:var(--mark);flex:none;animation:pulse 1.3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  /* 메시지 액션 */
+  .msgactions{display:flex;gap:2px;margin-top:8px;opacity:0;transition:.14s}
+  .msg.user .msgactions{justify-content:flex-end}
+  .msg:hover .msgactions,.msg:focus-within .msgactions{opacity:1}
+  .msgact{width:30px;height:30px;display:grid;place-items:center;border:0;background:transparent;border-radius:8px;color:var(--muted);transition:.12s}
+  .msgact:hover{background:var(--hover);color:var(--fg)}
+  .msgact svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 출처·이미지·다운로드 */
+  .sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:5px}
+  .sources .msgmeta{margin:0 0 3px}
+  .sources a{color:var(--accent);font-size:12px;text-decoration:none}
+  .sources a:hover{text-decoration:underline}
+  .image-result,.plot{max-width:100%;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+  .image-actions{display:flex;gap:7px;margin-top:9px}
+  .image-actions a{display:inline-block;text-decoration:none;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:9px;font-size:12px;font-weight:600}
+  .msgdownload{display:inline-block;margin:8px 7px 0 0;padding:8px 11px;border:1px solid var(--line);border-radius:9px;color:var(--fg);text-decoration:none;font-size:12px;background:var(--faint)}
+  .msgdownload:hover{border-color:var(--accent)}
+
+  /* 맨 아래로 */
+  .scrollbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);display:grid;place-items:center;box-shadow:var(--shadow);z-index:5}
+  .scrollbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== 컴포저 ===== */
+  .composer-wrap{flex:none;padding:10px 20px 18px;background:linear-gradient(0deg,var(--bg) 60%,transparent)}
+  .composer{max-width:768px;margin:0 auto;border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:8px 8px 8px 6px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+  .composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+  .composer textarea{width:100%;min-height:26px;max-height:260px;resize:none;background:transparent;border:0;outline:0;color:var(--fg);font-size:15px;line-height:1.6;padding:10px 12px 4px}
+  .composer textarea::placeholder{color:var(--muted)}
+  .composebar{display:flex;align-items:center;gap:8px;padding:2px 4px 0}
+  .lefttools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1;min-width:0}
+  .toolbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:500;transition:.12s;white-space:nowrap}
+  .toolbtn:hover{background:var(--hover);color:var(--fg)}
+  .toolbtn.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .sendbtn{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;transition:.15s;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent)}
+  .sendbtn:hover{filter:brightness(1.07)}
+  .sendbtn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+  .sendbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .sendbtn .ic-stop{display:none;width:12px;height:12px;border-radius:3px;background:currentColor}
+  .sendbtn.busy{background:var(--fg)}
+  .sendbtn.busy .ic-send{display:none}
+  .sendbtn.busy .ic-stop{display:block}
+  .attachlist{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px}
+  .attachlist:not(:empty){margin-top:8px}
+  .filechip{font-size:11px;color:var(--fg);background:var(--faint);border:1px solid var(--line);border-radius:8px;padding:5px 8px;display:flex;align-items:center;gap:6px}
+  .filechip button{background:none;border:0;color:var(--muted);padding:0 2px;font-size:14px}
+  .composerhint{max-width:768px;margin:8px auto 0;font-size:10.5px;color:var(--muted);line-height:1.5;text-align:center;opacity:.8}
+
+  /* ===== 오른쪽 드로어 ===== */
+  .rightpanel{position:fixed;top:0;right:0;height:100dvh;width:min(348px,92vw);transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);z-index:60;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:11px}
+  .rightpanel.open{transform:none;box-shadow:-24px 0 70px rgba(0,0,0,.22)}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .panel-head h2{font-family:var(--display);font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0;text-transform:uppercase}
+  .info-card{border:1px solid var(--line);background:var(--faint);border-radius:13px;padding:13px}
+  .info-card h3{font-size:12px;color:var(--fg);margin:0 0 9px;font-weight:700}
+  .info-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+  .info-stat{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .info-stat:last-child{border:0}
+  .info-stat span:last-child{color:var(--fg);text-align:right;font-weight:600}
+  .export-row{display:flex;gap:6px;margin-top:10px}
+  .export-row select{min-width:0;flex:1;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:11.5px}
+  .export-row button{border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);padding:9px 13px;font-size:12px;font-weight:600}
+  .admin-policy{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+  .admin-policy button{width:100%;margin-top:9px}
+  .browser-engine-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .browser-engine-chip{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 8px;font-size:10px;color:var(--fg)}
+  .browser-engine-chip span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+  .engine-state,.filechips{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+  /* 공통 input */
+  input,select,textarea{font-family:inherit}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
+
+  /* ===== 게이트 ===== */
+  .gate{height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+  .gatebox{max-width:460px;width:100%;border:1px solid var(--line);border-radius:20px;padding:34px 30px;background:var(--panel);text-align:center;box-shadow:var(--shadow)}
+  .gateicon{height:52px;width:52px;margin:0 auto 18px;border-radius:15px;display:grid;place-items:center;background:var(--mark);color:#fff;font-size:24px;font-weight:900;font-family:var(--display)}
+  .gatebox .eyebrow{justify-content:center;text-align:center}
+  .gatebox h2{font-size:21px;margin:8px 0 9px;font-weight:800}
+  .gatebox p{font-size:13px;line-height:1.75;color:var(--muted)}
+  .gatebox a{display:inline-block;margin-top:14px;text-decoration:none;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:11px;font-size:13px;font-weight:700}
+  .gate-status{font-size:11px;color:var(--muted);margin-top:16px}
+
+  /* ===== 토스트 ===== */
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;background:var(--fg);color:var(--bg);border-radius:11px;padding:11px 16px;font-size:12.5px;box-shadow:0 14px 44px rgba(0,0,0,.3);max-width:90vw}
+
+  /* 드로어 백드롭 */
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55;opacity:0;visibility:hidden;transition:.22s}
+  .drawer-backdrop.show{opacity:1;visibility:visible}
+
+  /* ===== 마크다운 ===== */
+  .md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+  .md p,.md ul,.md ol,.md table,.md blockquote{margin:.65em 0}
+  .md h1,.md h2,.md h3,.md h4{margin:1em 0 .45em;font-weight:700;line-height:1.3}
+  .md h1{font-size:1.4em}.md h2{font-size:1.25em}.md h3{font-size:1.1em}
+  .md ul,.md ol{padding-left:1.5em}.md li{margin:.25em 0}
+  .md blockquote{padding-left:14px;border-left:3px solid var(--line);color:var(--muted)}
+  .md hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
+  .md a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .md code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--faint);border:1px solid var(--line);border-radius:5px;padding:.1em .4em}
+  .md pre{overflow-x:auto;background:color-mix(in srgb,var(--fg) 5%,var(--panel));border:1px solid var(--line);border-radius:0 0 12px 12px;padding:13px 14px;margin:0 0 .9em}
+  .md pre code{background:none;border:0;padding:0;font-size:.88em;line-height:1.6}
+  .md table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.92em}
+  .md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  .md th{background:var(--faint);font-weight:700}
+  .md .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+  .codebar{display:flex;justify-content:flex-end;gap:6px;margin-top:.9em;padding:6px 8px;background:color-mix(in srgb,var(--fg) 7%,var(--panel));border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}
+  .codebar button{font-size:11px;background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--fg);padding:3px 10px;transition:.12s}
+  .codebar button:hover{background:var(--hover);border-color:var(--accent)}
+
+  /* ===== 정책/로켓 다이얼로그 ===== */
+  .policy-dialog{width:min(720px,calc(100vw - 26px));max-height:90vh;overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+  .policy-dialog::backdrop{background:rgba(2,9,20,.6);backdrop-filter:blur(5px)}
+  .policy-dialog h2{font-size:18px;margin:0;font-weight:800}
+  .policy-dialog .eyebrow{color:var(--muted)}
+  .policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+  .policy-option{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--faint);font-size:12.5px;color:var(--fg)}
+  .policy-option input{margin-top:2px;accent-color:var(--accent)}
+  .policy-setting{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .policy-setting label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+  .policy-setting select,.engine-input{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px}
+  .policy-actions,.engine-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  .policy-actions button,.engine-actions button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:600}
+  .policy-actions button#reloadPolicyBtn{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  #rocketList button{width:100%;text-align:left}
+
+  /* ===== 반응형 ===== */
+  @media(max-width:980px){
+    .shell{grid-template-columns:minmax(0,1fr)}
+    .shell.sb-collapsed{grid-template-columns:minmax(0,1fr)}
+    .sidebar{position:fixed;left:0;top:0;height:100dvh;width:min(290px,86vw);transform:translateX(-100%);z-index:62;box-shadow:none}
+    .shell.sb-open .sidebar{transform:none;box-shadow:24px 0 70px rgba(0,0,0,.22)}
+    .shell.sb-collapsed .sidebar{opacity:1;pointer-events:auto}
+    .messages{padding:20px 14px 12px}
+    .msg,.typing,.composer,.composerhint{max-width:100%}
+    .composer-wrap{padding:8px 12px 14px}
+  }
+  @media(max-width:560px){
+    .quickgrid{grid-template-columns:1fr}
+    .top-sub{display:none}
+    .msg.user .msgcontent{max-width:92%}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
@@ -34,37 +274,81 @@
 
   <div class="shell hidden" id="app">
     <aside class="sidebar">
-      <div class="brand"><div class="brandmark">A</div><div><div class="brandname">ASTRO AI</div><div class="eyebrow">RESEARCH INTELLIGENCE</div></div></div>
-      <div class="memberbox"><div class="memberline"><span class="dot" style="color:#6de0b0;background:#6de0b0"></span><span id="memberName">ASTRO Member</span></div><p id="memberRole">부원 권한 확인 완료</p></div>
-      <div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-mode="chat"><span class="navicon">✦</span>AI 대화</button><button data-mode="files"><span class="navicon">▤</span>파일 분석·작성</button><button data-mode="image"><span class="navicon">▧</span>이미지 생성</button><button data-mode="research"><span class="navicon">⌕</span>연구 모드</button><button data-mode="code"><span class="navicon">⌘</span>Python 실행</button></nav></div>
-      <div class="sidefoot"><button class="clearbtn" id="newChat">＋ 새 대화</button><div class="sideconvs" id="conversationList"></div><button class="clearbtn" id="clearChat">↺ 현재 대화 비우기</button><div class="mini-note">ASTRO 구성원 전용 도구<br>요청은 로그인 계정의 부원 권한을 서버에서 확인한 뒤 처리합니다.</div><div class="mini-note">ASTRO AI · RESEARCH BUILD 2.0</div></div>
+      <div class="brand"><div class="brandmark">A</div><div><div class="brandname">ASTRO AI</div><div class="eyebrow">Research Intelligence</div></div></div>
+      <button class="newchat" id="newChat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 대화</button>
+      <div class="side-sec"><div class="navlabel">Workspace</div>
+        <nav class="nav">
+          <button class="active" data-mode="chat"><span class="navicon">✦</span>AI 대화</button>
+          <button data-mode="files"><span class="navicon">▤</span>파일 분석·작성</button>
+          <button data-mode="image"><span class="navicon">▧</span>이미지 생성</button>
+          <button data-mode="research"><span class="navicon">⌕</span>연구 모드</button>
+          <button data-mode="code"><span class="navicon">⌘</span>Python 실행</button>
+        </nav>
+      </div>
+      <div class="side-sec"><div class="navlabel">최근 대화</div><div class="sideconvs" id="conversationList"></div></div>
+      <div class="memberbox"><div class="memberline"><span class="dot"></span><span id="memberName">ASTRO Member</span></div><p id="memberRole">부원 권한 확인 완료</p></div>
+      <div class="sidefoot"><button class="clearbtn" id="clearChat">↺ 현재 대화 비우기</button><div class="mini-note">ASTRO 구성원 전용 · 요청은 로그인 계정의 권한을 서버에서 확인한 뒤 처리합니다.</div></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div class="top-title"><div><h1 id="viewTitle">AI 대화</h1><div class="top-sub">연구 · 설계 · 코딩 · 문서 제작을 위한 통합 작업공간</div></div></div><span class="statuspill" id="statusPill">AI 연결 확인 중</span></header>
+      <header class="topbar">
+        <button class="iconbtn" id="sbBtn" type="button" aria-label="사이드바 열기/닫기"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="top-title"><h1 id="viewTitle">AI 대화</h1><div class="top-sub">연구 · 설계 · 코딩 · 문서 제작 통합 작업공간</div></div>
+        <span class="statuspill" id="statusPill">AI 연결 확인 중</span>
+        <button class="iconbtn hidden" id="themeBtn" type="button" aria-label="테마 변경" title="테마 변경"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.4 5.4 0 0 1 12 3z"/></svg></button>
+        <button class="iconbtn" id="panelBtn" type="button" aria-label="작업 패널"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+      </header>
       <div class="workspace">
         <section class="conversation">
           <div class="messages" id="messages">
-            <div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>생각을 설계하고,<br><span>아이디어를 현실로.</span></h2><p>복잡한 연구 질문부터 코드 작성, 자료 분석, 이미지 제작까지.<br>ASTRO AI가 작업의 맥락을 이어가며 함께 해결합니다.</p><div class="quickgrid"><button class="quick" data-prompt="이 주제를 연구 질문, 핵심 원리, 검증 방법, 예상 한계로 나누어 분석해 줘."><strong>⌕ 연구 주제 분석</strong><small>근거와 가설을 정리하고 검증 계획 제안</small></button><button class="quick" data-prompt="요구사항을 먼저 정리한 다음 실행 가능한 Python 코드를 작성하고 예외 처리와 테스트 예시도 포함해 줘."><strong>⌘ 코드·프로그램 작성</strong><small>설계, 구현, 오류 분석 및 개선</small></button><button class="quick" data-prompt="첨부한 자료의 내용을 빠짐없이 읽고 핵심 주장, 데이터, 근거, 한계, 후속 질문을 정리해 줘."><strong>▤ 자료·문서 분석</strong><small>PDF, DOCX, XLSX, PPTX, EPUB, ODT, 코드, 3D CAD, 이미지, 음성·영상</small></button><button class="quick" data-prompt="주어진 조건을 정리하고 가능한 해결 방법을 비교한 뒤 가장 타당한 설계안을 제시해 줘."><strong>⚙ 공학 설계·문제 해결</strong><small>조건 분석, 계산, 설계 대안 비교</small></button></div></div>
+            <div class="welcome" id="welcome">
+              <div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div>
+              <h2>생각을 설계하고,<br><span>아이디어를 현실로.</span></h2>
+              <p>복잡한 연구 질문부터 코드 작성, 자료 분석, 이미지 제작까지.<br>ASTRO AI가 작업의 맥락을 이어가며 함께 해결합니다.</p>
+              <div class="quickgrid"><button class="quick" data-prompt="이 주제를 연구 질문, 핵심 원리, 검증 방법, 예상 한계로 나누어 분석해 줘."><strong>⌕ 연구 주제 분석</strong><small>근거와 가설을 정리하고 검증 계획 제안</small></button><button class="quick" data-prompt="요구사항을 먼저 정리한 다음 실행 가능한 Python 코드를 작성하고 예외 처리와 테스트 예시도 포함해 줘."><strong>⌘ 코드·프로그램 작성</strong><small>설계, 구현, 오류 분석 및 개선</small></button><button class="quick" data-prompt="첨부한 자료의 내용을 빠짐없이 읽고 핵심 주장, 데이터, 근거, 한계, 후속 질문을 정리해 줘."><strong>▤ 자료·문서 분석</strong><small>PDF·DOCX·XLSX·PPTX·코드·CAD·이미지·음성</small></button><button class="quick" data-prompt="주어진 조건을 정리하고 가능한 해결 방법을 비교한 뒤 가장 타당한 설계안을 제시해 줘."><strong>⚙ 공학 설계·문제 해결</strong><small>조건 분석, 계산, 설계 대안 비교</small></button></div>
+            </div>
           </div>
-          <div class="composer-wrap"><div class="composer"><textarea id="prompt" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composebar"><div class="lefttools"><button class="toolbtn" id="attachBtn">＋ 파일 첨부</button><button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button><button class="toolbtn" id="rocketBtn" type="button">🚀 로켓 설계</button><button class="toolbtn" id="saveBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept="*/*"></div><button class="sendbtn" id="sendBtn">전송 ↑</button></div><div class="attachlist" id="attachList"></div></div><div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. 이미지 최대 4장. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상 파일을 브라우저 엔진으로 자동 분석합니다. 일부 전용 바이너리 형식은 제한될 수 있습니다.</div></div>
+          <button class="scrollbtn hidden" id="scrollBtn" type="button" aria-label="맨 아래로"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+          <div class="composer-wrap">
+            <div class="composer">
+              <textarea id="prompt" rows="1" placeholder="Astro AI에게 무엇이든 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+              <div class="composebar">
+                <div class="lefttools">
+                  <button class="toolbtn" id="attachBtn" type="button">＋ 파일</button>
+                  <button class="toolbtn" id="webSearchBtn" type="button">⌕ 웹 검색 OFF</button>
+                  <button class="toolbtn" id="rocketBtn" type="button">🚀 로켓 설계</button>
+                  <button class="toolbtn" id="saveBtn" type="button">↓ 결과 저장</button>
+                  <input id="fileInput" type="file" multiple class="hidden" accept="*/*">
+                </div>
+                <button class="sendbtn" id="sendBtn" type="button" aria-label="전송" title="전송"><svg class="ic-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="ic-stop"></span></button>
+              </div>
+              <div class="attachlist" id="attachList"></div>
+            </div>
+            <div class="composerhint" id="composerHint">파일 최대 8개·각 24MB. PDF·Office·압축·코드·CAD·3D·이미지·음성·영상을 브라우저 엔진으로 자동 분석합니다.</div>
+          </div>
         </section>
-        <aside class="rightpanel">
+        <aside class="rightpanel" id="rightpanel">
+          <div class="panel-head"><h2>작업 패널</h2><button class="iconbtn" id="panelCloseBtn" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <div class="info-card"><h3>시스템 상태</h3><div class="info-stat"><span>계정 권한</span><span id="authState">확인 완료</span></div><div class="info-stat"><span>AI 백엔드</span><span id="apiState">확인 중</span></div></div>
-          <div class="info-card"><h3>파일 작업</h3><p>일반 문서·표·슬라이드·코드·연구 데이터·압축 파일을 분석합니다. 생성 결과는 형식별 엔진으로 내려받을 수 있습니다.</p><div class="export-row"><select id="exportType"><option value="md">Markdown</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="pptx">PowerPoint (PPTX)</option><option value="pdf">PDF</option><option value="txt">텍스트</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="py">Python</option><option value="js">JavaScript</option><option value="ipynb">Jupyter Notebook</option><option value="rtf">RTF</option><option value="epub">EPUB</option><option value="odt">OpenDocument Text (ODT)</option><option value="ods">OpenDocument Sheet (ODS)</option><option value="odp">OpenDocument Slides (ODP)</option><option value="tex">LaTeX</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="jsonl">JSON Lines</option><option value="sql">SQL</option><option value="r">R</option><option value="m">MATLAB / Octave</option><option value="scad">OpenSCAD</option><option value="gcode">G-code</option><option value="srt">자막 SRT</option><option value="vtt">자막 VTT</option><option value="svg">SVG 벡터 이미지</option><option value="mermaid">Mermaid 다이어그램</option><option value="drawio">Draw.io XML</option><option value="toml">TOML</option><option value="ini">INI</option><option value="css">CSS</option><option value="ts">TypeScript</option><option value="tsx">TypeScript React</option><option value="jsx">React JSX</option><option value="c">C</option><option value="cpp">C++</option><option value="h">C/C++ 헤더</option><option value="java">Java</option><option value="go">Go</option><option value="rs">Rust</option><option value="sh">Shell Script</option><option value="ps1">PowerShell</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX</option><option value="dxf">CAD DXF(ASCII)</option><option value="step">CAD STEP(텍스트)</option><option value="stp">CAD STP(텍스트)</option><option value="obj">3D OBJ</option><option value="mtl">3D MTL 재질</option><option value="stl">STL(ASCII)</option><option value="gltf">glTF JSON</option><option value="ply">PLY(ASCII)</option><option value="vtk">VTK(텍스트)</option><option value="vtu">VTU XML</option><option value="msh">Gmsh MSH(텍스트)</option><option value="inp">Abaqus INP</option><option value="bdf">Nastran BDF</option><option value="pdb">PDB 구조</option><option value="cif">CIF 구조</option><option value="mol">MOL 화학구조</option><option value="sdf">SDF 화학구조</option><option value="ics">iCalendar</option><option value="vcf">vCard</option><option value="bib">BibTeX</option><option value="rst">reStructuredText</option><option value="adoc">AsciiDoc</option><option value="zip">프로젝트 ZIP 묶음</option></select><button id="exportBtn">저장</button></div></div>
-          <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다. 첨부 원본과 생성 이미지 바이너리는 별도 보관하지 않습니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div></div><div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동기록·일정·포트폴리오·부서 아카이브·업무 보드와 아카이브의 텍스트 첨부파일을 검색해 답변에 참고합니다. 모델 자체를 재학습시키지는 않습니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·부서 아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div><div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>별도 설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러오며, 파일 내용은 기본적으로 브라우저에서 추출한 뒤 AI에 전달합니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트·페이지</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office 내부 구조</span></div><div class="browser-engine-chip">Tesseract.js<span>한국어·영어 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PowerPoint 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 메시 분석 보조</span></div><div class="browser-engine-chip">Dxf-Parser<span>2D CAD 도면 구조</span></div><div class="browser-engine-chip">SQL.js<span>SQLite 데이터베이스</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet 연구 데이터</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타데이터</span></div><div class="browser-engine-chip">Pyodide<span>Python·과학 계산</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다. 사용자 PC에 Docker 설치가 필요하지 않습니다.</div></div><div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이, 연구 범위, 검색·검증 기능을 관리합니다. 저장 권한은 서버에서 다시 확인합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
-          <div class="info-card"><h3>무료 사용 안내</h3><p>ASTRO 자체 토큰 잔액·일일 차감은 없습니다. 다만 1회 응답 상한과 기본 과부하 방지 제한이 있으며, AI 제공자의 일일 무료 연산량·혼잡도에 따라 일시 제한될 수 있습니다.</p></div>
+          <div class="info-card"><h3>파일 작업</h3><p>문서·표·슬라이드·코드·연구 데이터를 분석하고, 형식별 엔진으로 내려받습니다.</p><div class="export-row"><select id="exportType"><option value="md">Markdown</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option><option value="pptx">PowerPoint (PPTX)</option><option value="pdf">PDF</option><option value="txt">텍스트</option><option value="html">HTML</option><option value="json">JSON</option><option value="csv">CSV</option><option value="py">Python</option><option value="js">JavaScript</option><option value="ipynb">Jupyter Notebook</option><option value="rtf">RTF</option><option value="epub">EPUB</option><option value="odt">ODT</option><option value="ods">ODS</option><option value="odp">ODP</option><option value="tex">LaTeX</option><option value="xml">XML</option><option value="yaml">YAML</option><option value="jsonl">JSON Lines</option><option value="sql">SQL</option><option value="r">R</option><option value="m">MATLAB</option><option value="scad">OpenSCAD</option><option value="gcode">G-code</option><option value="srt">자막 SRT</option><option value="vtt">자막 VTT</option><option value="svg">SVG</option><option value="mermaid">Mermaid</option><option value="drawio">Draw.io</option><option value="toml">TOML</option><option value="ini">INI</option><option value="css">CSS</option><option value="ts">TypeScript</option><option value="tsx">TSX</option><option value="jsx">JSX</option><option value="c">C</option><option value="cpp">C++</option><option value="h">C/C++ 헤더</option><option value="java">Java</option><option value="go">Go</option><option value="rs">Rust</option><option value="sh">Shell</option><option value="ps1">PowerShell</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="gpx">GPX</option><option value="dxf">DXF</option><option value="step">STEP</option><option value="stp">STP</option><option value="obj">OBJ</option><option value="mtl">MTL</option><option value="stl">STL</option><option value="gltf">glTF</option><option value="ply">PLY</option><option value="vtk">VTK</option><option value="vtu">VTU</option><option value="msh">MSH</option><option value="inp">Abaqus INP</option><option value="bdf">Nastran BDF</option><option value="pdb">PDB</option><option value="cif">CIF</option><option value="mol">MOL</option><option value="sdf">SDF</option><option value="ics">iCalendar</option><option value="vcf">vCard</option><option value="bib">BibTeX</option><option value="rst">reStructuredText</option><option value="adoc">AsciiDoc</option><option value="zip">프로젝트 ZIP</option></select><button id="exportBtn">저장</button></div></div>
+          <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div></div>
+          <div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동·일정·포트폴리오·아카이브의 텍스트를 검색해 답변에 참고합니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div>
+          <div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러옵니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office</span></div><div class="browser-engine-chip">Tesseract<span>한·영 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PPTX 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 분석</span></div><div class="browser-engine-chip">Dxf-Parser<span>CAD 도면</span></div><div class="browser-engine-chip">SQL.js<span>SQLite</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타</span></div><div class="browser-engine-chip">Pyodide<span>Python</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다.</div></div>
+          <div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이·연구 범위·검색 기능을 관리합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
+          <div class="info-card"><h3>무료 사용 안내</h3><p>ASTRO 자체 토큰 잔액·일일 차감은 없습니다. 1회 응답 상한과 과부하 방지 제한이 있으며, 제공자의 무료 연산량·혼잡도에 따라 일시 제한될 수 있습니다.</p></div>
         </aside>
       </div>
     </main>
   </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
   <dialog class="policy-dialog" id="rocketDialog">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:18px;margin:0">로켓 설계 불러오기</h2><button class="toolbtn" type="button" onclick="this.closest('dialog').close()">닫기</button></div>
-    <p style="font-size:12px;color:#9fb5d3">사이트의 로켓 3D에 올라온 설계입니다. 설계 패키지 ZIP을 직접 첨부해도 됩니다.</p>
+    <p style="font-size:12px;color:var(--muted)">사이트의 로켓 3D에 올라온 설계입니다. 설계 패키지 ZIP을 직접 첨부해도 됩니다.</p>
     <div id="rocketList" style="display:grid;gap:8px"></div>
   </dialog>
   <dialog class="policy-dialog" id="policyDialog">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">OWNER CONTROL</div><h2 style="font-size:18px;margin:5px 0 0">Astro AI 연구 정책 설정</h2></div><button class="toolbtn" id="closePolicyBtn" type="button">닫기</button></div>
-    <p style="font-size:11px;color:#9fb5d3;line-height:1.7">이 설정은 ASTRO 운영담당자만 저장할 수 있습니다. 정상적인 연구·공학·과학 활동을 폭넓게 지원하며, 안전상 허용되지 않는 실행 지침을 해제하는 옵션은 제공하지 않습니다.</p>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7">이 설정은 ASTRO 운영담당자만 저장할 수 있습니다. 정상적인 연구·공학·과학 활동을 폭넓게 지원하며, 안전상 허용되지 않는 실행 지침을 해제하는 옵션은 제공하지 않습니다.</p>
     <div class="policy-setting"><label>추론 깊이<select id="policyReasoning"><option value="standard">표준</option><option value="deep">심층</option><option value="maximum">최고 수준</option></select></label><label>답변 상세도<select id="policyDetail"><option value="concise">간결</option><option value="detailed">상세</option><option value="academic">학술 보고서 수준</option></select></label></div>
     <div class="policy-grid">
       <label class="policy-option"><input type="checkbox" data-policy="engineeringResearch"> 공학·설계 연구 지원</label><label class="policy-option"><input type="checkbox" data-policy="scienceResearch"> 과학·실험 연구 지원</label>
@@ -92,7 +376,7 @@
       messagingSenderId: "70893000906",
       appId: "1:70893000906:web:d85c7201379370a68f7c33"
     };
-
+    // Cloudflare Worker 배포 후 이 주소만 실제 workers.dev 주소로 바꾸세요.
     const API_BASE = "https://astro-ai-api.yunthomas0120.workers.dev";
     const $ = (id) => document.getElementById(id);
     const state = { user: null, idToken: "", db: null, role: "", mode: "chat", history: [], files: [], lastOutput: "", apiReady: false, busy: false, imageResult: "", webSearch: false, activeConversationId: "", conversationsLoaded: false, researchPolicy: null };
@@ -182,7 +466,7 @@
     function startNewConversation() {
       if (state.busy) { toast("먼저 중지 버튼을 눌러 주세요."); return; }
       state.history = []; state.activeConversationId = newId(); state.lastOutput = ""; state.imageResult = "";
-      $("messages").innerHTML = `<div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>새로운 탐구를<br><span>시작해 볼까요?</span></h2><p>연구, 설계, 코딩, 자료 분석을 시작하세요.</p></div>`;
+      $("messages").innerHTML = welcomeHTML();
     }
     function openConversation(id, data) {
       if (state.busy) { toast("먼저 중지 버튼을 눌러 주세요."); return; }
@@ -213,16 +497,20 @@
       if (Array.isArray(knowledgeSources) && knowledgeSources.length) {
         const internalBox = document.createElement("div"); internalBox.className = "sources";
         const label = document.createElement("div"); label.textContent = "ASTRO 내부 참고자료"; label.className = "msgmeta"; internalBox.append(label);
-        knowledgeSources.forEach(item => { const row = document.createElement("div"); row.textContent = `${item.source || "내부 자료"} · ${item.title || "자료"}`; row.style.cssText = "font-size:11px;color:#b6c9e3"; internalBox.append(row); });
+        knowledgeSources.forEach(item => { const row = document.createElement("div"); row.textContent = `${item.source || "내부 자료"} · ${item.title || "자료"}`; row.style.cssText = "font-size:11px;color:var(--muted)"; internalBox.append(row); });
         content.append(internalBox);
       }
+      const actbar = document.createElement("div"); actbar.className = "msgactions";
+      actbar.append(mkAct("copy", "복사", () => copyMsg(box)));
+      box.append(actbar);
       $("messages").append(box); $("messages").scrollTop = $("messages").scrollHeight;
+      refreshTailActions();
       return box;
     }
     function setBusy(value) {
       state.busy = value; state.abort = value ? new AbortController() : null;
       $("sendBtn").disabled = !value && ((!state.apiReady && state.mode !== "code") || !state.user);
-      $("sendBtn").textContent = value ? "■ 중지" : "전송 ↑";
+      $("sendBtn").classList.toggle("busy", value); $("sendBtn").setAttribute("aria-label", value ? "중지" : "전송"); $("sendBtn").title = value ? "중지" : "전송";
     }
     function runFromChat(code) {
       if (state.busy) { toast("지금 작업이 끝난 뒤 실행해 주세요."); return; }
@@ -633,7 +921,7 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
         await loadRenderer();
         const box = view.closest(".msg"); box.remove();
         addMessage("assistant", reply, "", meta.sources || [], meta.knowledgeSources || []);
-        state.history.push({ role: "user", content: enriched }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation();
+        state.history.push({ role: "user", content: enriched, display: text || "첨부 파일 분석 요청" }, { role: "assistant", content: reply }); state.history = state.history.slice(-40); state.lastOutput = reply; await persistConversation();
         const wanted = detectRequestedExport(text);
         if (wanted && $("exportType")) {
           $("exportType").value = wanted;
@@ -1040,7 +1328,39 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       finally { $("syncKnowledgeBtn").disabled = false; }
     };
     document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => switchMode(b.dataset.mode)));
-    document.querySelectorAll("[data-prompt]").forEach(b => b.addEventListener("click", () => { $("prompt").value = b.dataset.prompt; $("prompt").focus(); }));
+    $("messages").addEventListener("click", e => { const b = e.target.closest("[data-prompt]"); if (b) { $("prompt").value = b.dataset.prompt; autoGrow(); $("prompt").focus(); } });
+
+
+    /* ===== UI \ub9ac\ub274\uc5bc: \ud14c\ub9c8\u00b7\uc0ac\uc774\ub4dc\ubc14\u00b7\ud328\ub110\u00b7\uc785\ub825\ucc3d\u00b7\uba54\uc2dc\uc9c0 \uc561\uc158 ===== */
+    const _root = document.documentElement;
+    function autoGrow(){ const t = $("prompt"); if(!t) return; t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 260) + "px"; }
+    function welcomeHTML(){ return `<div class="welcome" id="welcome"><div class="welcome-kicker">ASTRO INTELLIGENCE SYSTEM</div><h2>\uc0c8\ub85c\uc6b4 \ud0d0\uad6c\ub97c<br><span>\uc2dc\uc791\ud574 \ubcfc\uae4c\uc694?</span></h2><p>\uc5f0\uad6c, \uc124\uacc4, \ucf54\ub529, \uc790\ub8cc \ubd84\uc11d \u2014 \ubb34\uc5c7\uc774\ub4e0 \uc694\uccad\ud558\uc138\uc694.</p><div class="quickgrid"><button class="quick" data-prompt="이 주제를 연구 질문, 핵심 원리, 검증 방법, 예상 한계로 나누어 분석해 줘."><strong>⌕ 연구 주제 분석</strong><small>근거와 가설을 정리하고 검증 계획 제안</small></button><button class="quick" data-prompt="요구사항을 먼저 정리한 다음 실행 가능한 Python 코드를 작성하고 예외 처리와 테스트 예시도 포함해 줘."><strong>⌘ 코드·프로그램 작성</strong><small>설계, 구현, 오류 분석 및 개선</small></button><button class="quick" data-prompt="첨부한 자료의 내용을 빠짐없이 읽고 핵심 주장, 데이터, 근거, 한계, 후속 질문을 정리해 줘."><strong>▤ 자료·문서 분석</strong><small>PDF·DOCX·XLSX·PPTX·코드·CAD·이미지·음성</small></button><button class="quick" data-prompt="주어진 조건을 정리하고 가능한 해결 방법을 비교한 뒤 가장 타당한 설계안을 제시해 줘."><strong>⚙ 공학 설계·문제 해결</strong><small>조건 분석, 계산, 설계 대안 비교</small></button></div></div>`; }
+    // \ud14c\ub9c8
+    function applyTheme(t){ _root.setAttribute("data-astro", t); _root.setAttribute("data-theme", t === "white" ? "light" : "dark"); try{ localStorage.setItem("astro-theme", t); }catch(e){} }
+    const _THEMES = ["white","navy","black"], _TL = {white:"\ubc1d\uac8c",navy:"\ub0a8\uc0c9",black:"\uc5b4\ub461\uac8c"};
+    function cycleTheme(){ const cur = _root.getAttribute("data-astro") || "white"; const nx = _THEMES[(_THEMES.indexOf(cur)+1)%_THEMES.length]; applyTheme(nx); const b = $("themeBtn"); if(b) b.title = "\ud14c\ub9c8: " + _TL[nx]; }
+    if($("themeBtn")){ $("themeBtn").onclick = cycleTheme; if(window.parent === window) $("themeBtn").classList.remove("hidden"); }
+    // \ub4dc\ub85c\uc6b0
+    const _shell = $("app");
+    function closeDrawers(){ _shell.classList.remove("sb-open"); $("rightpanel").classList.remove("open"); $("drawerBackdrop").classList.remove("show"); }
+    $("drawerBackdrop").onclick = closeDrawers;
+    $("sbBtn").onclick = () => { if(matchMedia("(max-width:980px)").matches){ const open = !_shell.classList.contains("sb-open"); closeDrawers(); if(open){ _shell.classList.add("sb-open"); $("drawerBackdrop").classList.add("show"); } } else { _shell.classList.toggle("sb-collapsed"); } };
+    function togglePanel(){ const p = $("rightpanel"); const open = !p.classList.contains("open"); closeDrawers(); if(open){ p.classList.add("open"); $("drawerBackdrop").classList.add("show"); } }
+    $("panelBtn").onclick = togglePanel;
+    if($("panelCloseBtn")) $("panelCloseBtn").onclick = closeDrawers;
+    // \uba54\uc2dc\uc9c0 \uc561\uc158
+    function copyMsg(box){ const c = box.querySelector(".msgcontent"); const t = (c ? c.innerText : "").trim(); if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("\ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4."), () => toast("\ubcf5\uc0ac\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.")); }
+    function removeFromLastUser(){ const box = $("messages"); const users = [...box.querySelectorAll(".msg.user")]; const last = users[users.length-1]; if(!last) return; let n = last; const rm = []; while(n){ rm.push(n); n = n.nextElementSibling; } rm.forEach(x => x.remove()); }
+    function regenerateLast(){ if(state.busy){ toast("\uc791\uc5c5\uc774 \ub05d\ub09c \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694."); return; } const h = state.history; if(!h.length || h[h.length-1].role !== "assistant"){ toast("\ub2e4\uc2dc \uc0dd\uc131\ud560 \ub2f5\ubcc0\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."); return; } let i = h.length-1; while(i >= 0 && h[i].role !== "user") i--; if(i < 0) return; const disp = h[i].display || h[i].content; removeFromLastUser(); h.splice(i); $("prompt").value = disp; sendChat(); }
+    function editLast(){ if(state.busy){ toast("\uc791\uc5c5\uc774 \ub05d\ub09c \ub4a4 \ud3b8\uc9d1\ud574 \uc8fc\uc138\uc694."); return; } const h = state.history; let i = h.length-1; while(i >= 0 && h[i].role !== "user") i--; if(i < 0){ toast("\ud3b8\uc9d1\ud560 \uba54\uc2dc\uc9c0\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."); return; } const disp = h[i].display || h[i].content; removeFromLastUser(); h.splice(i); $("prompt").value = disp; autoGrow(); $("prompt").focus(); }
+    const _ACT = { copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>', regen:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>', edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' };
+    function mkAct(icon, title, fn, tail){ const b = document.createElement("button"); b.type = "button"; b.className = "msgact" + (tail ? " tail" : ""); b.title = title; b.setAttribute("aria-label", title); b.innerHTML = _ACT[icon]; b.onclick = fn; return b; }
+    function refreshTailActions(){ const box = $("messages"); if(!box) return; box.querySelectorAll(".msgact.tail").forEach(b => b.remove()); const la = [...box.querySelectorAll(".msg.assistant")].pop(); const lu = [...box.querySelectorAll(".msg.user")].pop(); if(la){ const bar = la.querySelector(".msgactions"); if(bar) bar.append(mkAct("regen", "\ub2e4\uc2dc \uc0dd\uc131", regenerateLast, true)); } if(lu){ const bar = lu.querySelector(".msgactions"); if(bar) bar.append(mkAct("edit", "\ud3b8\uc9d1", editLast, true)); } }
+    // Esc \uc911\uc9c0 \u00b7 \ub9e8 \uc544\ub798 \ubc84\ud2bc \u00b7 \uc785\ub825\ucc3d \uc790\ub3d9 \ub192\uc774
+    document.addEventListener("keydown", e => { if(e.key === "Escape" && state.busy) state.abort?.abort(); });
+    $("prompt").addEventListener("input", autoGrow);
+    (function(){ const mbox = $("messages"), sb = $("scrollBtn"); if(!mbox || !sb) return; mbox.addEventListener("scroll", () => { const near = mbox.scrollHeight - mbox.scrollTop - mbox.clientHeight < 120; sb.classList.toggle("hidden", near); }); sb.onclick = () => { mbox.scrollTop = mbox.scrollHeight; }; })();
+    autoGrow();
 
     let app;
     try { app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG); }
