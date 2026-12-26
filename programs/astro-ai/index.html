@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-astro="white">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="../common/embed.js"></script>
+  <link rel="stylesheet" href="../common/skin.css">
+  <title>Astro AI</title>
+  <meta name="description" content="ASTRO 연구동아리 생성형 AI 작업공간">
+  <style>
+    :root{color-scheme:light dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#283650;--txt:#edf3ff;--muted:#9eacc5;--accent:#8ba8ff;--good:#61d6a5;--warn:#ffca75;font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#24365e 0,transparent 45%),var(--bg);color:var(--txt);min-height:100vh}.app{max-width:1440px;margin:auto;padding:20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;min-height:100vh}.side,.main{background:rgba(18,26,45,.94);border:1px solid var(--line);border-radius:20px}.side{padding:18px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.orb{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#89aaff,#9a7bff);display:grid;place-items:center;color:#10182b;font-weight:900}.sub{color:var(--muted);font-size:12px;line-height:1.6}.nav{display:grid;gap:7px}.nav button,.secondary,.tool,.primary{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:11px;padding:11px 12px;text-align:left;cursor:pointer}.nav button.active{border-color:#718fe8;background:#25365b}.sidebottom{margin-top:auto;display:grid;gap:10px}.status{font-size:12px;color:var(--muted);padding:10px;border:1px solid var(--line);border-radius:10px}.main{display:flex;flex-direction:column;min-height:calc(100vh - 40px);overflow:hidden}.top{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.top h1{font-size:18px;margin:0}.pill{font-size:11px;border:1px solid #365d57;color:#9ae5c7;background:#14352e;padding:6px 9px;border-radius:99px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;flex:1;min-height:0}.chatcol{display:flex;flex-direction:column;min-height:620px}.messages{padding:24px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}.welcome{margin:auto;max-width:650px;text-align:center}.welcome h2{font-size:30px;margin:0 0 10px}.welcome p{color:var(--muted);line-height:1.7}.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}.suggestions button{font-size:12px}.msg{max-width:88%;padding:13px 15px;border-radius:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#263a65}.msg.assistant{align-self:flex-start;background:#1a2942;border:1px solid #2b3d5c}.msg .meta{font-size:10px;color:#aab9d2;margin-bottom:5px}.composer{padding:16px 20px;border-top:1px solid var(--line)}.composebox{background:#0d1527;border:1px solid #344565;border-radius:16px;padding:12px}.composebox textarea{width:100%;resize:vertical;min-height:72px;max-height:220px;background:transparent;border:0;outline:0;color:var(--txt);font:inherit}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.tool{font-size:12px;padding:8px 10px}.primary{background:#718fe8;color:#0b1222;border:0;font-weight:800;padding:9px 17px}.primary:disabled{opacity:.5;cursor:wait}.right{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}.card{border:1px solid var(--line);border-radius:13px;padding:13px}.card h3{font-size:13px;margin:0 0 9px}.card p,.card label{font-size:12px;color:var(--muted);line-height:1.6}.card input,.card select{width:100%;background:#0d1527;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:6px}.filelist{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.hint{font-size:11px;color:var(--muted);line-height:1.6}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#243657;border:1px solid #526d9f;padding:10px 14px;border-radius:10px;display:none;z-index:9}.preview{max-width:100%;border-radius:12px;margin-top:8px}.hidden{display:none!important}
+    @media(max-width:900px){.app{grid-template-columns:1fr;padding:10px}.side{display:none}.main{min-height:calc(100vh - 20px)}.workspace{grid-template-columns:1fr}.right{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chatcol{min-height:65vh}}
+    @media(max-width:560px){.right{grid-template-columns:1fr}.top{padding:14px}.messages{padding:14px}.composer{padding:12px}.msg{max-width:96%}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="orb">A</div><div>ASTRO AI<div class="sub">Research workspace</div></div></div>
+    <div class="nav"><button class="active" data-mode="chat">✦ AI 대화</button><button data-mode="files">▤ 파일 작업</button><button data-mode="image">▧ 이미지 생성</button><button data-mode="research">⌕ 연구 모드</button></div>
+    <div class="sidebottom"><div class="status" id="backendStatus">백엔드 상태 확인 중…</div><div class="sub">ASTRO 연구동아리 전용 작업공간<br>실험적 배포 버전 · 0.1.0</div></div>
+  </aside>
+  <main class="main">
+    <header class="top"><h1 id="viewTitle">AI 대화</h1><span class="pill">연구 중심 설정</span></header>
+    <div class="workspace">
+      <section class="chatcol">
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome"><div class="orb" style="margin:0 auto 18px;width:54px;height:54px;font-size:22px">A</div><h2>무엇을 연구할까요?</h2><p>질문, 코드, 문서 분석부터 파일 작업까지 시작할 수 있습니다.<br>AI 백엔드 주소를 설정하면 실제 모델과 연결됩니다.</p><div class="suggestions"><button class="tool" data-prompt="이 연구 주제를 단계별로 분석하고 검증 가능한 가설을 제안해 줘.">연구 주제 분석</button><button class="tool" data-prompt="이 문제를 해결하는 Python 프로그램을 설계하고 코드를 작성해 줘.">코드 작성</button><button class="tool" data-prompt="첨부한 자료의 핵심 주장, 근거, 한계, 추가 연구 질문을 정리해 줘.">자료 분석</button></div></div>
+        </div>
+        <div class="composer"><div class="composebox"><textarea id="prompt" placeholder="Astro AI에게 요청하세요… (Enter 전송 · Shift+Enter 줄바꿈)"></textarea><div class="composefoot"><div class="actions"><button class="tool" id="attachBtn">＋ 파일 첨부</button><button class="tool" id="downloadBtn">↓ 결과 저장</button><input id="fileInput" type="file" multiple class="hidden" accept=".txt,.md,.csv,.json,.py,.js,.html,.css,.xml,.yaml,.yml,.log,.pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp"></div><button class="primary" id="sendBtn">전송 ↑</button></div><div class="filelist" id="attached"></div></div><div class="hint" style="margin-top:8px">파일 내용은 브라우저에서 읽을 수 있는 형식만 대화에 첨부됩니다. 실행·저장은 백엔드 연결 및 권한 설정이 필요합니다.</div></div>
+      </section>
+      <aside class="right">
+        <div class="card"><h3>연결 설정</h3><label>AI 백엔드 주소<input id="apiBase" placeholder="https://your-api.example.com"></label><label>접속 코드<input id="accessCode" type="password" placeholder="백엔드에서 발급한 코드"></label><button class="tool" id="saveSettings" style="margin-top:9px;width:100%">설정 저장</button><p>접속 코드는 이 브라우저의 세션에만 저장됩니다. 실제 서비스에서는 사용자별 인증을 백엔드에서 검증해야 합니다.</p></div>
+        <div class="card"><h3>작업 도구</h3><button class="tool" id="makeText" style="width:100%;margin-bottom:7px">텍스트 파일 만들기</button><button class="tool" id="makeCode" style="width:100%;margin-bottom:7px">코드 파일 만들기</button><button class="tool" id="imageInfo" style="width:100%">이미지 생성 상태</button><p id="toolNote">파일은 브라우저에서 다운로드할 수 있습니다. AI가 직접 생성한 파일 저장은 백엔드 도구 연결이 필요합니다.</p></div>
+        <div class="card"><h3>첨부 파일</h3><div id="fileNames" class="filelist">첨부된 파일 없음</div></div>
+        <div class="card"><h3>운영 안내</h3><p>GPU가 연결되지 않거나 무료 할당량이 소진되면 AI 응답이 일시 중단될 수 있습니다. 대화 데이터의 영구 저장은 별도 DB 연동이 필요합니다.</p></div>
+      </aside>
+    </div>
+  </main>
+</div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);let files=[],lastOutput='';let mode='chat';
+ const toast=s=>{const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+ const base=()=>($('apiBase').value||'').trim().replace(/\/$/,'');
+ function add(role,text){$('welcome')?.remove();const d=document.createElement('div');d.className='msg '+role;const m=document.createElement('div');m.className='meta';m.textContent=role==='user'?'나':'Astro AI';const c=document.createElement('div');c.textContent=text;d.append(m,c);$('messages').append(d);$('messages').scrollTop=$('messages').scrollHeight;return c}
+ function saveFile(name,data,type='text/plain;charset=utf-8'){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+ async function check(){if(!base()){$('backendStatus').textContent='백엔드 주소 미설정';return}try{const r=await fetch(base()+'/health');$('backendStatus').textContent=r.ok?'백엔드 연결 가능':'백엔드 응답 오류'}catch{$('backendStatus').textContent='백엔드 연결 안 됨'}}
+ $('saveSettings').onclick=()=>{sessionStorage.setItem('astroApiBase',base());sessionStorage.setItem('astroAccessCode',$('accessCode').value);toast('현재 브라우저 세션에 저장했습니다.');check()};
+ $('apiBase').value=sessionStorage.getItem('astroApiBase')||'';$('accessCode').value=sessionStorage.getItem('astroAccessCode')||'';
+ $('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{for(const f of e.target.files){let content='';if(f.size>2*1024*1024){toast(f.name+': 2MB 초과로 텍스트 첨부 제외');files.push({name:f.name,content:'[파일 크기 초과: '+f.size+' bytes]'});continue}if(/\.(txt|md|csv|json|py|js|html|css|xml|ya?ml|log)$/i.test(f.name)){content=await f.text()}else if(/\.(png|jpe?g|webp)$/i.test(f.name)){content='[이미지 파일: '+f.name+'; 이미지 분석 기능은 비전 모델 연결 후 활성화]'}else{content='[파일: '+f.name+'; 텍스트 추출 기능은 백엔드 연결 후 활성화]'}files.push({name:f.name,content})} $('attached').textContent=files.map(x=>x.name).join(' · ');$('fileNames').textContent=files.length?files.map(x=>x.name).join('\n'):'첨부된 파일 없음';e.target.value=''};
+ async function send(){const p=$('prompt').value.trim();if(!p&&!files.length)return;if(!base()){toast('먼저 AI 백엔드 주소를 설정하세요.');return}const payload=p+(files.length?'\n\n[첨부 파일]\n'+files.map(f=>'### '+f.name+'\n'+f.content).join('\n\n'):'');add('user',payload);$('prompt').value='';const out=add('assistant','응답 생성 중…');$('sendBtn').disabled=true;try{const r=await fetch(base()+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+($('accessCode').value||'')},body:JSON.stringify({message:p,attachments:files.map(f=>({name:f.name,content:f.content})),mode})});const data=await r.json();if(!r.ok)throw new Error(data.detail||'요청 실패');out.textContent=data.reply||'(빈 응답)';lastOutput=out.textContent;files=[];$('attached').textContent='';$('fileNames').textContent='첨부된 파일 없음'}catch(e){out.textContent='오류: '+e.message+'\n백엔드 주소, 접속 코드, GPU 모델 서버 설정을 확인하세요.'}finally{$('sendBtn').disabled=false}}
+ $('sendBtn').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ $('downloadBtn').onclick=()=>{if(!lastOutput)return toast('저장할 AI 결과가 없습니다.');saveFile('astro-ai-result.txt',lastOutput)};
+ $('makeText').onclick=()=>{const s=prompt('파일에 저장할 내용을 입력하세요.');if(s!==null)saveFile('astro-note.txt',s)};
+ $('makeCode').onclick=()=>{const s=prompt('코드를 붙여넣으세요.');if(s!==null)saveFile('astro-code.py',s,'text/x-python')};
+ $('imageInfo').onclick=()=>toast('이미지 생성은 별도 이미지 모델 서버 연결 후 활성화됩니다.');
+ document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;$('prompt').focus()});
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;$('viewTitle').textContent=({chat:'AI 대화',files:'파일 작업',image:'이미지 생성',research:'연구 모드'})[mode];$('prompt').placeholder=({chat:'Astro AI에게 요청하세요…',files:'생성하거나 수정할 파일을 설명하세요…',image:'원하는 이미지의 내용을 설명하세요…',research:'연구 질문과 분석할 내용을 입력하세요…'})[mode];$('toolNote').textContent=mode==='image'?'이미지 생성 모델 서버를 연결해야 실제 이미지가 생성됩니다.':'현재 선택 모드: '+mode+' · 백엔드에서 모드별 정책과 도구를 구성해야 합니다.'});
+ check();
+})();
+</script>
+</body></html>
