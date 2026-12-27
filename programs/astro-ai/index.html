@@ -278,6 +278,11 @@
   .usage-table th{background:var(--faint);font-weight:700}
   .usage-table td:last-child,.usage-table th:last-child,.usage-table td:nth-child(3),.usage-table th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
   .preview-dialog{width:min(960px,calc(100vw - 26px))}
+  .rich-figure{margin:.6em 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:auto}
+  .rich-figure svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .rich-toggle{margin-top:8px;font-size:11px;background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--muted);padding:3px 9px}
+  .rich-toggle:hover{color:var(--fg);border-color:var(--accent)}
+  .math-result{background:color-mix(in srgb,var(--accent) 8%,var(--panel));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:.3em 0 .9em;font-family:ui-monospace,monospace;font-size:.9em;white-space:pre-wrap}
   </style>
 </head>
 <body>
@@ -359,7 +364,7 @@
           <div class="info-card"><h3>내 노트</h3><p>좋은 답변을 노트로 저장하고 "📒 노트 참고"를 켜면 다음 질문에 함께 참고합니다.</p><div class="notes-list" id="notesList"></div></div>
           <div class="info-card"><h3>저장된 대화</h3><p>대화 텍스트는 로그인 계정의 개인 Firestore 공간에 저장·불러오기·삭제됩니다.</p><div class="mini-note" id="conversationState">개인 클라우드 저장 준비 중</div><button class="toolbtn" id="saveDiagBtn" type="button" style="margin-top:9px;width:100%">저장 진단</button><div class="mini-note" id="saveDiagState"></div></div>
           <div class="info-card" id="knowledgeCard"><h3>ASTRO 활동자료 참고</h3><p>공지·활동·일정·포트폴리오·아카이브의 텍스트를 검색해 답변에 참고합니다.</p><button class="toolbtn hidden" id="syncKnowledgeBtn" style="margin-top:9px;width:100%">사이트·아카이브 동기화</button><div class="mini-note" id="knowledgeState"></div></div>
-          <div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러옵니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office</span></div><div class="browser-engine-chip">Tesseract<span>한·영 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PPTX 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 분석</span></div><div class="browser-engine-chip">Dxf-Parser<span>CAD 도면</span></div><div class="browser-engine-chip">SQL.js<span>SQLite</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타</span></div><div class="browser-engine-chip">Pyodide<span>Python</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다.</div></div>
+          <div class="info-card" id="browserEngineCard"><h3>웹 내장 파일 엔진</h3><p>설치 없이 브라우저에서 파일을 분석·생성합니다. 필요한 엔진만 요청 시 불러옵니다.</p><div class="browser-engine-list"><div class="browser-engine-chip">PDF.js<span>PDF 텍스트</span></div><div class="browser-engine-chip">Mammoth<span>Word DOCX</span></div><div class="browser-engine-chip">SheetJS<span>Excel·CSV</span></div><div class="browser-engine-chip">JSZip<span>ZIP·Office</span></div><div class="browser-engine-chip">Tesseract<span>한·영 OCR</span></div><div class="browser-engine-chip">PptxGenJS<span>PPTX 생성</span></div><div class="browser-engine-chip">Three.js<span>3D 분석</span></div><div class="browser-engine-chip">Dxf-Parser<span>CAD 도면</span></div><div class="browser-engine-chip">SQL.js<span>SQLite</span></div><div class="browser-engine-chip">Hyparquet<span>Parquet</span></div><div class="browser-engine-chip">ExifR<span>이미지 메타</span></div><div class="browser-engine-chip">Pyodide<span>Python</span></div><div class="browser-engine-chip">Mermaid<span>다이어그램</span></div><div class="browser-engine-chip">Plotly<span>인터랙티브 차트</span></div><div class="browser-engine-chip">math.js<span>수식·단위 계산</span></div><div class="browser-engine-chip">docx<span>고급 Word</span></div><div class="browser-engine-chip">OpenCascade<span>STEP·IGES CAD</span></div></div><div class="engine-state" id="fileEngineState">필요할 때 엔진을 자동으로 불러옵니다.</div></div>
           <div class="info-card admin-policy hidden" id="policyAdminCard"><h3>운영담당자 설정</h3><p>Astro AI 연구 정책의 추론 깊이·연구 범위·검색 기능을 관리합니다.</p><button class="toolbtn" id="openPolicyBtn">Astro AI 연구 정책 설정</button></div>
           <div class="info-card hidden" id="usageCard"><h3>사용량 현황</h3><p>부원별 Astro AI 사용 횟수를 확인합니다.</p><button class="toolbtn" id="openUsageBtn">사용량 보기</button></div>
           <div class="info-card"><h3>무료 사용 안내</h3><p>ASTRO 자체 토큰 잔액·일일 차감은 없습니다. 1회 응답 상한과 과부하 방지 제한이 있으며, 제공자의 무료 연산량·혼잡도에 따라 일시 제한될 수 있습니다.</p></div>
@@ -534,7 +539,7 @@
       const box = document.createElement("div"); box.className = "msg " + role;
       const meta = document.createElement("div"); meta.className = "msgmeta"; meta.textContent = role === "user" ? "YOU" : "ASTRO AI";
       const content = document.createElement("div"); content.className = "msgcontent"; content.textContent = text || "";
-      if (role === "assistant" && text) loadRenderer().then(() => renderMarkdown(content.firstElementChild || content, text, runFromChat));
+      if (role === "assistant" && text) loadRenderer().then(() => renderMarkdown(content.firstElementChild || content, text, runFromChat, { rich: true }));
       if (role === "assistant") { const body = document.createElement("div"); body.textContent = text || ""; content.textContent = ""; content.append(body); }
       box.append(meta, content);
       if (image) {
@@ -586,7 +591,12 @@
       sqlite: { label: "SQL.js SQLite", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"); if (!window.initSqlJs) throw new Error("SQL.js 초기화 모듈을 찾을 수 없습니다."); return window.initSqlJs({ locateFile: file => "https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/" + file }); } },
       parquet: { label: "Hyparquet", load: async () => import("https://cdn.jsdelivr.net/npm/hyparquet@1.35.3/src/index.js") },
       dxf: { label: "Dxf-Parser", load: async () => { const m = await import("https://esm.sh/dxf-parser@1.1.2"); return m.default || m.DxfParser || m; } },
-      exif: { label: "ExifR", load: async () => import("https://esm.sh/exifr@7.1.3") }
+      exif: { label: "ExifR", load: async () => import("https://esm.sh/exifr@7.1.3") },
+      mermaid: { label: "Mermaid", load: async () => { const m = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"); const mer = m.default || m; try { mer.initialize({ startOnLoad: false, securityLevel: "strict", theme: (document.documentElement.getAttribute("data-astro") === "white" ? "default" : "dark") }); } catch (e) {} return mer; } },
+      plotly: { label: "Plotly", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"); return window.Plotly; } },
+      mathjs: { label: "math.js", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"); return window.math; } },
+      docx: { label: "docx", load: async () => { await ensureScript("https://cdn.jsdelivr.net/npm/docx@9.0.3/build/index.umd.js"); return window.docx; } },
+      occt: { label: "OpenCascade CAD", load: async () => { const m = await import("https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"); const factory = m.default || m; return await factory({ locateFile: f => "https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/" + f }); } }
     };
     async function loadBrowserEngine(name) {
       if (!BROWSER_ENGINES[name]) throw new Error(`지원하지 않는 브라우저 엔진: ${name}`);
@@ -784,7 +794,27 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       else if (/\.ipynb$/i.test(name)) { const notebook = JSON.parse(await file.text()); text = (notebook.cells || []).map((cell,i) => `[셀 ${i+1} · ${cell.cell_type}]\n${(cell.source || []).join("")}\n${(cell.outputs || []).map(o=>(o.text || []).join("")).join("\n")}`).join("\n\n"); }
       else if (/\.obj$/i.test(name)) text = parseObj(await file.text());
       else if (/\.stl$/i.test(name)) { const buf=await file.arrayBuffer(); text = parseStl(buf) + await analyzeStlWithThree(buf); }
-      else if (/\.(step|stp)$/i.test(name)) text = parseStep(await file.text());
+      else if (/\.(step|stp|iges|igs)$/i.test(name)) {
+        const isIges = /\.(iges|igs)$/i.test(name);
+        try {
+          const occt = await loadBrowserEngine("occt");
+          const buf = new Uint8Array(await file.arrayBuffer());
+          const result = isIges ? occt.ReadIgesFile(buf, null) : occt.ReadStepFile(buf, null);
+          if (!result || !result.success || !Array.isArray(result.meshes)) throw new Error("형상 데이터를 읽지 못했습니다.");
+          let tri = 0, vtx = 0; const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+          result.meshes.forEach(mesh => {
+            const pos = (mesh.attributes && mesh.attributes.position && mesh.attributes.position.array) || [];
+            vtx += pos.length / 3; tri += ((mesh.index && mesh.index.array && mesh.index.array.length) || 0) / 3;
+            for (let k = 0; k < pos.length; k += 3) for (let d = 0; d < 3; d++) { const v = pos[k + d]; if (v < mn[d]) mn[d] = v; if (v > mx[d]) mx[d] = v; }
+          });
+          const size = mn[0] === Infinity ? "알 수 없음" : mx.map((m, d) => (m - mn[d]).toPrecision(5)).join(" × ");
+          const names = result.meshes.map(m => m.name).filter(Boolean).slice(0, 20);
+          text = `${isIges ? "IGES" : "STEP"} CAD 형상 분석 (OpenCascade 정밀 분석)\n솔리드/파트: ${result.meshes.length}개\n삼각형: ${Math.round(tri)} · 정점: ${Math.round(vtx)}\n경계 상자 크기(모델 단위): ${size}${names.length ? "\n파트 이름: " + names.join(", ") : ""}`;
+          if (!isIges) text += "\n\n" + parseStep(await file.text());
+        } catch (e) {
+          text = (isIges ? "IGES CAD 파일(텍스트 기반 분석)" : parseStep(await file.text())) + `\n\n정밀 형상 분석(OpenCascade)을 사용할 수 없어 텍스트 기반으로 분석했습니다: ${e.message || e}`;
+        }
+      }
       else if (/\.dxf$/i.test(name)) {
         const raw = await file.text();
         try {
@@ -970,24 +1000,44 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
         const res = await apiPost("/api/chat", { message: enriched, history: state.history, mode: state.mode, speed: state.speed, images: imageData, webSearch: state.webSearch, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0, stream: true });
         state.lastFiles = files;
         let reply = "", meta = {}, note = "", view = null, timer = 0;
+        let lastActivity = Date.now(), stalled = false; const started = Date.now();
         const draw = async () => {
           timer = 0; await loadRenderer();
           const box = $("messages"), bottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
           renderMarkdown(view, reply, runFromChat); if (bottom) box.scrollTop = box.scrollHeight;
         };
         const show = piece => {
+          lastActivity = Date.now();
           if (!view) { typing.remove(); view = addMessage("assistant", "").querySelector(".msgcontent > div"); }
           reply += piece; if (!timer) timer = setTimeout(draw, 150);
         };
+        // 응답이 멈추거나(무응답) 너무 오래 걸리면 자동 중단 → 아래에서 빠른 모델로 재시도
+        const watch = setInterval(() => {
+          const idle = Date.now() - lastActivity, total = Date.now() - started;
+          if (total > 180000 || (!view && idle > 60000) || (view && idle > 30000)) { stalled = true; clearInterval(watch); try { state.abort?.abort(); } catch (e) {} }
+        }, 3000);
         try {
           if (res instanceof Response) {
-            const end = await readStream(res, { meta: m => { meta = m; }, text: show, thinking: () => { if (!view) typing.textContent = "Astro AI가 생각하고 있습니다…"; } });
+            const end = await readStream(res, { meta: m => { meta = m; }, text: show, thinking: () => { lastActivity = Date.now(); if (!view) typing.textContent = "Astro AI가 생각하고 있습니다…"; } });
             if (!end.complete) note = "\n\n_(연결이 끊겨 답변이 중간에 멈췄습니다)_";
             else if (end.truncated) note = "\n\n_(길이 제한으로 잘렸습니다. \"이어서\"라고 입력해 주세요)_";
           } else { meta = res; show(res.reply); }
         } catch (error) {
-          if (!reply) throw error;
-          note = error.name === "AbortError" ? "\n\n_(사용자가 중지함)_" : "\n\n_(오류로 답변이 중간에 멈췄습니다)_";
+          clearInterval(watch);
+          if (reply) note = (stalled || error.name !== "AbortError") ? "\n\n_(응답 지연·오류로 중간에 멈췄습니다)_" : "\n\n_(사용자가 중지함)_";
+          else if (error.name === "AbortError" && !stalled) throw error;
+        }
+        clearInterval(watch);
+        if (!reply) {
+          // 깊은 추론 모델이 본문을 못 냈거나 멈춘 경우: 빠른 모델(비스트리밍)로 자동 재시도
+          if (!document.body.contains(typing)) $("messages").append(typing);
+          typing.textContent = "응답이 지연돼 빠른 모델로 다시 시도합니다…";
+          try {
+            state.abort = new AbortController();
+            const fb = await apiPost("/api/chat", { message: enriched, history: state.history, mode: "chat", speed: "fast", images: imageData, webSearch: false, hasFiles: files.length > 0, hasAudio: audioFiles.length > 0, stream: false });
+            reply = (fb && fb.reply) || ""; meta = fb || meta;
+            if (reply) { typing.remove(); view = addMessage("assistant", "").querySelector(".msgcontent > div"); }
+          } catch (e2) { if (e2.name === "AbortError") throw e2; }
         }
         if (!reply) throw new Error("AI가 빈 답변을 보냈습니다. 다시 시도해 주세요.");
         reply += note; clearTimeout(timer);
@@ -1226,6 +1276,51 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       const blob = await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
       downloadBlob(blob,"astro-ai-project.zip");
     }
+    // 기본 Word 생성(라이브러리 없이) — 폴백용
+    async function buildBasicDocx(content) {
+      await loadBrowserEngine("jszip");
+      if (!window.JSZip) throw new Error("Word 생성 라이브러리를 불러오지 못했습니다.");
+      const xmlEscape = value => String(value).replace(/[&<>\"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&apos;" }[ch]));
+      const paragraphs = content.split(/\r?\n/).map(line => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line || " ")}</w:t></w:r></w:p>`).join("");
+      const zip = new window.JSZip();
+      zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+      zip.folder("_rels").file(".rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.folder("word").file("document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`);
+      return await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    }
+    // 고급 Word 생성 — 제목·표·굵게·목록·코드 반영 (docx 라이브러리)
+    async function buildRichDocx(content) {
+      const D = await loadBrowserEngine("docx");
+      if (!D || !D.Document) throw new Error("docx 라이브러리 없음");
+      const { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType } = D;
+      const inlineRuns = (text) => String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(x => x !== "").map(p => {
+        if (/^\*\*[^*]+\*\*$/.test(p)) return new TextRun({ text: p.slice(2, -2), bold: true });
+        if (/^`[^`]+`$/.test(p)) return new TextRun({ text: p.slice(1, -1), font: "Consolas" });
+        return new TextRun(p);
+      });
+      const lines = String(content).split(/\r?\n/); const children = []; let i = 0, inCode = false, codeBuf = [];
+      while (i < lines.length) {
+        const line = lines[i];
+        if (/^```/.test(line)) { if (inCode) { codeBuf.forEach(c => children.push(new Paragraph({ children: [new TextRun({ text: c || " ", font: "Consolas", size: 18 })] }))); codeBuf = []; inCode = false; } else inCode = true; i++; continue; }
+        if (inCode) { codeBuf.push(line); i++; continue; }
+        if (/^\s*\|.*\|\s*$/.test(line) && /^\s*\|[-:\s|]+\|\s*$/.test(lines[i + 1] || "")) {
+          const header = line.split("|").slice(1, -1).map(s => s.trim()); i += 2; const body = [];
+          while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { body.push(lines[i].split("|").slice(1, -1).map(s => s.trim())); i++; }
+          const mkRow = (cells, bold) => new TableRow({ children: cells.map(c => new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: c, bold: !!bold })] })] })) });
+          const rows = [mkRow(header, true), ...body.map(r => mkRow(r))];
+          children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows })); continue;
+        }
+        let m;
+        if (m = /^#\s+(.*)/.exec(line)) children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: inlineRuns(m[1]) }));
+        else if (m = /^##\s+(.*)/.exec(line)) children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: inlineRuns(m[1]) }));
+        else if (m = /^###\s+(.*)/.exec(line)) children.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: inlineRuns(m[1]) }));
+        else if (m = /^[-*]\s+(.*)/.exec(line)) children.push(new Paragraph({ bullet: { level: 0 }, children: inlineRuns(m[1]) }));
+        else children.push(new Paragraph({ children: inlineRuns(line) }));
+        i++;
+      }
+      if (inCode && codeBuf.length) codeBuf.forEach(c => children.push(new Paragraph({ children: [new TextRun({ text: c || " ", font: "Consolas", size: 18 })] })));
+      return await Packer.toBlob(new Document({ sections: [{ children }] }));
+    }
     async function exportOutput() {
       let content = state.lastOutput;
       if (!content) { toast("저장할 AI 결과가 없습니다."); return; }
@@ -1247,16 +1342,8 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       let blob;
       let filename = `astro-ai-result.${ext}`;
       if (ext === "docx") {
-        await loadBrowserEngine("jszip");
-        if (!window.JSZip) { toast("Word 생성 라이브러리를 불러오지 못했습니다."); return; }
-        const xmlEscape = value => String(value).replace(/[&<>\"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;", "'":"&apos;"}[ch]));
-        const paragraphs = content.split(/\r?\n/).map(line => `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line || " ")}</w:t></w:r></w:p>`).join("");
-        const zip = new window.JSZip();
-        zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
-        zip.folder("_rels").file(".rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
-        zip.folder("word").file("document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`);
-        const buffer = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-        blob = buffer;
+        try { blob = await buildRichDocx(content); }
+        catch (e) { blob = await buildBasicDocx(content); }
       } else if (ext === "xlsx") {
         await loadBrowserEngine("sheetjs");
         if (!window.XLSX) { toast("Excel 생성 라이브러리를 불러오지 못했습니다."); return; }
@@ -1605,6 +1692,48 @@ Three.js 추가 분석은 사용할 수 없어 기본 STL 파서로 분석했습
       else if(!/<html/i.test(html) && !/<!doctype/i.test(html)) html="<!doctype html><meta charset=utf-8><body style='margin:12px;font-family:system-ui,sans-serif'>"+html;
       frame.srcdoc=html;
       if(typeof dlg.showModal==="function") dlg.showModal();
+    };
+
+    // --- 리치 블록 렌더: Mermaid 다이어그램 / Plotly 차트 / math.js 계산 ---
+    function richToggle(pre, fig) {
+      const t = document.createElement("button"); t.type = "button"; t.className = "rich-toggle"; t.textContent = "</> 코드 보기";
+      t.onclick = () => { const hidden = pre.style.display === "none"; pre.style.display = hidden ? "" : "none"; t.textContent = hidden ? "다이어그램 보기" : "</> 코드 보기"; };
+      fig.append(t);
+    }
+    window.__astroMermaid = async (code) => {
+      const pre = code.closest("pre"); if (!pre || pre.dataset.rich) return; pre.dataset.rich = "1";
+      try {
+        const mer = await loadBrowserEngine("mermaid");
+        const id = "mmd" + Math.random().toString(36).slice(2);
+        const { svg } = await mer.render(id, code.textContent.trim());
+        const fig = document.createElement("div"); fig.className = "rich-figure"; fig.innerHTML = svg;
+        pre.style.display = "none"; pre.before(fig); richToggle(pre, fig);
+      } catch (e) { pre.dataset.rich = ""; updateEngineStatus && updateEngineStatus("Mermaid 렌더 실패: " + (e.message || e)); }
+    };
+    window.__astroPlotly = async (code) => {
+      const pre = code.closest("pre"); if (!pre || pre.dataset.rich) return; pre.dataset.rich = "1";
+      try {
+        let spec = JSON.parse(code.textContent);
+        if (Array.isArray(spec)) spec = { data: spec, layout: {} };
+        const data = spec.data || [], layout = spec.layout || {};
+        const dark = document.documentElement.getAttribute("data-astro") !== "white";
+        if (dark) { layout.paper_bgcolor = layout.paper_bgcolor || "rgba(0,0,0,0)"; layout.plot_bgcolor = layout.plot_bgcolor || "rgba(0,0,0,0)"; layout.font = layout.font || { color: "#cfd8ef" }; }
+        const Plotly = await loadBrowserEngine("plotly");
+        const fig = document.createElement("div"); fig.className = "rich-figure"; const host = document.createElement("div"); fig.append(host);
+        pre.style.display = "none"; pre.before(fig); richToggle(pre, fig);
+        await Plotly.newPlot(host, data, Object.assign({ autosize: true, margin: { t: 30, r: 10, b: 40, l: 50 } }, layout), { responsive: true, displaylogo: false });
+      } catch (e) { pre.dataset.rich = ""; toast("Plotly 차트 오류: " + (e.message || e)); }
+    };
+    window.__astroMath = async (code) => {
+      try {
+        const math = await loadBrowserEngine("mathjs");
+        const lines = code.textContent.split("\n").map(s => s.trim()).filter(Boolean);
+        const scope = {}, out = [];
+        for (const line of lines) { try { const v = math.evaluate(line, scope); if (v !== undefined) out.push(line + "  →  " + math.format(v, { precision: 10 })); } catch (e) { out.push(line + "  →  (오류: " + (e.message || e) + ")"); } }
+        let res = code.parentElement.nextElementSibling;
+        if (!res || !res.classList || !res.classList.contains("math-result")) { res = document.createElement("pre"); res.className = "math-result"; code.parentElement.after(res); }
+        res.textContent = out.join("\n");
+      } catch (e) { toast("math.js 로드 실패: " + (e.message || e)); }
     };
 
     // --- @\uba58\uc158 (\uc0ac\uc774\ud2b8 \uc790\ub8cc \ucc38\uc870) ---
