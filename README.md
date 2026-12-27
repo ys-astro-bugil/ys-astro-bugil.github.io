@@ -320,15 +320,8 @@
 - **공통 지침(CLAUDE.md 스타일)** — 연구 정책 창 하단 입력란. 저장하면 모든 부원 답변의 말투·형식·규칙으로 반영됨(안전 규칙은 못 넘음)
 - **사용량 현황** — 부원별 사용 횟수 대시보드
 
-### 11-3. 사용 모델 (전부 Cloudflare Workers AI · 무료 Neurons)
-| 용도 | 모델 |
-|---|---|
-| 메인 대화(자동·심층) | `@cf/qwen/qwen3.8-27b` |
-| 빠름 모드 | `@cf/google/gemma-4-26b-a4b-it` |
-| 예비(한도·과부하 시 자동 전환) | `@cf/google/gemma-4-26b-a4b-it`, `@cf/zai-org/glm-4.7-flash` |
-| 이미지 분석(비전) | `@cf/qwen/qwen3.8-27b` |
-| 이미지 생성 | `@cf/black-forest-labs/flux-2-klein-4b` |
-| 음성 받아쓰기 | Cloudflare Whisper |
+### 11-3. --------
+삭제됨
 
 기본 모델은 Worker 변수 `LLM_MODEL`로 바꿀 수 있음. 빠름 모드 모델은 `FAST_MODEL`(미설정 시 기본값 사용).
 
