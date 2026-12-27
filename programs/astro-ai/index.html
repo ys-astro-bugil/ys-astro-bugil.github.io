@@ -405,7 +405,7 @@
     import { loadRenderer, renderMarkdown, readStream, buildRocket } from "./extras.js";
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, deleteDoc, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCMRKztTM7eawZJ7m6cYq837PxyKmEekls",
@@ -506,20 +506,15 @@
     async function loadConversations() {
       if (!state.db || !state.user) return;
       try {
-        const snap = await getDocs(query(conversationRef(), orderBy("updatedAt", "desc"), limit(20)));
-        renderConversationRows(snap.docs);
-        $("conversationState").textContent = `${snap.size}개 대화 표시`;
+        // 읽기 규칙이 resource.data.ownerUid == uid 를 요구하므로, 목록 쿼리에도 동일 필터를 넣어야 list가 허용된다.
+        // (orderBy를 빼서 복합 색인 없이 동작하게 하고, 정렬은 브라우저에서 처리)
+        const snap = await getDocs(query(conversationRef(), where("ownerUid", "==", state.user.uid), limit(50)));
+        const docs = [...snap.docs].sort((a, b) => convMillis(b.data()) - convMillis(a.data())).slice(0, 20);
+        renderConversationRows(docs);
+        $("conversationState").textContent = `${docs.length}개 대화 표시`;
       } catch (error) {
-        // 정렬 쿼리가 실패하면(인덱스/정렬 이슈 등) 정렬 없이 다시 시도한 뒤 클라이언트에서 정렬
-        try {
-          const snap2 = await getDocs(query(conversationRef(), limit(20)));
-          const docs = [...snap2.docs].sort((a, b) => convMillis(b.data()) - convMillis(a.data()));
-          renderConversationRows(docs);
-          $("conversationState").textContent = `${docs.length}개 대화 표시`;
-        } catch (e2) {
-          const denied = e2 && (e2.code === "permission-denied" || /permission|PERMISSION_DENIED/i.test(String(e2.message || e2)));
-          $("conversationState").textContent = denied ? "목록 불러오기 거부 · Firestore 규칙 배포 필요" : ("목록 불러오기 실패: " + ((e2 && e2.message) || error && error.message || ""));
-        }
+        const denied = error && (error.code === "permission-denied" || /permission|PERMISSION_DENIED/i.test(String(error.message || error)));
+        $("conversationState").textContent = denied ? "목록 불러오기 거부 · 로그인/권한 확인" : ("목록 불러오기 실패: " + ((error && error.message) || ""));
       }
     }
     function startNewConversation() {
