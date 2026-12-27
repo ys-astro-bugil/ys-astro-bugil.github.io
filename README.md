@@ -297,8 +297,57 @@
 
 ## 11. Astro AI
 
-부원 이상이 쓰는 AI 연구 도우미임. 화면은 사이트와 함께 배포되지만, **AI 서버(Cloudflare Worker)는 따로 배포해야 동작함.**
+부원 이상이 쓰는 생성형 AI 연구·제작 작업공간임. 화면(`programs/astro-ai/`)은 사이트와 함께 배포되지만, **AI 서버(Cloudflare Worker)는 따로 배포해야 동작함.** UI는 사이트 테마(흰색/검정/남색)를 그대로 따라감.
 
-- 설정 방법: [`docs/ASTRO-AI.md`](docs/ASTRO-AI.md)
-- 지원 파일 형식 · 한계: [`docs/ASTRO-AI-CAPABILITIES.md`](docs/ASTRO-AI-CAPABILITIES.md)
-- 사이트를 새 배포본으로 덮어쓸 때 `programs/astro-ai/index.html`의 `API_BASE` 값이 지워지지 않았는지 확인할 것.
+### 11-1. 기능
+- **AI 대화** — 실시간 스트리밍 출력 + 중지 버튼, 마크다운·수식(KaTeX)·코드 렌더링
+- **파일 첨부·분석** — 대화에 📎로 첨부(최대 8개·각 24MB). PDF·Office·압축·코드·CAD·3D·이미지·음성·영상을 브라우저 엔진으로 분석 (범위: [`docs/ASTRO-AI-CAPABILITIES.md`](docs/ASTRO-AI-CAPABILITIES.md))
+- **파일 만들기** — 답변 아래 `⬇ 저장` 버튼을 누르면 docx·xlsx·pptx·pdf 등으로 내려받음 (자동 다운로드 안 함)
+- **이미지 생성** — 그림 전용 모델로 생성
+- **Python 실행** — AI가 쓴 코드를 브라우저(Pyodide)에서 바로 실행, 그래프/파일 생성
+- **연구 모드** — 추론 강화 + 웹 검색 에이전트
+- **로켓 3D 연동** — `rockets` 설계나 ZIP을 불러와 제원·시뮬레이션·추력곡선을 분석에 반영
+- **모델 선택** — 입력창 ⚡ 드롭다운에서 자동 / 빠름 / 심층
+- **음성 입력** — 🎙 버튼으로 받아쓰기(Whisper)
+- **라이브 미리보기** — AI가 쓴 HTML·SVG를 샌드박스에서 바로 렌더
+- **@멘션** — 입력창에서 `@`로 공지·활동·일정·포트폴리오·아카이브 자료를 골라 답변 근거로 첨부
+- **노트(지식 저장)** — 답변을 노트로 저장, `📒 노트 참고`를 켜면 다음 질문에 함께 참고
+- **대화 저장·불러오기** — 로그인 계정별 개인 Firestore 공간에 저장
+- **대화 공유·내보내기** — Markdown·PDF로 저장, 또는 **팀 대화**로 공유(부원끼리 열람·복제)
+
+### 11-2. 운영담당자 전용
+- **연구 정책 설정** — 추론 깊이·연구 범위·검색 기능 on/off
+- **공통 지침(CLAUDE.md 스타일)** — 연구 정책 창 하단 입력란. 저장하면 모든 부원 답변의 말투·형식·규칙으로 반영됨(안전 규칙은 못 넘음)
+- **사용량 현황** — 부원별 사용 횟수 대시보드
+
+### 11-3. 사용 모델 (전부 Cloudflare Workers AI · 무료 Neurons)
+| 용도 | 모델 |
+|---|---|
+| 메인 대화(자동·심층) | `@cf/qwen/qwen3.8-27b` |
+| 빠름 모드 | `@cf/google/gemma-4-26b-a4b-it` |
+| 예비(한도·과부하 시 자동 전환) | `@cf/google/gemma-4-26b-a4b-it`, `@cf/zai-org/glm-4.7-flash` |
+| 이미지 분석(비전) | `@cf/qwen/qwen3.8-27b` |
+| 이미지 생성 | `@cf/black-forest-labs/flux-2-klein-4b` |
+| 음성 받아쓰기 | Cloudflare Whisper |
+
+기본 모델은 Worker 변수 `LLM_MODEL`로 바꿀 수 있음. 빠름 모드 모델은 `FAST_MODEL`(미설정 시 기본값 사용).
+
+### 11-4. 데이터 저장 위치 (Firestore)
+전부 로그인 계정 기준으로 저장되며, 아래 컬렉션 규칙이 **배포돼 있어야 저장·불러오기가 됨**.
+- 개인 대화: `users/{uid}/astro_ai_conversations`
+- 개인 노트: `users/{uid}/astro_ai_notes`
+- 팀 대화(공용): `astro_ai_team_conversations`
+- 사용량 집계: `astro_ai_usage`
+- 운영담당자 정책·공통지침: `astro_ai_admin/research_policy`
+
+> 참고: 대화 **목록 불러오기** 쿼리는 읽기 규칙(`resource.data.ownerUid == uid`)을 만족하도록 `where("ownerUid","==", uid)` 필터를 넣어 조회함. 규칙·색인을 바꿀 필요 없음.
+
+### 11-5. 배포 (각 1회)
+1. **화면** — GitHub에 `programs/astro-ai/index.html`, `programs/astro-ai/extras.js` 반영
+2. **AI 서버** — Cloudflare Worker에 `backend/astro-ai/worker.js` 붙여넣기 → Deploy, `AI` 바인딩 + 환경변수 설정
+3. **보안 규칙** — Firebase Console → Firestore 규칙에 `firestore.rules` 게시 (대화·노트·팀·사용량·정책 저장에 필수)
+
+자세한 절차: [`docs/ASTRO-AI.md`](docs/ASTRO-AI.md)
+
+- 사이트를 새 배포본으로 덮어쓸 때 `programs/astro-ai/index.html`의 `API_BASE`(= Worker 주소)가 지워지지 않았는지 확인할 것. 주소 끝에 슬래시(`/`)를 붙이지 말 것.
+- 저장이 안 되면: 작업 패널(⚙) → 저장된 대화 → **저장 진단** 버튼으로 원인 확인(규칙 배포 여부 / `config/owners` 등록 여부).
