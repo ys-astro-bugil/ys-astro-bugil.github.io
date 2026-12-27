@@ -24,7 +24,7 @@ export function protectMath(text) {
   return { out, math };
 }
 
-export function renderMarkdown(el, text, onRun) {
+export function renderMarkdown(el, text, onRun, opts) {
   if (!libs) { el.style.whiteSpace = "pre-wrap"; el.textContent = text; return; }
   const { out, math } = protectMath(text);
   const clean = libs.purify.sanitize(libs.marked.parse(out, { gfm: true, breaks: true }),
@@ -52,8 +52,17 @@ export function renderMarkdown(el, text, onRun) {
     button("복사", b => navigator.clipboard.writeText(code.textContent).then(() => { b.textContent = "복사됨"; }));
     if (onRun && /language-(python|py)\b/i.test(code.className)) button("▶ 실행", () => onRun(code.textContent));
     if (typeof window !== "undefined" && window.__astroPreview && /language-(html|svg|xml|markup)\b/i.test(code.className)) button("미리보기", () => window.__astroPreview(code.textContent, code.className));
+    if (typeof window !== "undefined" && window.__astroMath && /language-(math|mathjs|calc)\b/i.test(code.className)) button("계산", () => window.__astroMath(code));
     code.parentElement.before(bar);
   });
+  // 리치 블록(다이어그램·인터랙티브 차트)은 최종 렌더에서만 그린다 (스트리밍 중 깜빡임 방지)
+  if (opts && opts.rich && typeof window !== "undefined") {
+    el.querySelectorAll("pre > code").forEach(code => {
+      const cls = code.className || "";
+      if (window.__astroMermaid && /language-mermaid\b/i.test(cls)) window.__astroMermaid(code);
+      else if (window.__astroPlotly && /language-(plotly|chartjson)\b/i.test(cls)) window.__astroPlotly(code);
+    });
+  }
 }
 
 // ---------- 스트리밍 (SSE) ----------
